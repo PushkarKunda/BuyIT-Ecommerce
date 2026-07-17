@@ -19,7 +19,7 @@ import ShoppingHome from "@/pages/shopping/home.jsx";
 import ShoppingListing from "@/pages/shopping/listing.jsx";
 import ShoppingCheckout from "@/pages/shopping/checkout.jsx";
 import ShoppingAccount from "@/pages/shopping/account.jsx";
-import PaypalReturnPage from "@/pages/shopping/paypal-return.jsx";
+import StripeReturnPage from "@/pages/shopping/stripe-return.jsx";
 import PaymentSuccessPage from "@/pages/shopping/payment-success.jsx";
 import CheckAuth from './components/common/checkAuth';
 import UnauthPage from "@/pages/unauthPage/index.jsx";
@@ -74,9 +74,9 @@ function App() {
               <ShoppingAccount />
             </CheckAuth>
           } />
-          <Route path="/shop/paypal-return" element={
+          <Route path="/shop/stripe-return" element={
             <CheckAuth isAuthenticated={isAuthenticated} user={user}>
-              <PaypalReturnPage />
+              <StripeReturnPage />
             </CheckAuth>
           } />
           <Route path="/shop/payment-success" element={

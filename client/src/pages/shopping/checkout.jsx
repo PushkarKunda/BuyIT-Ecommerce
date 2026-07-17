@@ -31,7 +31,7 @@ function ShoppingCheckout() {
         )
       : 0;
 
-  function handleInitiatePaypalPayment() {
+  function handleInitiateStripePayment() {
     if (!cartItems || !cartItems.items || cartItems.items.length === 0) {
       toast.error("Your cart is empty. Please add items to proceed");
       return;
@@ -63,7 +63,7 @@ function ShoppingCheckout() {
         notes: currentSelectedAddress?.notes,
       },
       orderStatus: "pending",
-      paymentMethod: "paypal",
+      paymentMethod: "stripe",
       paymentStatus: "pending",
       totalAmount: totalCartAmount,
       orderDate: new Date(),
@@ -112,13 +112,13 @@ function ShoppingCheckout() {
           </div>
           <div className="mt-4 w-full">
             <Button 
-              onClick={handleInitiatePaypalPayment} 
+              onClick={handleInitiateStripePayment} 
               className="w-full" 
               disabled={cartItems?.items?.length === 0 || isPaymentStart}
             >
               {isPaymentStart
-                ? "Processing Paypal Payment..."
-                : "Checkout with Paypal"}
+                ? "Processing Stripe Payment..."
+                : "Checkout with Card (Stripe)"}
             </Button>
           </div>
         </div>

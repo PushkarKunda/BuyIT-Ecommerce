@@ -2,7 +2,7 @@
 const Order = require("../../models/Order");
 const Cart = require("../../models/Cart");
 const Product = require("../../models/Product");
-const paypal = require("../../helpers/paypal");
+const stripe = require("../../helpers/stripe");
 
 const createOrder = async (req, res) => {
   try {
@@ -22,84 +22,61 @@ const createOrder = async (req, res) => {
     } = req.body;
 
     const baseUrl = (process.env.CLIENT_URL || "http://localhost:5173").replace(/\/auth\/login\/?$/, "");
-    const create_payment_json = {
-      intent: "sale",
-      payer: {
-        payment_method: "paypal",
-      },
-      redirect_urls: {
-        return_url: `${baseUrl}/shop/paypal-return`,
-        cancel_url: `${baseUrl}/shop/paypal-cancel`,
-      },
-      transactions: [
-        {
-          item_list: {
-            items: cartItems.map((item) => ({
-              name: item.title,
-              sku: item.productId,
-              price: item.price.toFixed(2),
-              currency: "USD",
-              quantity: item.quantity,
-            })),
+
+    // Create a Stripe checkout session
+    const session = await stripe.checkout.sessions.create({
+      payment_method_types: ["card"],
+      line_items: cartItems.map((item) => ({
+        price_data: {
+          currency: "usd",
+          product_data: {
+            name: item.title,
+            // Optional image array (must filter out invalid image links if necessary)
+            images: item.image ? [item.image] : [],
           },
-          amount: {
-            currency: "USD",
-            total: totalAmount.toFixed(2),
-          },
-          description: "description",
+          unit_amount: Math.round(item.price * 100), // Stripe expects cents
         },
-      ],
-    };
+        quantity: item.quantity,
+      })),
+      mode: "payment",
+      success_url: `${baseUrl}/shop/stripe-return?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${baseUrl}/shop/checkout`,
+    });
 
-    paypal.payment.create(create_payment_json, async (error, paymentInfo) => {
-      if (error) {
-        console.log(error);
+    const newlyCreatedOrder = new Order({
+      userId,
+      cartId,
+      cartItems,
+      addressInfo,
+      orderStatus,
+      paymentMethod: "stripe",
+      paymentStatus,
+      totalAmount,
+      orderDate,
+      orderUpdateDate,
+      paymentId: session.id, // Store session id as paymentId
+      payerId,
+    });
 
-        return res.status(500).json({
-          success: false,
-          message: "Error while creating paypal payment",
-        });
-      } else {
-        const newlyCreatedOrder = new Order({
-          userId,
-          cartId,
-          cartItems,
-          addressInfo,
-          orderStatus,
-          paymentMethod,
-          paymentStatus,
-          totalAmount,
-          orderDate,
-          orderUpdateDate,
-          paymentId,
-          payerId,
-        });
+    await newlyCreatedOrder.save();
 
-        await newlyCreatedOrder.save();
-
-        const approvalURL = paymentInfo.links.find(
-          (link) => link.rel === "approval_url"
-        ).href;
-
-        res.status(201).json({
-          success: true,
-          approvalURL,
-          orderId: newlyCreatedOrder._id,
-        });
-      }
+    res.status(201).json({
+      success: true,
+      approvalURL: session.url, // Return session checkout url
+      orderId: newlyCreatedOrder._id,
     });
   } catch (e) {
     console.log(e);
     res.status(500).json({
       success: false,
-      message: "Some error occured!",
+      message: "Some error occured while creating Stripe session!",
     });
   }
 };
 
 const capturePayment = async (req, res) => {
   try {
-    const { paymentId, payerId, orderId } = req.body;
+    const { paymentId, orderId } = req.body;
 
     let order = await Order.findById(orderId);
 
@@ -110,10 +87,20 @@ const capturePayment = async (req, res) => {
       });
     }
 
+    // Retrieve checkout session details from Stripe to verify status
+    const session = await stripe.checkout.sessions.retrieve(paymentId);
+
+    if (session.payment_status !== "paid") {
+      return res.status(400).json({
+        success: false,
+        message: "Payment has not been completed or verified!",
+      });
+    }
+
     order.paymentStatus = "paid";
     order.orderStatus = "confirmed";
     order.paymentId = paymentId;
-    order.payerId = payerId;
+    order.payerId = session.customer_details?.email || ""; // Use customer email as payerId record
 
     for (let item of order.cartItems) {
       let product = await Product.findById(item.productId);
@@ -144,7 +131,7 @@ const capturePayment = async (req, res) => {
     console.log(e);
     res.status(500).json({
       success: false,
-      message: "Some error occured!",
+      message: "Some error occured while capturing Stripe payment!",
     });
   }
 };
