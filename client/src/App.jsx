@@ -19,6 +19,8 @@ import ShoppingHome from "@/pages/shopping/home.jsx";
 import ShoppingListing from "@/pages/shopping/listing.jsx";
 import ShoppingCheckout from "@/pages/shopping/checkout.jsx";
 import ShoppingAccount from "@/pages/shopping/account.jsx";
+import PaypalReturnPage from "@/pages/shopping/paypal-return.jsx";
+import PaymentSuccessPage from "@/pages/shopping/payment-success.jsx";
 import CheckAuth from './components/common/checkAuth';
 import UnauthPage from "@/pages/unauthPage/index.jsx";
 import { checkAuth } from './store/auth-slice';
@@ -70,6 +72,16 @@ function App() {
           <Route path="/shop/account" element={
             <CheckAuth isAuthenticated={isAuthenticated} user={user}>
               <ShoppingAccount />
+            </CheckAuth>
+          } />
+          <Route path="/shop/paypal-return" element={
+            <CheckAuth isAuthenticated={isAuthenticated} user={user}>
+              <PaypalReturnPage />
+            </CheckAuth>
+          } />
+          <Route path="/shop/payment-success" element={
+            <CheckAuth isAuthenticated={isAuthenticated} user={user}>
+              <PaymentSuccessPage />
             </CheckAuth>
           } />
         </Route>

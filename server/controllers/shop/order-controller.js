@@ -20,14 +20,15 @@ const createOrder = async (req, res) => {
       cartId,
     } = req.body;
 
+    const baseUrl = (process.env.CLIENT_URL || "http://localhost:5173").replace(/\/auth\/login\/?$/, "");
     const create_payment_json = {
       intent: "sale",
       payer: {
         payment_method: "paypal",
       },
       redirect_urls: {
-        return_url: "http://localhost:5173/shop/paypal-return",
-        cancel_url: "http://localhost:5173/shop/paypal-cancel",
+        return_url: `${baseUrl}/shop/paypal-return`,
+        cancel_url: `${baseUrl}/shop/paypal-cancel`,
       },
       transactions: [
         {

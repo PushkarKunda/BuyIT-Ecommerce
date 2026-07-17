@@ -33,19 +33,11 @@ function ShoppingCheckout() {
 
   function handleInitiatePaypalPayment() {
     if (!cartItems || !cartItems.items || cartItems.items.length === 0) {
-      toast({
-        title: "Your cart is empty. Please add items to proceed",
-        variant: "destructive",
-      });
-
+      toast.error("Your cart is empty. Please add items to proceed");
       return;
     }
     if (currentSelectedAddress === null) {
-      toast({
-        title: "Please select one address to proceed.",
-        variant: "destructive",
-      });
-
+      toast.error("Please select one address to proceed.");
       return;
     }
 
