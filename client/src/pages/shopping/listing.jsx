@@ -9,7 +9,7 @@ import { fetchAllFilterProducts } from "../../store/shop/products-slice";
 import ShoppingProductTile from "../../components/shopping/product-tile";
 import { Skeleton } from "../../components/ui/skeleton";    
 import { useState} from "react";
-import { createSearchParams, useSearchParams } from "react-router-dom";
+import { createSearchParams, useSearchParams, useNavigate } from "react-router-dom";
 import ProductDetails from "../../components/shopping/products-details";
 import { fetchProductDetails } from "../../store/shop/products-slice";
 import { addToCart, fetchCartItems } from "../../store/shop/cart-slice";
@@ -35,6 +35,7 @@ function createSearchParamsHelper(filterParams) {
 function ShoppingListing() {
 
     const dispatch = useDispatch();
+    const navigate = useNavigate();
     const {productList, productDetails} = useSelector((state) => state.shopProducts)
     const { user } = useSelector((state) => state.auth);
     const [filters, setFilters] = useState({});
@@ -99,6 +100,11 @@ function ShoppingListing() {
     }
 
     function handleAddtoCart(getCurrentProductId) {
+        if (!user) {
+          toast.error("Please login to add items to cart!");
+          navigate("/auth/login");
+          return;
+        }
         dispatch(
           addToCart({
             userId: user?.id,

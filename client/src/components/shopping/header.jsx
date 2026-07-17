@@ -108,8 +108,10 @@ function HeaderRightContent() {
   }
 
   useEffect(() => {
-    dispatch(fetchCartItems(user?.id));
-  }, [dispatch]);
+    if (user && user.id) {
+      dispatch(fetchCartItems(user.id));
+    }
+  }, [dispatch, user]);
 
   const cartCount = cartItems?.items?.length || 0;
 
@@ -127,120 +129,139 @@ function HeaderRightContent() {
   return (
     <div className="flex items-center gap-3">
       {/* Cart Button */}
-      <Sheet open={openCartSheet} onOpenChange={() => setOpenCartSheet(false)}>
-        <button
-          onClick={() => setOpenCartSheet(true)}
-          className="relative flex items-center justify-center"
-          style={{
-            width: "42px",
-            height: "42px",
-            borderRadius: "12px",
-            background: "linear-gradient(135deg, #1a1a2e, #0f3460)",
-            border: "none",
-            cursor: "pointer",
-            boxShadow: "0 4px 14px rgba(15,52,96,0.35)",
-            transition: "all 0.2s ease",
-            animation: cartBounce ? "cartBounce 0.5s ease" : "none",
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.transform = "translateY(-2px)";
-            e.currentTarget.style.boxShadow = "0 8px 20px rgba(15,52,96,0.5)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = "translateY(0)";
-            e.currentTarget.style.boxShadow = "0 4px 14px rgba(15,52,96,0.35)";
-          }}
-        >
-          <ShoppingCart className="w-5 h-5" style={{ color: "white" }} />
-          {cartCount > 0 && (
-            <span
-              style={{
-                position: "absolute",
-                top: "-6px",
-                right: "-6px",
-                minWidth: "18px",
-                height: "18px",
-                borderRadius: "999px",
-                background: "linear-gradient(135deg, #e94560, #c0392b)",
-                color: "white",
-                fontSize: "10px",
-                fontWeight: "800",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: "0 4px",
-                border: "2px solid white",
-                boxShadow: "0 2px 6px rgba(233,69,96,0.5)",
-                animation: "badgePop 0.3s cubic-bezier(0.34,1.56,0.64,1)",
-              }}
-            >
-              {cartCount}
-            </span>
-          )}
-          <span className="sr-only">Your cart</span>
-        </button>
-        <UserCartWrapper
-          setOpenCartSheet={setOpenCartSheet}
-          cartItems={cartItems?.items?.length > 0 ? cartItems.items : []}
-        />
-      </Sheet>
-
-      {/* User Avatar Dropdown */}
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
+      {user && (
+        <Sheet open={openCartSheet} onOpenChange={() => setOpenCartSheet(false)}>
           <button
+            onClick={() => setOpenCartSheet(true)}
+            className="relative flex items-center justify-center"
             style={{
               width: "42px",
               height: "42px",
               borderRadius: "12px",
-              background: "linear-gradient(135deg, #302b63, #24243e)",
-              border: "2px solid rgba(255,255,255,0.1)",
+              background: "linear-gradient(135deg, #1a1a2e, #0f3460)",
+              border: "none",
               cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "white",
-              fontSize: "15px",
-              fontWeight: "800",
-              letterSpacing: "0.02em",
-              boxShadow: "0 4px 14px rgba(48,43,99,0.35)",
+              boxShadow: "0 4px 14px rgba(15,52,96,0.35)",
               transition: "all 0.2s ease",
+              animation: cartBounce ? "cartBounce 0.5s ease" : "none",
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = "translateY(-2px)";
-              e.currentTarget.style.boxShadow = "0 8px 20px rgba(48,43,99,0.5)";
+              e.currentTarget.style.boxShadow = "0 8px 20px rgba(15,52,96,0.5)";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = "translateY(0)";
-              e.currentTarget.style.boxShadow = "0 4px 14px rgba(48,43,99,0.35)";
+              e.currentTarget.style.boxShadow = "0 4px 14px rgba(15,52,96,0.35)";
             }}
           >
-            {initials}
+            <ShoppingCart className="w-5 h-5" style={{ color: "white" }} />
+            {cartCount > 0 && (
+              <span
+                style={{
+                  position: "absolute",
+                  top: "-6px",
+                  right: "-6px",
+                  minWidth: "18px",
+                  height: "18px",
+                  borderRadius: "999px",
+                  background: "linear-gradient(135deg, #e94560, #c0392b)",
+                  color: "white",
+                  fontSize: "10px",
+                  fontWeight: "800",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  padding: "0 4px",
+                  border: "2px solid white",
+                  boxShadow: "0 2px 6px rgba(233,69,96,0.5)",
+                  animation: "badgePop 0.3s cubic-bezier(0.34,1.56,0.64,1)",
+                }}
+              >
+                {cartCount}
+              </span>
+            )}
+            <span className="sr-only">Your cart</span>
           </button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent side="bottom" align="end" className="w-56 mt-2 rounded-xl shadow-xl border-gray-100">
-          <DropdownMenuLabel className="text-xs text-gray-400 font-normal">
-            Signed in as
-            <p className="text-sm font-semibold text-gray-800 mt-0.5">{user?.userName}</p>
-          </DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem
-            onClick={() => navigate("/shop/account")}
-            className="rounded-lg cursor-pointer gap-2 text-sm font-medium"
-          >
-            <UserCog className="h-4 w-4 text-gray-500" />
-            My Account
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem
-            onClick={handleLogout}
-            className="rounded-lg cursor-pointer gap-2 text-sm font-medium text-red-500 focus:text-red-500 focus:bg-red-50"
-          >
-            <LogOut className="h-4 w-4" />
-            Logout
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          <UserCartWrapper
+            setOpenCartSheet={setOpenCartSheet}
+            cartItems={cartItems?.items?.length > 0 ? cartItems.items : []}
+          />
+        </Sheet>
+      )}
+
+      {/* User Avatar Dropdown or Login Button */}
+      {user ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button
+              style={{
+                width: "42px",
+                height: "42px",
+                borderRadius: "12px",
+                background: "linear-gradient(135deg, #302b63, #24243e)",
+                border: "2px solid rgba(255,255,255,0.1)",
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "white",
+                fontSize: "15px",
+                fontWeight: "800",
+                letterSpacing: "0.02em",
+                boxShadow: "0 4px 14px rgba(48,43,99,0.35)",
+                transition: "all 0.2s ease",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = "translateY(-2px)";
+                e.currentTarget.style.boxShadow = "0 8px 20px rgba(48,43,99,0.5)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = "translateY(0)";
+                e.currentTarget.style.boxShadow = "0 4px 14px rgba(48,43,99,0.35)";
+              }}
+            >
+              {initials}
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent side="bottom" align="end" className="w-56 mt-2 rounded-xl shadow-xl border-gray-100">
+            <DropdownMenuLabel className="text-xs text-gray-400 font-normal">
+              Signed in as
+              <p className="text-sm font-semibold text-gray-800 mt-0.5">{user?.userName}</p>
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              onClick={() => navigate("/shop/account")}
+              className="rounded-lg cursor-pointer gap-2 text-sm font-medium"
+            >
+              <UserCog className="h-4 w-4 text-gray-500" />
+              My Account
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              onClick={handleLogout}
+              className="rounded-lg cursor-pointer gap-2 text-sm font-medium text-red-500 focus:text-red-500 focus:bg-red-50"
+            >
+              <LogOut className="h-4 w-4" />
+              Logout
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : (
+        <Button
+          onClick={() => navigate("/auth/login")}
+          className="rounded-lg font-semibold px-5"
+          style={{
+            background: "linear-gradient(135deg, #1a1a2e, #0f3460)",
+            color: "white",
+            boxShadow: "0 4px 14px rgba(15,52,96,0.35)",
+            border: "none",
+            cursor: "pointer",
+            transition: "all 0.2s ease"
+          }}
+        >
+          Login
+        </Button>
+      )}
     </div>
   );
 }

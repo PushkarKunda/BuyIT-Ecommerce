@@ -112,6 +112,11 @@ function ShoppingHome() {
   }
 
   function handleAddtoCart(getCurrentProductId) {
+    if (!user) {
+      toast.error("Please login to add items to cart!");
+      navigate("/auth/login");
+      return;
+    }
     dispatch(
       addToCart({
         userId: user?.id,

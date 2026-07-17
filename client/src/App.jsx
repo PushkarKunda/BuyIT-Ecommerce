@@ -59,15 +59,19 @@ function App() {
           <Route path="/admin/orders" element={<AdminOrders />} />
           <Route path="/admin/features" element={<AdminFeatures />} />
         </Route>
-        <Route path="/shop" element={
-          <CheckAuth isAuthenticated={isAuthenticated} user={user}>
-            <ShoppingLayout />
-          </CheckAuth>
-        }>
+        <Route path="/shop" element={<ShoppingLayout />}>
           <Route path="/shop/home" element={<ShoppingHome />} />
           <Route path="/shop/listing" element={<ShoppingListing />} />
-          <Route path="/shop/checkout" element={<ShoppingCheckout />} />
-          <Route path="/shop/account" element={<ShoppingAccount />} />
+          <Route path="/shop/checkout" element={
+            <CheckAuth isAuthenticated={isAuthenticated} user={user}>
+              <ShoppingCheckout />
+            </CheckAuth>
+          } />
+          <Route path="/shop/account" element={
+            <CheckAuth isAuthenticated={isAuthenticated} user={user}>
+              <ShoppingAccount />
+            </CheckAuth>
+          } />
         </Route>
         <Route path="*" element={<NotFound />}></Route>
         <Route path="/unauth-page" element={<UnauthPage />}></Route>
