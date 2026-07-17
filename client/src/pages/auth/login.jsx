@@ -7,8 +7,6 @@ import { useNavigate } from "react-router-dom";
 import { loginUser } from "../../store/auth-slice";
 import { toast } from "sonner";
 
-import './styling/login.css';
-
 const initialState = {
     email: "",
     password: ""
@@ -36,22 +34,23 @@ function AuthLogin() {
     }
 
     return (
-        <div className="bg-container mx-auto w-full max-w-md space-y-6">
+        <div className="mx-auto w-full max-w-md space-y-6">
             <div className="text-center">
-
-                <h1 className="text-2xl font-bold tracking-tight text-foreground">Login</h1>
-                <p className="mt-2">Don't have an Account
-                    <Link className="font-medium text-primary hover:underlined ml-2" to="/auth/register">Register</Link>
+                <h1 className="text-3xl font-extrabold tracking-tight text-gray-900">Sign In</h1>
+                <p className="mt-3 text-sm text-gray-500">
+                    Don't have an account?
+                    <Link className="ml-2 hover-link-glow" to="/auth/register">Register</Link>
                 </p>
             </div>
-            <CommonForm
-                formControl={loginFormControls}
-                buttonText={'Login'}
-                formData={formData}
-                setFormData={setFormData}
-                onSubmit={onSubmit}
-
-            />
+            <div className="mt-6">
+                <CommonForm
+                    formControl={loginFormControls}
+                    buttonText={'Sign In'}
+                    formData={formData}
+                    setFormData={setFormData}
+                    onSubmit={onSubmit}
+                />
+            </div>
         </div>
     )
 }

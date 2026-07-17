@@ -20,6 +20,7 @@ function CommonForm({formControl, formData, setFormData, onSubmit, buttonText}) 
                     placeholder={controlItem.placeholder}
                     id={controlItem.name}
                     value={value}
+                    className="rounded-xl border-gray-200 focus-visible:ring-[#e94560]"
                     onChange={(event) => setFormData({
                         ...formData,
                         [controlItem.name]: event.target.value,
@@ -34,6 +35,7 @@ function CommonForm({formControl, formData, setFormData, onSubmit, buttonText}) 
                         placeholder={controlItem.placeholder}
                         id={controlItem.name}
                         value={value}
+                        className="rounded-xl border-gray-200 focus-visible:ring-[#e94560]"
                         onChange={(event) => setFormData({
                             ...formData,
                             [controlItem.name]: event.target.value,
@@ -47,10 +49,10 @@ function CommonForm({formControl, formData, setFormData, onSubmit, buttonText}) 
                         ...formData,
                         [controlItem.name]: value,
                     })} value={value}>
-                        <SelectTrigger className="w-full">
+                        <SelectTrigger className="w-full rounded-xl border-gray-200 focus:ring-[#e94560]">
                             <SelectValue placeholder={controlItem.placeholder} />
                         </SelectTrigger>
-                        <SelectContent>
+                        <SelectContent className="rounded-xl">
                             {
                                 controlItem.options &&
                                     controlItem.options.length > 0 ?
@@ -68,6 +70,7 @@ function CommonForm({formControl, formData, setFormData, onSubmit, buttonText}) 
                     placeholder={controlItem.placeholder}
                     id={controlItem.name}
                     value={value}
+                    className="rounded-xl border-gray-200 focus-visible:ring-[#e94560]"
                     onChange={(event) => setFormData({
                         ...formData,
                         [controlItem.name]: event.target.value,
@@ -81,17 +84,35 @@ function CommonForm({formControl, formData, setFormData, onSubmit, buttonText}) 
     }
     return (
         <form onSubmit={onSubmit}>
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-4">
                 {
-                    formControl.map(controlItem => <div className="grid w-full gap-1.5" key={controlItem.name}>
-                        <Label className="mb-1">{controlItem.label}</Label>
+                    formControl.map(controlItem => <div className="grid w-full gap-2" key={controlItem.name}>
+                        <Label className="mb-1 text-sm font-semibold text-gray-700">{controlItem.label}</Label>
                         {
                             renderInputByComponentType(controlItem)
                         }
                     </div>)
                 }
             </div>
-            <Button type="submit" className="mt-3 w-full">{buttonText || "Submit"}</Button>
+            <Button 
+                type="submit" 
+                className="mt-6 w-full rounded-xl py-6 font-bold text-white shadow-lg transition-all duration-200"
+                style={{
+                  background: "linear-gradient(135deg, #1a1a2e, #0f3460)",
+                  cursor: "pointer",
+                  boxShadow: "0 4px 14px rgba(15,52,96,0.35)",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = "translateY(-1px)";
+                  e.currentTarget.style.boxShadow = "0 6px 20px rgba(15,52,96,0.5)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = "translateY(0)";
+                  e.currentTarget.style.boxShadow = "0 4px 14px rgba(15,52,96,0.35)";
+                }}
+            >
+                {buttonText || "Submit"}
+            </Button>
         </form>
     )
 }
