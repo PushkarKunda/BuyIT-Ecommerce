@@ -50,7 +50,8 @@ app.use("/api/common/feature", commonFeatureRouter);
 app.use(express.static(path.join(__dirname, '../client/dist')));
 
 // Serve the index.html file for any client-side routes (React Router)
-app.get('*', (req, res) => {
+// Note: Express 5.x uses path-to-regexp v8 which requires '(.*)' instead of '*' for wildcards
+app.get('(.*)', (req, res) => {
   res.sendFile(path.join(__dirname, '../client/dist/index.html'));
 });
 
