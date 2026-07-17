@@ -47,11 +47,25 @@ app.use("/api/shop/cart", shopCartRouter);
 app.use("/api/common/feature", commonFeatureRouter);
 
 // Serve frontend static assets in production
-app.use(express.static(path.join(__dirname, '../client/dist')));
+const fs = require('fs');
+const frontendDistPath = path.join(__dirname, '../client/dist');
+const indexHtmlPath = path.join(frontendDistPath, 'index.html');
+
+console.log("Serving frontend static assets from:", frontendDistPath);
+console.log("Checking if index.html exists:", fs.existsSync(indexHtmlPath));
+
+app.use(express.static(frontendDistPath));
 
 // Serve the index.html file for any client-side routes (React Router)
 app.get(/.*/, (req, res) => {
-  res.sendFile(path.join(__dirname, '../client/dist/index.html'));
+  res.sendFile(indexHtmlPath, (err) => {
+    if (err) {
+      console.error("Error sending index.html:", err);
+      if (!res.headersSent) {
+        res.status(500).send("Error loading frontend: " + err.message);
+      }
+    }
+  });
 });
 
 // 3. Consolidated Database Connection
