@@ -1,63 +1,63 @@
-import axios from "axios";
+import api from "../../../lib/api";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 const initialState = {
   cartItems: [],
   isLoading: false,
-};
-
-export const addToCart = createAsyncThunk(
-  "cart/addToCart",
-  async ({ userId, productId, quantity }) => {
-    const response = await axios.post(
-      "http://localhost:5000/api/shop/cart/add",
-      {
-        userId,
-        productId,
-        quantity,
-      }
-    );
-
-    return response.data;
-  }
-);
-
-export const fetchCartItems = createAsyncThunk(
-  "cart/fetchCartItems",
-  async (userId) => {
-    const response = await axios.get(
-      `http://localhost:5000/api/shop/cart/get/${userId}`
-    );
-
-    return response.data;
-  }
-);
-
-export const deleteCartItem = createAsyncThunk(
-  "cart/deleteCartItem",
-  async ({ userId, productId }) => {
-    const response = await axios.delete(
-      `http://localhost:5000/api/shop/cart/${userId}/${productId}`
-    );
-
-    return response.data;
-  }
-);
-
-export const updateCartQuantity = createAsyncThunk(
-  "cart/updateCartQuantity",
-  async ({ userId, productId, quantity }) => {
-    const response = await axios.put(
-      "http://localhost:5000/api/shop/cart/update-cart",
-      {
-        userId,
-        productId,
-        quantity,
-      }
-    );
-
-    return response.data;
-  }
+ };
+ 
+ export const addToCart = createAsyncThunk(
+   "cart/addToCart",
+   async ({ userId, productId, quantity }) => {
+     const response = await api.post(
+       "/api/shop/cart/add",
+       {
+         userId,
+         productId,
+         quantity,
+       }
+     );
+ 
+     return response.data;
+   }
+ );
+ 
+ export const fetchCartItems = createAsyncThunk(
+   "cart/fetchCartItems",
+   async (userId) => {
+     const response = await api.get(
+       `/api/shop/cart/get/${userId}`
+     );
+ 
+     return response.data;
+   }
+ );
+ 
+ export const deleteCartItem = createAsyncThunk(
+   "cart/deleteCartItem",
+   async ({ userId, productId }) => {
+     const response = await api.delete(
+       `/api/shop/cart/${userId}/${productId}`
+     );
+ 
+     return response.data;
+   }
+ );
+ 
+ export const updateCartQuantity = createAsyncThunk(
+   "cart/updateCartQuantity",
+   async ({ userId, productId, quantity }) => {
+     const response = await api.put(
+       "/api/shop/cart/update-cart",
+       {
+         userId,
+         productId,
+         quantity,
+       }
+     );
+ 
+     return response.data;
+   }
 );
 
 const shoppingCartSlice = createSlice({

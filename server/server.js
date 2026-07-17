@@ -1,5 +1,6 @@
 require('dotenv').config();
 const express = require('express');
+const path = require('path');
 const mongoose = require("mongoose");
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
@@ -44,6 +45,14 @@ app.use("/api/shop/address", shopAddressRouter);
 app.use("/api/shop/order", shopOrderRouter);
 app.use("/api/shop/cart", shopCartRouter);
 app.use("/api/common/feature", commonFeatureRouter);
+
+// Serve frontend static assets in production
+app.use(express.static(path.join(__dirname, '../client/dist')));
+
+// Serve the index.html file for any client-side routes (React Router)
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../client/dist/index.html'));
+});
 
 // 3. Consolidated Database Connection
 console.log("Attempting to connect to MongoDB...");

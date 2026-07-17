@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import axios from "axios";
+import api from "../../lib/api";
 
 const initialState = {
     isAuthenticated: false,
@@ -10,7 +10,7 @@ const initialState = {
 export const registerUser = createAsyncThunk(
     "auth/register",
     async (formData) => {
-        const response = await axios.post("http://localhost:5000/api/auth/register", formData, { withCredentials: true });
+        const response = await api.post("/api/auth/register", formData);
         return response.data;
     }
 );
@@ -18,7 +18,7 @@ export const registerUser = createAsyncThunk(
 export const loginUser = createAsyncThunk(
     "auth/login",
     async (formData) => {
-        const response = await axios.post("http://localhost:5000/api/auth/login", formData, { withCredentials: true });
+        const response = await api.post("/api/auth/login", formData);
         return response.data;
     }
 );
@@ -26,7 +26,7 @@ export const loginUser = createAsyncThunk(
 export const logoutUser = createAsyncThunk(
     "auth/logout",
     async () => {
-        const response = await axios.post("http://localhost:5000/api/auth/logout",{}, { withCredentials: true });
+        const response = await api.post("/api/auth/logout", {});
         return response.data;
     }
 );
@@ -34,8 +34,7 @@ export const logoutUser = createAsyncThunk(
 export const checkAuth = createAsyncThunk(
     "auth/checkAuth",
     async () => {
-        const response = await axios.get("http://localhost:5000/api/auth/auth-middleware", {
-            withCredentials: true,
+        const response = await api.get("/api/auth/auth-middleware", {
             headers: {
                 'Cache-Control': 'no-cache, no-store, must-revalidate, proxy-revalidate',
                 'Expires': '0'

@@ -3,7 +3,7 @@ import { Input } from "../ui/input";
 import { Label } from "../ui/label";
 import { FileIcon, UploadCloudIcon, XIcon } from "lucide-react";
 import { Button } from "../ui/button";
-import axios from "axios";
+import api from "../../lib/api";
 
 
 
@@ -38,7 +38,7 @@ function ProductImageUpload({ imageFile, setImageFile, uploadedImage, setUploade
         const data = new FormData();
         data.append("my_file", imageFile);
         try {
-            const response = await axios.post('http://localhost:5000/api/admin/products/upload-image', data);
+            const response = await api.post('/api/admin/products/upload-image', data);
             console.log("Upload response:", response);
             if (response?.data?.success) {
                 setUploadedImage(response.data.result.url);
