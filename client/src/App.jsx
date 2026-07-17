@@ -5,7 +5,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useEffect } from 'react';
 import './App.css'
 import AuthLayout from "@/components/auth/layout.jsx";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import AuthLogin from "@/pages/auth/login.jsx";
 import AuthRegister from "@/pages/auth/register.jsx";
 import AdminLayout from "@/components/admin/layout.jsx";
@@ -40,6 +40,7 @@ function App() {
   return (
     <div className="flex flex-col overflow-hidden bg-white">
       <Routes>
+        <Route path="/" element={<Navigate to="/shop/home" />} />
         <Route path="/auth" element={
           <CheckAuth isAuthenticated={isAuthenticated} user={user} >
             <AuthLayout />
