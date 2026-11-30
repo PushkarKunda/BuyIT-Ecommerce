@@ -95,6 +95,9 @@ function ProductCard({ product, className, priority = false }) {
               alt={product?.title}
               loading={priority ? "eager" : "lazy"}
               decoding="async"
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+              }}
               className={cn(
                 "h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)]",
                 "group-hover:scale-[1.06]",

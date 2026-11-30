@@ -642,6 +642,9 @@ function Campaigns({ featureImages }) {
               src={feature.image}
               alt=""
               loading="lazy"
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+              }}
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1100ms] group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
@@ -737,7 +740,7 @@ function ShoppingHome() {
     dispatch(getFeatureImages());
   }, [dispatch]);
 
-  const products = productList || [];
+  const products = useMemo(() => productList || [], [productList]);
   const sections = useMemo(() => derivedSections(products), [products]);
   const topRated = useMemo(
     () =>

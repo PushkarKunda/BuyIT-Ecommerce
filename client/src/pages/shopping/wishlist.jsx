@@ -29,7 +29,6 @@ function ShoppingWishlist() {
     let added = 0;
     for (const item of available) {
       // Sequential so the server cart merges quantities predictably.
-      // eslint-disable-next-line no-await-in-loop
       const result = await dispatch(
         addToCart({ userId: user?.id, productId: item._id, quantity: 1 })
       );
