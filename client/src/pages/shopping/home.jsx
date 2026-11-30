@@ -22,6 +22,7 @@ import {
   CATEGORY_GROUPS,
   brandLabel,
   groupForCategory,
+  groupForSlug,
 } from "@/lib/catalog";
 import {
   compareAtPrice,
@@ -91,6 +92,7 @@ function TrustStrip() {
 }
 
 function categoryImage(products, group) {
+  if (!group?.categories?.length) return null;
   return (
     products
       .filter((product) => group.categories.includes(product.category))
@@ -500,7 +502,7 @@ function BrandTicker({ brands }) {
 
 function SeasonalCollections({ products }) {
   const home = groupForCategory("home-decoration");
-  const tech = groupForCategory("electronics");
+  const tech = groupForSlug("electronics");
   const homeProduct = categoryImage(products, home);
   const techProduct = categoryImage(products, tech);
 
