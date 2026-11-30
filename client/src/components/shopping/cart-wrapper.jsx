@@ -1,297 +1,110 @@
 import { useNavigate } from "react-router-dom";
+import { ArrowRight, ShoppingBag, Truck } from "lucide-react";
+import {
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+} from "../ui/sheet";
 import { Button } from "../ui/button";
-import { SheetContent, SheetHeader, SheetTitle } from "../ui/sheet";
 import UserCartItemsContent from "./cart-items";
-import { ShoppingBag, ArrowRight, Package } from "lucide-react";
+import { cartSubtotal, FREE_SHIPPING_THRESHOLD, totalsFor } from "@/lib/coupons";
+import { formatMoney } from "@/lib/product";
 
 function UserCartWrapper({ cartItems, setOpenCartSheet }) {
   const navigate = useNavigate();
+  const totals = totalsFor(cartItems);
+  const progress = Math.min(100, (cartSubtotal(cartItems) / FREE_SHIPPING_THRESHOLD) * 100);
 
-  const totalCartAmount =
-    cartItems && cartItems.length > 0
-      ? cartItems.reduce(
-          (sum, currentItem) =>
-            sum +
-            (currentItem?.salePrice > 0
-              ? currentItem?.salePrice
-              : currentItem?.price) *
-              currentItem?.quantity,
-          0
-        )
-      : 0;
-
-  const totalItems =
-    cartItems && cartItems.length > 0
-      ? cartItems.reduce((sum, item) => sum + item.quantity, 0)
-      : 0;
+  function go(path) {
+    navigate(path);
+    setOpenCartSheet(false);
+  }
 
   return (
-    <SheetContent className="sm:max-w-md flex flex-col p-0 overflow-hidden border-l-0 shadow-2xl"
-      style={{ background: "linear-gradient(180deg, #ffffff 0%, #f9fafb 100%)" }}
-    >
-      {/* Premium tall header */}
-      <SheetHeader
-        className="relative overflow-hidden flex-shrink-0"
-        style={{
-          background: "linear-gradient(145deg, #0f0c29 0%, #1a1a2e 40%, #24243e 70%, #302b63 100%)",
-          minHeight: "160px",
-          padding: "0",
-        }}
-      >
-        {/* Animated orb 1 — top right */}
-        <div style={{
-          position: "absolute", top: "-30px", right: "-30px",
-          width: "140px", height: "140px", borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(233,69,96,0.35) 0%, transparent 70%)",
-          animation: "orbFloat1 6s ease-in-out infinite",
-        }} />
-        {/* Animated orb 2 — bottom left */}
-        <div style={{
-          position: "absolute", bottom: "10px", left: "-20px",
-          width: "120px", height: "120px", borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(83,52,131,0.4) 0%, transparent 70%)",
-          animation: "orbFloat2 8s ease-in-out infinite",
-        }} />
-        {/* Animated orb 3 — center */}
-        <div style={{
-          position: "absolute", top: "40%", left: "40%",
-          width: "80px", height: "80px", borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(15,52,96,0.5) 0%, transparent 70%)",
-          animation: "orbFloat1 5s ease-in-out infinite reverse",
-        }} />
-
-        {/* Shimmer sweep */}
-        <div style={{
-          position: "absolute", inset: 0,
-          background: "linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.04) 50%, transparent 60%)",
-          animation: "shimmerSweep 3s ease-in-out infinite",
-        }} />
-
-        {/* Grid dot texture overlay */}
-        <div style={{
-          position: "absolute", inset: 0, opacity: 0.04,
-          backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)",
-          backgroundSize: "20px 20px",
-        }} />
-
-        {/* Content */}
-        <div className="relative flex flex-col px-6 pt-6 pb-8">
-          {/* Top row: icon + close area */}
-          <div className="flex items-start justify-between mb-4">
-            {/* Glowing icon box */}
-            <div style={{
-              width: "52px", height: "52px", borderRadius: "16px",
-              background: "linear-gradient(135deg, rgba(233,69,96,0.3), rgba(83,52,131,0.3))",
-              border: "1px solid rgba(255,255,255,0.15)",
-              backdropFilter: "blur(12px)",
-              display: "flex", alignItems: "center", justifyContent: "center",
-              boxShadow: "0 4px 20px rgba(233,69,96,0.25), inset 0 1px 0 rgba(255,255,255,0.1)",
-              animation: "iconGlow 3s ease-in-out infinite",
-            }}>
-              <ShoppingBag className="w-6 h-6 text-white" />
-            </div>
-
-            {/* Items count pill */}
-            {totalItems > 0 && (
-              <div style={{
-                background: "linear-gradient(135deg, #e94560, #c0392b)",
-                borderRadius: "999px",
-                padding: "4px 12px",
-                boxShadow: "0 4px 14px rgba(233,69,96,0.5)",
-                animation: "bounceIn 0.5s cubic-bezier(0.34,1.56,0.64,1)",
-              }}>
-                <span style={{ color: "white", fontSize: "12px", fontWeight: "700", letterSpacing: "0.03em" }}>
-                  {totalItems} item{totalItems > 1 ? "s" : ""}
-                </span>
-              </div>
-            )}
-          </div>
-
-          {/* Big title */}
-          <SheetTitle asChild>
-            <div>
-              <h2 style={{
-                fontSize: "26px", fontWeight: "800", color: "white",
-                letterSpacing: "-0.02em", lineHeight: 1.1, margin: 0,
-              }}>
-                Your Cart
-              </h2>
-              <p style={{
-                fontSize: "13px", color: "rgba(255,255,255,0.5)",
-                marginTop: "4px", fontWeight: "400",
-              }}>
-                {totalItems > 0
-                  ? `${totalItems} item${totalItems > 1 ? "s" : ""} ready for checkout`
-                  : "Start adding items to your cart"}
-              </p>
-            </div>
-          </SheetTitle>
-        </div>
-
-        {/* Wave SVG bottom edge */}
-        <div style={{ position: "absolute", bottom: -1, left: 0, right: 0, lineHeight: 0 }}>
-          <svg viewBox="0 0 400 20" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"
-            style={{ display: "block", width: "100%", height: "20px" }}>
-            <path d="M0,10 C100,20 300,0 400,10 L400,20 L0,20 Z"
-              fill="white" />
-          </svg>
-        </div>
+    <SheetContent className="w-full gap-0 border-l border-line bg-cream p-0 sm:max-w-[430px]">
+      <SheetHeader className="border-b border-line bg-white px-5 py-5 pr-12">
+        <SheetTitle className="flex items-center gap-2 text-[17px] font-extrabold tracking-[-0.03em]">
+          <ShoppingBag size={18} /> Your bag
+          <span className="rounded-full bg-sand px-2 py-0.5 text-[10px] font-bold text-muted-foreground">
+            {cartItems?.length || 0}
+          </span>
+        </SheetTitle>
+        <SheetDescription className="text-xs">
+          Carefully picked. Easily returned.
+        </SheetDescription>
       </SheetHeader>
 
-      {/* Scrollable Items Area */}
-      <div className="flex-1 overflow-y-auto px-5 py-3" style={{ scrollbarWidth: "thin" }}>
-        {cartItems && cartItems.length > 0 ? (
-          <div className="flex flex-col">
-            {cartItems.map((item, index) => (
+      {cartItems && cartItems.length > 0 ? (
+        <>
+          <div className="border-b border-line bg-white px-5 py-3">
+            <div className="flex items-center justify-between text-[10.5px] font-semibold">
+              <span className="flex items-center gap-1.5 text-ink">
+                <Truck size={13} className="text-ember" />
+                {totals.freeShippingRemaining > 0
+                  ? `${formatMoney(totals.freeShippingRemaining)} away from free delivery`
+                  : "Free delivery unlocked"}
+              </span>
+              <span className="text-muted-foreground">{formatMoney(FREE_SHIPPING_THRESHOLD)}</span>
+            </div>
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-sand">
               <div
-                key={item.productId}
-                style={{
-                  animation: `slideInRight 0.3s ease forwards`,
-                  animationDelay: `${index * 60}ms`,
-                  opacity: 0,
-                }}
+                className="h-full rounded-full bg-ember transition-all duration-500"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="flex-1 overflow-y-auto px-5">
+            <div className="divide-y divide-line">
+              {cartItems.map((item) => (
+                <UserCartItemsContent key={item.productId} cartItem={item} compact />
+              ))}
+            </div>
+          </div>
+
+          <div className="border-t border-line bg-white p-5">
+            <div className="flex items-center justify-between text-sm">
+              <span className="font-semibold text-muted-foreground">Subtotal</span>
+              <span className="text-lg font-extrabold tracking-[-0.03em]">{formatMoney(totals.subtotal)}</span>
+            </div>
+            <p className="mt-1 text-[10.5px] text-muted-foreground">
+              Delivery and savings calculated at checkout.
+            </p>
+            <div className="mt-4 grid gap-2">
+              <Button
+                onClick={() => go("/shop/checkout")}
+                className="h-11 w-full rounded-xl bg-ember text-[12.5px] font-extrabold text-white shadow-glow hover:bg-ember-dark"
               >
-                <UserCartItemsContent cartItem={item} />
-              </div>
-            ))}
-          </div>
-        ) : (
-          /* Empty state */
-          <div
-            className="flex flex-col items-center justify-center h-full py-24 text-center"
-            style={{ animation: "fadeInUp 0.5s ease forwards" }}
-          >
-            <div
-              className="w-24 h-24 rounded-3xl flex items-center justify-center mb-5"
-              style={{
-                background: "linear-gradient(135deg, #f3f4f6, #e5e7eb)",
-                animation: "float 3s ease-in-out infinite",
-              }}
-            >
-              <Package className="w-12 h-12 text-gray-300" />
-            </div>
-            <p className="text-base font-semibold text-gray-700">Your cart is empty</p>
-            <p className="text-sm text-gray-400 mt-1">Discover products and add them here</p>
-          </div>
-        )}
-      </div>
-
-      {/* Footer */}
-      {cartItems && cartItems.length > 0 && (
-        <div
-          className="px-5 py-5"
-          style={{
-            borderTop: "1px solid rgba(0,0,0,0.06)",
-            background: "white",
-            animation: "slideInUp 0.3s ease forwards",
-          }}
-        >
-          {/* Order summary card */}
-          <div
-            className="rounded-2xl p-4 mb-4"
-            style={{ background: "#f9fafb", border: "1px solid #f0f0f0" }}
-          >
-            <div className="flex justify-between items-center mb-2">
-              <span className="text-sm text-gray-500">Subtotal</span>
-              <span className="text-sm font-medium text-gray-700">${totalCartAmount.toFixed(2)}</span>
-            </div>
-            <div className="flex justify-between items-center mb-3">
-              <span className="text-sm text-gray-500">Shipping</span>
-              <span className="text-sm font-semibold text-emerald-600">Free 🎉</span>
-            </div>
-            <div style={{ borderTop: "1px dashed #e5e7eb" }} className="pt-3">
-              <div className="flex justify-between items-center">
-                <span className="font-bold text-gray-900">Total</span>
-                <span
-                  className="text-xl font-extrabold"
-                  style={{
-                    background: "linear-gradient(135deg, #1a1a2e, #0f3460)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                  }}
-                >
-                  ${totalCartAmount.toFixed(2)}
-                </span>
-              </div>
+                Checkout <ArrowRight size={15} />
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => go("/shop/cart")}
+                className="h-10 w-full rounded-xl border-line text-[12px] font-bold"
+              >
+                View full bag
+              </Button>
             </div>
           </div>
-
-          {/* Checkout Button */}
-          <Button
-            onClick={() => {
-              navigate("/shop/checkout");
-              setOpenCartSheet(false);
-            }}
-            className="w-full h-13 text-base font-bold rounded-2xl flex items-center justify-center gap-2 transition-all duration-200"
-            style={{
-              height: "52px",
-              background: "linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%)",
-              boxShadow: "0 4px 20px rgba(15, 52, 96, 0.4)",
-              border: "none",
-              color: "white",
-              letterSpacing: "0.02em",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.transform = "translateY(-1px)";
-              e.currentTarget.style.boxShadow = "0 8px 28px rgba(15, 52, 96, 0.5)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.transform = "translateY(0)";
-              e.currentTarget.style.boxShadow = "0 4px 20px rgba(15, 52, 96, 0.4)";
-            }}
-          >
-            Proceed to Checkout
-            <ArrowRight className="w-4 h-4" />
-          </Button>
-
-          <p className="text-center text-xs text-gray-400 mt-3">
-            🔒 Secure checkout · Free returns
+        </>
+      ) : (
+        <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
+          <span className="grid size-16 place-items-center rounded-2xl bg-sand text-ink">
+            <ShoppingBag size={26} strokeWidth={1.5} />
+          </span>
+          <h3 className="mt-5 text-lg font-extrabold tracking-[-0.03em]">Your bag is empty</h3>
+          <p className="mt-2 max-w-[260px] text-xs leading-relaxed text-muted-foreground">
+            Discover something worth keeping. New arrivals land every week.
           </p>
+          <Button
+            onClick={() => go("/shop/listing")}
+            className="mt-6 rounded-full bg-ink px-5 text-[12px] font-extrabold hover:bg-ember"
+          >
+            Start shopping <ArrowRight size={14} />
+          </Button>
         </div>
       )}
-
-      {/* Keyframe animations injected via style tag */}
-      <style>{`
-        @keyframes slideInRight {
-          from { opacity: 0; transform: translateX(20px); }
-          to   { opacity: 1; transform: translateX(0); }
-        }
-        @keyframes slideInUp {
-          from { opacity: 0; transform: translateY(12px); }
-          to   { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeInUp {
-          from { opacity: 0; transform: translateY(20px); }
-          to   { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes bounceIn {
-          0%   { transform: scale(0.5); opacity: 0; }
-          70%  { transform: scale(1.15); }
-          100% { transform: scale(1); opacity: 1; }
-        }
-        @keyframes float {
-          0%, 100% { transform: translateY(0px); }
-          50%       { transform: translateY(-8px); }
-        }
-        @keyframes orbFloat1 {
-          0%, 100% { transform: translate(0px, 0px) scale(1); }
-          33%      { transform: translate(10px, -15px) scale(1.05); }
-          66%      { transform: translate(-8px, 8px) scale(0.95); }
-        }
-        @keyframes orbFloat2 {
-          0%, 100% { transform: translate(0px, 0px) scale(1); }
-          40%      { transform: translate(-12px, -10px) scale(1.08); }
-          70%      { transform: translate(10px, 12px) scale(0.92); }
-        }
-        @keyframes shimmerSweep {
-          0%   { background-position: -200% center; }
-          100% { background-position: 200% center; }
-        }
-        @keyframes iconGlow {
-          0%, 100% { box-shadow: 0 4px 20px rgba(233,69,96,0.25), inset 0 1px 0 rgba(255,255,255,0.1); }
-          50%       { box-shadow: 0 6px 28px rgba(233,69,96,0.5), inset 0 1px 0 rgba(255,255,255,0.15); }
-        }
-      `}</style>
     </SheetContent>
   );
 }

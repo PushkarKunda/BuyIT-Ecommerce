@@ -6,6 +6,9 @@ import shoppingCartSlice from './shop/cart-slice/index.js'
 import commonFeatureSlice from './common-slice/index.js'
 import shopAddressSlice from './shop/address-slice/index.js'
 import shopOrderSlice from './shop/order-slice/index.js'
+import wishlistSlice from './shop/wishlist-slice/index.js'
+import browseSlice from './shop/browse-slice/index.js'
+import commerceExtrasSlice from './shop/commerce-extras-slice/index.js'
 
 const store = configureStore({
     reducer: {
@@ -15,7 +18,10 @@ const store = configureStore({
         shopCart: shoppingCartSlice,
         commonFeature: commonFeatureSlice,
         shopAddress: shopAddressSlice,
-        shopOrder: shopOrderSlice
+        shopOrder: shopOrderSlice,
+        wishlist: wishlistSlice,
+        browse: browseSlice,
+        commerceExtras: commerceExtrasSlice,
     },
 });
 

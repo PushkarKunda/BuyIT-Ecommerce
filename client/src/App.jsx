@@ -1,96 +1,138 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import { useSelector, useDispatch } from 'react-redux';
-import { useEffect } from 'react';
-import './App.css'
-import AuthLayout from "@/components/auth/layout.jsx";
+import { lazy, Suspense, useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
 import { Routes, Route, Navigate } from "react-router-dom";
-import AuthLogin from "@/pages/auth/login.jsx";
-import AuthRegister from "@/pages/auth/register.jsx";
+
+import AuthLayout from "@/components/auth/layout.jsx";
 import AdminLayout from "@/components/admin/layout.jsx";
-import AdminDashboard from "@/pages/admin/dashboard.jsx";
-import AdminProducts from "@/pages/admin/products.jsx";
-import AdminOrders from "@/pages/admin/orders.jsx";
-import AdminFeatures from "@/pages/admin/features.jsx";
 import ShoppingLayout from "@/components/shopping/layout.jsx";
-import NotFound from "@/pages/notFound/notFound.jsx";
-import ShoppingHome from "@/pages/shopping/home.jsx";
-import ShoppingListing from "@/pages/shopping/listing.jsx";
-import ShoppingCheckout from "@/pages/shopping/checkout.jsx";
-import ShoppingAccount from "@/pages/shopping/account.jsx";
-import StripeReturnPage from "@/pages/shopping/stripe-return.jsx";
-import PaymentSuccessPage from "@/pages/shopping/payment-success.jsx";
-import CheckAuth from './components/common/checkAuth';
-import UnauthPage from "@/pages/unauthPage/index.jsx";
-import { checkAuth } from './store/auth-slice';
+import CheckAuth from "./components/common/checkAuth";
+import RouteFallback from "./components/common/route-fallback";
+import { checkAuth } from "./store/auth-slice";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Toaster } from "@/components/ui/sonner";
 
+const AuthLogin = lazy(() => import("@/pages/auth/login.jsx"));
+const AuthRegister = lazy(() => import("@/pages/auth/register.jsx"));
+const AdminDashboard = lazy(() => import("@/pages/admin/dashboard.jsx"));
+const AdminProducts = lazy(() => import("@/pages/admin/products.jsx"));
+const AdminOrders = lazy(() => import("@/pages/admin/orders.jsx"));
+const AdminFeatures = lazy(() => import("@/pages/admin/features.jsx"));
+const NotFound = lazy(() => import("@/pages/notFound/notFound.jsx"));
+const ShoppingHome = lazy(() => import("@/pages/shopping/home.jsx"));
+const ShoppingListing = lazy(() => import("@/pages/shopping/listing.jsx"));
+const ShoppingCategory = lazy(() => import("@/pages/shopping/category.jsx"));
+const ShoppingSearch = lazy(() => import("@/pages/shopping/search.jsx"));
+const ProductPage = lazy(() => import("@/pages/shopping/product.jsx"));
+const ShoppingCart = lazy(() => import("@/pages/shopping/cart.jsx"));
+const ShoppingWishlist = lazy(() => import("@/pages/shopping/wishlist.jsx"));
+const ShoppingCheckout = lazy(() => import("@/pages/shopping/checkout.jsx"));
+const ShoppingAccount = lazy(() => import("@/pages/shopping/account.jsx"));
+const StripeReturnPage = lazy(() => import("@/pages/shopping/stripe-return.jsx"));
+const PaymentSuccessPage = lazy(
+  () => import("@/pages/shopping/payment-success.jsx")
+);
+const UnauthPage = lazy(() => import("@/pages/unauthPage/index.jsx"));
+
 function App() {
-  const {user, isAuthenticated, isLoading} = useSelector((state) => state.auth);
+  const { user, isAuthenticated, initialized } = useSelector(
+    (state) => state.auth
+  );
   const dispatch = useDispatch();
 
   useEffect(() => {
     dispatch(checkAuth());
   }, [dispatch]);
 
-  if(isLoading){
-    return <Skeleton className="w-[800] bg-black h-[600]"></Skeleton>
+  if (!initialized) {
+    return (
+      <div className="grid min-h-screen place-items-center bg-cream">
+        <Skeleton className="h-[420px] w-[min(90vw,720px)] rounded-[26px] bg-sand" />
+      </div>
+    );
   }
 
   return (
-    <div className="flex flex-col overflow-hidden bg-white">
-      <Routes>
-        <Route path="/" element={<Navigate to="/shop/home" />} />
-        <Route path="/auth" element={
-          <CheckAuth isAuthenticated={isAuthenticated} user={user} >
-            <AuthLayout />
-          </CheckAuth>
-        }>
-          <Route path="/auth/login" element={<AuthLogin />}></Route>
-          <Route path="/auth/register" element={<AuthRegister />}></Route>
-        </Route>
-        <Route path="/admin" element={
-          <CheckAuth isAuthenticated={isAuthenticated} user={user}>
-            <AdminLayout />
-          </CheckAuth>
-        }>
-          <Route path="/admin/dashboard" element={<AdminDashboard />} />
-          <Route path="/admin/products" element={<AdminProducts />} />
-          <Route path="/admin/orders" element={<AdminOrders />} />
-          <Route path="/admin/features" element={<AdminFeatures />} />
-        </Route>
-        <Route path="/shop" element={<ShoppingLayout />}>
-          <Route path="/shop/home" element={<ShoppingHome />} />
-          <Route path="/shop/listing" element={<ShoppingListing />} />
-          <Route path="/shop/checkout" element={
-            <CheckAuth isAuthenticated={isAuthenticated} user={user}>
-              <ShoppingCheckout />
-            </CheckAuth>
-          } />
-          <Route path="/shop/account" element={
-            <CheckAuth isAuthenticated={isAuthenticated} user={user}>
-              <ShoppingAccount />
-            </CheckAuth>
-          } />
-          <Route path="/shop/stripe-return" element={
-            <CheckAuth isAuthenticated={isAuthenticated} user={user}>
-              <StripeReturnPage />
-            </CheckAuth>
-          } />
-          <Route path="/shop/payment-success" element={
-            <CheckAuth isAuthenticated={isAuthenticated} user={user}>
-              <PaymentSuccessPage />
-            </CheckAuth>
-          } />
-        </Route>
-        <Route path="*" element={<NotFound />}></Route>
-        <Route path="/unauth-page" element={<UnauthPage />}></Route>
-      </Routes>
+    <div className="flex flex-col overflow-hidden bg-background">
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
+          <Route path="/" element={<Navigate to="/shop/home" replace />} />
+
+          <Route
+            path="/auth"
+            element={
+              <CheckAuth isAuthenticated={isAuthenticated} user={user}>
+                <AuthLayout />
+              </CheckAuth>
+            }
+          >
+            <Route path="/auth/login" element={<AuthLogin />} />
+            <Route path="/auth/register" element={<AuthRegister />} />
+          </Route>
+
+          <Route
+            path="/admin"
+            element={
+              <CheckAuth isAuthenticated={isAuthenticated} user={user}>
+                <AdminLayout />
+              </CheckAuth>
+            }
+          >
+            <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            <Route path="/admin/products" element={<AdminProducts />} />
+            <Route path="/admin/orders" element={<AdminOrders />} />
+            <Route path="/admin/features" element={<AdminFeatures />} />
+          </Route>
+
+          <Route path="/shop" element={<ShoppingLayout />}>
+            <Route index element={<Navigate to="/shop/home" replace />} />
+            <Route path="/shop/home" element={<ShoppingHome />} />
+            <Route path="/shop/listing" element={<ShoppingListing />} />
+            <Route path="/shop/category/:slug" element={<ShoppingCategory />} />
+            <Route path="/shop/search" element={<ShoppingSearch />} />
+            <Route path="/shop/product/:id" element={<ProductPage />} />
+            <Route path="/shop/cart" element={<ShoppingCart />} />
+            <Route path="/shop/wishlist" element={<ShoppingWishlist />} />
+            <Route
+              path="/shop/checkout"
+              element={
+                <CheckAuth isAuthenticated={isAuthenticated} user={user}>
+                  <ShoppingCheckout />
+                </CheckAuth>
+              }
+            />
+            <Route
+              path="/shop/account"
+              element={
+                <CheckAuth isAuthenticated={isAuthenticated} user={user}>
+                  <ShoppingAccount />
+                </CheckAuth>
+              }
+            />
+            <Route
+              path="/shop/stripe-return"
+              element={
+                <CheckAuth isAuthenticated={isAuthenticated} user={user}>
+                  <StripeReturnPage />
+                </CheckAuth>
+              }
+            />
+            <Route
+              path="/shop/payment-success"
+              element={
+                <CheckAuth isAuthenticated={isAuthenticated} user={user}>
+                  <PaymentSuccessPage />
+                </CheckAuth>
+              }
+            />
+          </Route>
+
+          <Route path="/unauth-page" element={<UnauthPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
       <Toaster />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

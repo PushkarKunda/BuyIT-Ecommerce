@@ -4,6 +4,7 @@ import api from "../../lib/api";
 const initialState = {
     isAuthenticated: false,
     isLoading: true,
+    initialized: false,
     user: null,
 };
 
@@ -77,10 +78,12 @@ const authSlice = createSlice({
             state.isLoading = true;
         }).addCase(checkAuth.fulfilled, (state, action) => {
             state.isLoading = false;
+            state.initialized = true;
             state.isAuthenticated = action.payload.success ? true : false;
             state.user = action.payload.success ? action.payload.user : null;
         }).addCase(checkAuth.rejected, (state) => {
             state.isLoading = false;
+            state.initialized = true;
             state.isAuthenticated = false;
             state.user = null;
         }).addCase(logoutUser.pending, (state) => {

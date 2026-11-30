@@ -1,75 +1,114 @@
+import { Suspense } from "react";
 import { Outlet } from "react-router-dom";
-import "../../pages/auth/styling/auth.css";
-import { Sparkles, ShieldCheck, Zap } from "lucide-react";
+import { BadgeCheck, RotateCcw, ShieldCheck, Truck } from "lucide-react";
+
+import BrandLogo from "@/components/shopping/brand-logo";
+import CategoryIcon from "@/components/shopping/category-icon";
+import { Skeleton } from "@/components/ui/skeleton";
+import { CATEGORY_GROUPS } from "@/lib/catalog";
+
+const PERKS = [
+  { icon: Truck, title: "Free delivery over $50", copy: "Tracked door to door" },
+  { icon: RotateCcw, title: "30-day returns", copy: "No-fuss, no questions" },
+  { icon: ShieldCheck, title: "Secure checkout", copy: "Protected payments" },
+];
 
 function AuthLayout() {
   return (
-    <div className="flex min-h-screen w-screen overflow-x-hidden font-sans">
-      {/* Left panel (visual brand container) */}
-      <div className="hidden lg:flex relative items-center justify-center auth-bg-gradient px-12 w-1/2 overflow-hidden">
-        {/* Floating animated ambient light orbs */}
-        <div className="glowing-orbs" />
-        
-        {/* Glassmorphic display panel */}
-        <div className="relative z-10 glass-panel p-10 rounded-3xl max-w-lg text-center border-white/10 shadow-2xl">
-          {/* Custom SVG Vector Logo matching the tab icon */}
-          <svg className="w-20 h-20 mx-auto mb-6 drop-shadow-[0_4px_12px_rgba(233,69,96,0.3)]" viewBox="0 0 512 512">
-            <defs>
-              <linearGradient id="layout-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#302b63" />
-                <stop offset="100%" stop-color="#e94560" />
-              </linearGradient>
-              <linearGradient id="layout-glow-grad" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#0f3460" />
-                <stop offset="100%" stop-color="#00f2fe" />
-              </linearGradient>
-            </defs>
-            <rect width="512" height="512" rx="140" fill="url(#layout-bg-grad)" />
-            <g transform="translate(10, 10)">
-              <path d="M 160 140 L 310 246 L 160 352 Z" fill="url(#layout-glow-grad)" opacity="0.9" />
-              <path d="M 250 140 L 400 246 L 250 352 Z" fill="#ffffff" />
-              <path d="M 170 180 A 80 80 0 0 1 330 180" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" opacity="0.3" />
-            </g>
-          </svg>
+    <div className="flex min-h-screen bg-background">
+      <aside className="relative hidden w-[46%] overflow-hidden bg-ink p-10 text-cream lg:flex lg:flex-col">
+        <div className="absolute -right-24 -top-24 size-[420px] rounded-full bg-ember/20 blur-[120px]" />
+        <div className="absolute -bottom-32 -left-16 size-[360px] rounded-full bg-gold/10 blur-[110px]" />
+        <div className="absolute inset-0 bg-grain opacity-[0.15]" />
 
-          {/* Heading */}
-          <h1 className="text-4xl font-extrabold tracking-tight text-white mb-3">
-            Welcome to <span className="text-gradient">PushIT</span>
+        <div className="relative">
+          <BrandLogo tone="light" />
+        </div>
+
+        <div className="relative my-auto max-w-md">
+          <p className="eyebrow text-cream/45">
+            <span className="h-px w-6 bg-cream/25" />
+            The everything store
+          </p>
+          <h1 className="mt-4 font-display text-[52px] leading-[0.98] tracking-[-0.03em] text-cream xl:text-[60px]">
+            Good things,
+            <br />
+            <span className="text-ember">carefully found.</span>
           </h1>
-          
-          {/* Description */}
-          <p className="text-gray-300 text-base leading-relaxed mb-8">
-            Experience next-generation shopping. Discover curated premium selections, secure single-tap payments, and lightning-fast logistics.
+          <p className="mt-5 max-w-sm text-[13px] leading-relaxed text-cream/55">
+            Tech, style, home and more — one considered edit, one simple
+            checkout, delivered with care.
           </p>
 
-          {/* Core Feature Badges */}
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <span className="badge-item">
-              <Zap className="h-4 w-4 text-cyan-400" />
-              ⚡ Fast Checkout
-            </span>
-            <span className="badge-item">
-              <ShieldCheck className="h-4 w-4 text-emerald-400" />
-              🔒 Secure Payments
-            </span>
-            <span className="badge-item">
-              <Sparkles className="h-4 w-4 text-pink-400" />
-              📦 Free Delivery
-            </span>
+          <div className="mt-8 grid grid-cols-5 gap-2">
+            {CATEGORY_GROUPS.map((group) => (
+              <div
+                key={group.slug}
+                className="flex flex-col items-center gap-1.5 rounded-xl bg-cream/[0.06] px-1 py-2.5 ring-1 ring-cream/10"
+                title={group.label}
+              >
+                <span
+                  className="grid size-7 place-items-center rounded-lg"
+                  style={{ background: group.accent, color: group.ink }}
+                >
+                  <CategoryIcon slug={group.slug} size={13} />
+                </span>
+                <span className="text-[7.5px] font-bold uppercase tracking-wide text-cream/45">
+                  {group.shortLabel}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 space-y-3">
+            {PERKS.map((perk) => (
+              <div key={perk.title} className="flex items-center gap-3">
+                <span className="grid size-8 place-items-center rounded-lg bg-cream/[0.07] text-gold ring-1 ring-cream/10">
+                  <perk.icon size={14} />
+                </span>
+                <div>
+                  <p className="text-[11px] font-extrabold text-cream">
+                    {perk.title}
+                  </p>
+                  <p className="text-[9.5px] text-cream/40">{perk.copy}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
-      </div>
 
-      {/* Right panel (form outlet container) */}
-      <div className="flex flex-1 items-center justify-center bg-gray-50/50 px-6 py-12 sm:px-10 lg:px-16 relative">
-        {/* Subtle mesh background detail for the form panel */}
-        <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none" />
-        
-        {/* Form container card (glass-card style) */}
-        <div className="relative z-10 w-full max-w-md p-8 sm:p-10 glass-card auth-page-enter">
-          <Outlet />
+        <div className="relative flex items-center gap-2 text-[9.5px] font-semibold text-cream/35">
+          <BadgeCheck size={12} className="text-gold" />
+          Trusted by thousands of shoppers · Rated 4.8/5
         </div>
-      </div>
+      </aside>
+
+      <main className="flex flex-1 items-center justify-center px-4 py-10 sm:px-6 lg:px-10">
+        <div className="w-full max-w-md">
+          <div className="mb-8 flex justify-center lg:hidden">
+            <BrandLogo />
+          </div>
+          <div className="rounded-[26px] border border-line bg-white p-6 shadow-soft sm:p-8">
+            <Suspense
+              fallback={
+                <div className="space-y-3">
+                  <Skeleton className="h-4 w-24 rounded-full bg-sand" />
+                  <Skeleton className="h-9 w-3/4 rounded-xl bg-sand" />
+                  <Skeleton className="h-11 w-full rounded-xl bg-sand" />
+                  <Skeleton className="h-11 w-full rounded-xl bg-sand" />
+                  <Skeleton className="h-11 w-full rounded-xl bg-ink/20" />
+                </div>
+              }
+            >
+              <Outlet />
+            </Suspense>
+          </div>
+          <p className="mt-5 text-center text-[10px] leading-relaxed text-muted-foreground">
+            By continuing you agree to BuyIT’s terms of service and privacy
+            policy.
+          </p>
+        </div>
+      </main>
     </div>
   );
 }

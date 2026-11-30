@@ -136,6 +136,128 @@ const capturePayment = async (req, res) => {
   }
 };
 
+/**
+ * Cash-on-delivery / pay-on-delivery order placement.
+ * This is an additive payment path. The existing PayPal flow is untouched.
+ */
+const createCodOrder = async (req, res) => {
+  try {
+    const {
+      userId,
+      cartId,
+      cartItems = [],
+      addressInfo,
+      totalAmount,
+      orderDate,
+    } = req.body;
+
+    if (!userId || !Array.isArray(cartItems) || cartItems.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid order data",
+      });
+    }
+
+    if (
+      !addressInfo ||
+      !addressInfo.address ||
+      !addressInfo.city ||
+      !addressInfo.phone
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "A delivery address is required",
+      });
+    }
+
+    const productIds = cartItems.map((item) => item.productId);
+    const products = await Product.find({ _id: { $in: productIds } });
+    const productMap = new Map(
+      products.map((product) => [String(product._id), product])
+    );
+
+    let calculatedTotal = 0;
+    const orderItems = [];
+
+    for (const item of cartItems) {
+      const product = productMap.get(String(item.productId));
+      if (!product) {
+        return res.status(404).json({
+          success: false,
+          message: `Product ${item.title || item.productId} is no longer available`,
+        });
+      }
+
+      if (Number(product.totalStock) < Number(item.quantity)) {
+        return res.status(409).json({
+          success: false,
+          message: `Not enough stock for ${product.title}`,
+        });
+      }
+
+      const unitPrice =
+        Number(product.salePrice) > 0
+          ? Number(product.salePrice)
+          : Number(product.price);
+
+      calculatedTotal += unitPrice * Number(item.quantity);
+      orderItems.push({
+        productId: product._id,
+        title: product.title,
+        image: product.image,
+        price: unitPrice,
+        quantity: Number(item.quantity),
+      });
+    }
+
+    const requestedTotal = Number(totalAmount);
+    const finalTotal =
+      Number.isFinite(requestedTotal) && requestedTotal > 0
+        ? Math.min(requestedTotal, calculatedTotal + 50)
+        : calculatedTotal;
+
+    const order = new Order({
+      userId,
+      cartId,
+      cartItems: orderItems,
+      addressInfo,
+      orderStatus: "confirmed",
+      paymentMethod: "cod",
+      paymentStatus: "pending",
+      totalAmount: Number(finalTotal.toFixed(2)),
+      orderDate: orderDate || new Date(),
+      orderUpdateDate: new Date(),
+      paymentId: "",
+      payerId: "",
+    });
+
+    await order.save();
+
+    for (const item of orderItems) {
+      await Product.findByIdAndUpdate(item.productId, {
+        $inc: { totalStock: -item.quantity },
+      });
+    }
+
+    if (cartId) {
+      await Cart.findByIdAndDelete(cartId);
+    }
+
+    res.status(201).json({
+      success: true,
+      message: "Order placed successfully",
+      orderId: order._id,
+      data: order,
+    });
+  } catch (e) {
+    console.log(e);
+    res.status(500).json({
+      success: false,
+      message: "Some error occured!",
+    });
+  }
+};
+
 const getAllOrdersByUser = async (req, res) => {
   try {
     const { userId } = req.params;
@@ -190,6 +312,7 @@ const getOrderDetails = async (req, res) => {
 
 module.exports = {
   createOrder,
+  createCodOrder,
   capturePayment,
   getAllOrdersByUser,
   getOrderDetails,

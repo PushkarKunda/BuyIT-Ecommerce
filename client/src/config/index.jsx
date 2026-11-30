@@ -201,28 +201,30 @@ export const shoppingViewHeaderMenuItems = [
 ]
 
 export const categoryOptionsMap = {
-    'beauty': "beauty",
-    'fragrances': "fragrances",
-    'furniture': "furniture",
-    'home-decoration': "home-decoration",
-    'laptops': "laptops",
-    'mens-shirts': "mens-shirts",
-    'mens-shoes': "mens-shoes",
-    'mens-watches': "mens-watches",
-    'mobile-accessories': "mobile-accessories",
-    'motorcycle': "motorcycle",
-    'skin-care': "skin-care",
-    'smartphones': "smartphones",
-    'sports-accessories': "sports-accessories",
-    'sunglasses': "sunglasses",
-    'tablets': "tablets",
-    'tops': "tops",
-    'vehicle': "vehicle",
-    'womens-bags': "womens-bags",
-    'womens-dresses': "womens-dresses",
-    'womens-jewellery': "womens-jewellery",
-    'womens-shoes': "womens-shoes",
-    'womens-watches': "womens-watches"
+    'beauty': "Beauty",
+    'fragrances': "Fragrances",
+    'furniture': "Furniture",
+    'home-decoration': "Home Decor",
+    'kitchen-accessories': "Kitchen & Dining",
+    'groceries': "Grocery & Essentials",
+    'laptops': "Laptops",
+    'mens-shirts': "Men's Shirts",
+    'mens-shoes': "Men's Shoes",
+    'mens-watches': "Men's Watches",
+    'mobile-accessories': "Mobile Accessories",
+    'motorcycle': "Motorcycles",
+    'skin-care': "Skin Care",
+    'smartphones': "Smartphones",
+    'sports-accessories': "Sports & Fitness",
+    'sunglasses': "Sunglasses",
+    'tablets': "Tablets",
+    'tops': "Tops",
+    'vehicle': "Vehicles",
+    'womens-bags': "Women's Bags",
+    'womens-dresses': "Women's Dresses",
+    'womens-jewellery': "Jewellery",
+    'womens-shoes': "Women's Shoes",
+    'womens-watches': "Women's Watches"
 }
 
 export const brandOptionsMap = {
@@ -384,6 +386,10 @@ export const filterOptions = {
 };
 
 export const sortOptions = [
+  { id: "popularity", label: "Most popular" },
+  { id: "newest", label: "Newest arrivals" },
+  { id: "rating", label: "Top rated" },
+  { id: "discount", label: "Biggest savings" },
   { id: "price-lowtohigh", label: "Price: Low to High" },
   { id: "price-hightolow", label: "Price: High to Low" },
   { id: "title-atoz", label: "Title: A to Z" },

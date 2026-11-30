@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import { Outlet } from "react-router-dom";
 import AdminHeader from "./header";
 import AdminSideBar from "./sideBar";
 import { useState } from "react";
+import RouteFallback from "@/components/common/route-fallback";
 function AdminLayout() {
 
     const [open, setOpen] = useState(false);
@@ -11,7 +13,9 @@ function AdminLayout() {
             <div className="flex flex-1 flex-col">
                 <AdminHeader setOpen={setOpen} />
                 <main className="flex-1 flex-col flex bg-muted/40 p-4 md:p-6">
-                    <Outlet />
+                    <Suspense fallback={<RouteFallback />}>
+                        <Outlet />
+                    </Suspense>
                 </main>
             </div>
         </div>

@@ -1,43 +1,44 @@
-import { Minus, Plus, Trash2 } from "lucide-react";
-import { Button } from "../ui/button";
-import { useDispatch, useSelector } from "react-redux";
-import { deleteCartItem, updateCartQuantity } from "@/store/shop/cart-slice";
-import { toast } from "sonner";
+import { Link } from "react-router-dom";
+import { Minus, Plus, Trash2, Heart, Loader2 } from "lucide-react";
 import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { toast } from "sonner";
 
-function UserCartItemsContent({ cartItem }) {
+import { deleteCartItem, updateCartQuantity } from "@/store/shop/cart-slice";
+import { saveForLater } from "@/store/shop/commerce-extras-slice";
+import { brandLabel } from "@/lib/catalog";
+import { effectivePrice, formatMoney } from "@/lib/product";
+
+function UserCartItemsContent({ cartItem, compact = false }) {
   const { user } = useSelector((state) => state.auth);
   const { cartItems } = useSelector((state) => state.shopCart);
   const { productList } = useSelector((state) => state.shopProducts);
   const dispatch = useDispatch();
-
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [quantityChanged, setQuantityChanged] = useState(null); // "up" | "down"
+  const [pending, setPending] = useState(false);
 
   function handleUpdateQuantity(getCartItem, typeOfAction) {
     if (typeOfAction === "plus") {
-      let getCartItems = cartItems.items || [];
-      if (getCartItems.length) {
-        const indexOfCurrentCartItem = getCartItems.findIndex(
-          (item) => item.productId === getCartItem?.productId
+      const current = (cartItems?.items || []).find(
+        (item) => item.productId === getCartItem?.productId
+      );
+      const product = (productList || []).find(
+        (item) => item._id === getCartItem?.productId
+      );
+      if (
+        current &&
+        product &&
+        Number(current.quantity) + 1 > Number(product.totalStock)
+      ) {
+        toast.error(
+          product.totalStock > 0
+            ? `Only ${product.totalStock} available for this item`
+            : "This item is currently sold out"
         );
-        const getCurrentProductIndex = productList.findIndex(
-          (product) => product._id === getCartItem?.productId
-        );
-        const getTotalStock = productList[getCurrentProductIndex].totalStock;
-        if (indexOfCurrentCartItem > -1) {
-          const getQuantity = getCartItems[indexOfCurrentCartItem].quantity;
-          if (getQuantity + 1 > getTotalStock) {
-            toast.error(`Only ${getQuantity} quantity can be added for this item`);
-            return;
-          }
-        }
+        return;
       }
     }
 
-    setQuantityChanged(typeOfAction === "plus" ? "up" : "down");
-    setTimeout(() => setQuantityChanged(null), 300);
-
+    setPending(true);
     dispatch(
       updateCartQuantity({
         userId: user?.id,
@@ -47,183 +48,128 @@ function UserCartItemsContent({ cartItem }) {
             ? getCartItem?.quantity + 1
             : getCartItem?.quantity - 1,
       })
-    ).then((data) => {
-      if (data?.payload?.success) {
-        toast.success("Cart updated");
-      }
-    });
+    )
+      .then((data) => {
+        if (data?.payload?.success) {
+          toast.success("Bag updated");
+        }
+      })
+      .finally(() => setPending(false));
   }
 
   function handleCartItemDelete(getCartItem) {
-    setIsDeleting(true);
-    setTimeout(() => {
-      dispatch(
-        deleteCartItem({ userId: user?.id, productId: getCartItem?.productId })
-      ).then((data) => {
+    setPending(true);
+    dispatch(
+      deleteCartItem({ userId: user?.id, productId: getCartItem?.productId })
+    )
+      .then((data) => {
         if (data?.payload?.success) {
-          toast.success("Item removed");
+          toast.success("Removed from bag");
         }
-      });
-    }, 300);
+      })
+      .finally(() => setPending(false));
   }
 
-  const itemPrice =
-    (cartItem?.salePrice > 0 ? cartItem?.salePrice : cartItem?.price) *
-    cartItem?.quantity;
+  function handleSaveForLater(item) {
+    dispatch(
+      saveForLater({
+        _id: item.productId,
+        title: item.title,
+        image: item.image,
+        price: item.price,
+        salePrice: item.salePrice,
+      })
+    );
+    handleCartItemDelete(item);
+  }
 
-  const unitPrice = cartItem?.salePrice > 0 ? cartItem?.salePrice : cartItem?.price;
+  const unitPrice = effectivePrice(cartItem);
 
   return (
-    <div
-      className="flex items-center gap-3 py-3.5"
-      style={{
-        borderBottom: "1px solid rgba(0,0,0,0.05)",
-        transition: "all 0.3s ease",
-        opacity: isDeleting ? 0 : 1,
-        transform: isDeleting ? "translateX(40px)" : "translateX(0)",
-      }}
-    >
-      {/* Product Image with hover zoom */}
-      <div
-        className="flex-shrink-0 overflow-hidden rounded-xl"
-        style={{
-          width: "72px",
-          height: "72px",
-          background: "#f3f4f6",
-          border: "1px solid #ebebeb",
-          boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
-        }}
+    <div className="group flex gap-3.5 py-4">
+      <Link
+        to={`/shop/product/${cartItem?.productId}`}
+        className="shrink-0 overflow-hidden rounded-xl bg-sand"
       >
         <img
           src={cartItem?.image}
           alt={cartItem?.title}
-          style={{
-            width: "72px",
-            height: "72px",
-            objectFit: "cover",
-            transition: "transform 0.3s ease",
-          }}
-          onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.08)")}
-          onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+          loading="lazy"
+          className="h-[86px] w-[72px] object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[104px] sm:w-[88px]"
         />
-      </div>
+      </Link>
 
-      {/* Info */}
-      <div className="flex-1 min-w-0">
-        <h3
-          className="font-semibold text-sm leading-snug text-gray-900"
-          style={{
-            display: "-webkit-box",
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: "vertical",
-            overflow: "hidden",
-          }}
-        >
-          {cartItem?.title}
-        </h3>
-
-        <p className="text-xs text-gray-400 mt-0.5">${unitPrice.toFixed(2)} each</p>
-
-        {/* Quantity Controls */}
-        <div className="flex items-center gap-1.5 mt-2">
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[9.5px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+              {brandLabel(cartItem?.brand)}
+            </p>
+            <Link
+              to={`/shop/product/${cartItem?.productId}`}
+              className="mt-0.5 line-clamp-2 text-[12.5px] font-bold leading-snug text-ink hover:text-ember-dark"
+            >
+              {cartItem?.title}
+            </Link>
+          </div>
           <button
-            disabled={cartItem?.quantity === 1}
-            onClick={() => handleUpdateQuantity(cartItem, "minus")}
-            className="w-6 h-6 rounded-lg flex items-center justify-center transition-all duration-150 disabled:opacity-30"
-            style={{
-              background: cartItem?.quantity === 1 ? "#f3f4f6" : "#1a1a2e",
-              color: cartItem?.quantity === 1 ? "#9ca3af" : "white",
-              border: "none",
-              cursor: cartItem?.quantity === 1 ? "not-allowed" : "pointer",
-            }}
-            onMouseEnter={(e) => {
-              if (cartItem?.quantity > 1) e.currentTarget.style.transform = "scale(1.15)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.transform = "scale(1)";
-            }}
+            type="button"
+            disabled={pending}
+            onClick={() => handleCartItemDelete(cartItem)}
+            className="grid size-7 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+            aria-label={`Remove ${cartItem?.title}`}
           >
-            <Minus className="w-3 h-3" />
-          </button>
-
-          <span
-            className="text-sm font-bold text-center"
-            style={{
-              minWidth: "24px",
-              animation: quantityChanged ? "quantityPop 0.25s ease" : "none",
-            }}
-          >
-            {cartItem?.quantity}
-          </span>
-
-          <button
-            onClick={() => handleUpdateQuantity(cartItem, "plus")}
-            className="w-6 h-6 rounded-lg flex items-center justify-center transition-all duration-150"
-            style={{
-              background: "#1a1a2e",
-              color: "white",
-              border: "none",
-              cursor: "pointer",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.transform = "scale(1.15)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.transform = "scale(1)";
-            }}
-          >
-            <Plus className="w-3 h-3" />
+            <Trash2 size={14} />
           </button>
         </div>
+
+        <div className="mt-auto flex items-end justify-between gap-2 pt-3">
+          <div className="flex items-center rounded-full border border-line bg-white">
+            <button
+              type="button"
+              disabled={cartItem?.quantity === 1 || pending}
+              onClick={() => handleUpdateQuantity(cartItem, "minus")}
+              className="grid size-7 place-items-center rounded-full text-ink transition-colors hover:bg-sand disabled:opacity-30"
+              aria-label="Decrease quantity"
+            >
+              <Minus size={12} />
+            </button>
+            <span className="min-w-7 text-center text-[11.5px] font-extrabold tabular-nums">
+              {pending ? <Loader2 size={11} className="mx-auto animate-spin" /> : cartItem?.quantity}
+            </span>
+            <button
+              type="button"
+              disabled={pending}
+              onClick={() => handleUpdateQuantity(cartItem, "plus")}
+              className="grid size-7 place-items-center rounded-full text-ink transition-colors hover:bg-sand disabled:opacity-30"
+              aria-label="Increase quantity"
+            >
+              <Plus size={12} />
+            </button>
+          </div>
+
+          <div className="text-right">
+            <p className="text-[13px] font-extrabold text-ink">
+              {formatMoney(unitPrice * Number(cartItem?.quantity || 1))}
+            </p>
+            {unitPrice !== Number(cartItem?.price) && (
+              <p className="text-[10.5px] text-muted-foreground line-through">
+                {formatMoney(Number(cartItem?.price) * Number(cartItem?.quantity || 1))}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {!compact && (
+          <button
+            type="button"
+            onClick={() => handleSaveForLater(cartItem)}
+            className="mt-2 inline-flex w-fit items-center gap-1 text-[10.5px] font-semibold text-muted-foreground transition-colors hover:text-ember"
+          >
+            <Heart size={11} /> Save for later
+          </button>
+        )}
       </div>
-
-      {/* Price + Delete */}
-      <div className="flex flex-col items-end gap-2 flex-shrink-0">
-        <span
-          className="text-sm font-extrabold"
-          style={{
-            background: "linear-gradient(135deg, #1a1a2e, #0f3460)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-          }}
-        >
-          ${itemPrice.toFixed(2)}
-        </span>
-
-        <button
-          onClick={() => handleCartItemDelete(cartItem)}
-          className="w-7 h-7 rounded-lg flex items-center justify-center transition-all duration-200"
-          style={{
-            background: "#fff0f0",
-            border: "1px solid #ffe4e4",
-            color: "#ef4444",
-            cursor: "pointer",
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background = "#ef4444";
-            e.currentTarget.style.color = "white";
-            e.currentTarget.style.transform = "scale(1.1)";
-            e.currentTarget.style.boxShadow = "0 2px 8px rgba(239,68,68,0.35)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = "#fff0f0";
-            e.currentTarget.style.color = "#ef4444";
-            e.currentTarget.style.transform = "scale(1)";
-            e.currentTarget.style.boxShadow = "none";
-          }}
-          aria-label="Remove item"
-        >
-          <Trash2 className="w-3.5 h-3.5" />
-        </button>
-      </div>
-
-      <style>{`
-        @keyframes quantityPop {
-          0%   { transform: scale(1); }
-          50%  { transform: scale(1.4); }
-          100% { transform: scale(1); }
-        }
-      `}</style>
     </div>
   );
 }

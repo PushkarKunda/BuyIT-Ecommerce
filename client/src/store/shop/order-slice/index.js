@@ -21,6 +21,18 @@ export const createNewOrder = createAsyncThunk(
   }
 );
 
+export const createCodOrder = createAsyncThunk(
+  "/order/createCodOrder",
+  async (orderData) => {
+    const response = await api.post(
+      "/api/shop/order/create-cod",
+      orderData
+    );
+
+    return response.data;
+  }
+);
+
 export const capturePayment = createAsyncThunk(
   "/order/capturePayment",
   async ({ paymentId, payerId, orderId }) => {
@@ -84,6 +96,21 @@ const shoppingOrderSlice = createSlice({
       .addCase(createNewOrder.rejected, (state) => {
         state.isLoading = false;
         state.approvalURL = null;
+        state.orderId = null;
+      })
+      .addCase(createCodOrder.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(createCodOrder.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.orderId = action.payload.orderId;
+        sessionStorage.setItem(
+          "currentOrderId",
+          JSON.stringify(action.payload.orderId)
+        );
+      })
+      .addCase(createCodOrder.rejected, (state) => {
+        state.isLoading = false;
         state.orderId = null;
       })
       .addCase(getAllOrdersByUserId.pending, (state) => {

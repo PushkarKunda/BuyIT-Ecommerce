@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
 import { FileIcon, UploadCloudIcon, XIcon } from "lucide-react";
@@ -13,7 +13,10 @@ function ProductImageUpload({ imageFile, setImageFile, uploadedImage, setUploade
 
     function handleImageChange(event) {
         const selectedFile = event.target.files?.[0];
-        if (selectedFile) setImageFile(selectedFile);
+        if (selectedFile) {
+            setImageFile(selectedFile);
+            uploadImageToCloudinary(selectedFile);
+        }
     }
 
     function handleDragOver(event) {
@@ -22,7 +25,10 @@ function ProductImageUpload({ imageFile, setImageFile, uploadedImage, setUploade
     function handleDrop(event) {
         event.preventDefault();
         const droppedFile = event.dataTransfer.files?.[0];
-        if (droppedFile) setImageFile(droppedFile);
+        if (droppedFile) {
+            setImageFile(droppedFile);
+            uploadImageToCloudinary(droppedFile);
+        }
     }
     function handleRemoveImage() {
         setImageFile(null);
@@ -33,10 +39,10 @@ function ProductImageUpload({ imageFile, setImageFile, uploadedImage, setUploade
 
     const [imageLoading, setImageLoading] = useState(false);
 
-    async function uploadImageToCloudinary() {
+    async function uploadImageToCloudinary(file) {
         setImageLoading(true);
         const data = new FormData();
-        data.append("my_file", imageFile);
+        data.append("my_file", file);
         try {
             const response = await api.post('/api/admin/products/upload-image', data);
             console.log("Upload response:", response);
@@ -52,10 +58,6 @@ function ProductImageUpload({ imageFile, setImageFile, uploadedImage, setUploade
             setImageLoading(false);
         }
     }
-
-    useEffect(() => {
-        if (imageFile !== null) uploadImageToCloudinary()
-    }, [imageFile])
 
     return (
         <div className="flex flex-col w-full max-w-md mx-auto ">
