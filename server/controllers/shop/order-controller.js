@@ -6,6 +6,13 @@ const stripe = require("../../helpers/stripe");
 
 const createOrder = async (req, res) => {
   try {
+    if (!stripe) {
+      return res.status(503).json({
+        success: false,
+        message: "Stripe is not configured on the server (missing STRIPE_SECRET_KEY).",
+      });
+    }
+
     const {
       userId,
       cartItems,
@@ -76,6 +83,13 @@ const createOrder = async (req, res) => {
 
 const capturePayment = async (req, res) => {
   try {
+    if (!stripe) {
+      return res.status(503).json({
+        success: false,
+        message: "Stripe is not configured on the server (missing STRIPE_SECRET_KEY).",
+      });
+    }
+
     const { paymentId, orderId } = req.body;
 
     let order = await Order.findById(orderId);
