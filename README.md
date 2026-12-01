@@ -11,6 +11,23 @@ A modern, full-stack e-commerce application built with the **MERN stack** (Mongo
 *   **Image Uploads**: Integrated with **Cloudinary** and **Multer** for seamless media management.
 *   **Routing**: Dynamic client-side routing with **React Router v7**.
 
+## 📸 Screenshots
+
+### Storefront & Homepage
+![BuyIT Homepage](docs/images/home.png)
+
+### Product Catalog & Filters
+![BuyIT Catalog Listing](docs/images/listing.png)
+
+### Department / Category View
+![BuyIT Electronics Category](docs/images/category.png)
+
+### Product Detail Page
+![BuyIT Product Detail](docs/images/product-detail.png)
+
+### Authentication
+![BuyIT Sign In](docs/images/login.png)
+
 ## 🛠️ Tech Stack
 
 ### Client
@@ -60,6 +77,8 @@ A modern, full-stack e-commerce application built with the **MERN stack** (Mongo
     CLOUDINARY_CLOUD_NAME=your_cloud_name
     CLOUDINARY_API_KEY=your_api_key
     CLOUDINARY_API_SECRET=your_api_secret
+    STRIPE_SECRET_KEY=your_stripe_secret_key
+    CLIENT_URL=http://localhost:5173
     ```
 
 4.  **Run the Application**

@@ -1,10 +1,9 @@
 {
-  "name": "pushit-ecommerce-root",
+  "name": "buyit-ecommerce-root",
   "version": "1.0.0",
-  "description": "Root orchestrator for PushIt Ecommerce",
+  "description": "Root workspace for BuyIT Ecommerce",
   "scripts": {
     "install-all": "npm install --include=dev --prefix client && npm install --prefix server",
-    "build-client": "npm run build --prefix client",
-    "start": "node server/server.js"
+    "build-client": "npm run build --prefix client"
   }
 }

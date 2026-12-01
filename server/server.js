@@ -17,9 +17,19 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // 1. Middleware Configuration
-app.use(    
+const allowedOrigins = [
+    "http://localhost:5173",
+    process.env.CLIENT_URL,
+].filter(Boolean);
+
+app.use(
     cors({
-        origin: "http://localhost:5173",
+        origin: (origin, callback) => {
+            if (!origin || allowedOrigins.includes(origin) || process.env.VERCEL) {
+                return callback(null, true);
+            }
+            return callback(new Error("Not allowed by CORS"));
+        },
         methods: ["GET", "POST", "PUT", "DELETE"],
         allowedHeaders: [
             "Content-Type",
@@ -35,6 +45,40 @@ app.use(
 app.use(cookieParser());
 app.use(express.json());
 
+// Database connection helper (cached across Vercel serverless invocations)
+let cachedDbPromise = null;
+function connectToDatabase() {
+    if (mongoose.connection.readyState === 1) {
+        return Promise.resolve(mongoose.connection);
+    }
+    if (!cachedDbPromise) {
+        cachedDbPromise = mongoose
+            .connect(process.env.MONGO_URI, {
+                serverSelectionTimeoutMS: 5000,
+                family: 4,
+            })
+            .then((conn) => {
+                console.log("Connected to MongoDB successfully!");
+                return conn;
+            })
+            .catch((err) => {
+                cachedDbPromise = null;
+                throw err;
+            });
+    }
+    return cachedDbPromise;
+}
+
+app.use(async (req, res, next) => {
+    try {
+        await connectToDatabase();
+        next();
+    } catch (err) {
+        console.error("MongoDB Connection Error:", err.message);
+        res.status(500).json({ success: false, message: "Database connection failed" });
+    }
+});
+
 // 2. Routes
 app.use("/api/auth", authRouter);
 app.use("/api/admin/products", adminProductsRouter);
@@ -46,42 +90,31 @@ app.use("/api/shop/order", shopOrderRouter);
 app.use("/api/shop/cart", shopCartRouter);
 app.use("/api/common/feature", commonFeatureRouter);
 
-// Serve frontend static assets in production
-const fs = require('fs');
-const frontendDistPath = path.join(__dirname, '../client/dist');
-const indexHtmlPath = path.join(frontendDistPath, 'index.html');
+// Serve frontend static assets & start HTTP server when running outside Vercel
+if (!process.env.VERCEL) {
+    const fs = require('fs');
+    const frontendDistPath = path.join(__dirname, '../client/dist');
+    const indexHtmlPath = path.join(frontendDistPath, 'index.html');
 
-console.log("Serving frontend static assets from:", frontendDistPath);
-console.log("Checking if index.html exists:", fs.existsSync(indexHtmlPath));
-
-app.use(express.static(frontendDistPath));
-
-// Serve the index.html file for any client-side routes (React Router)
-app.get(/.*/, (req, res) => {
-  res.sendFile(indexHtmlPath, (err) => {
-    if (err) {
-      console.error("Error sending index.html:", err);
-      if (!res.headersSent) {
-        res.status(500).send("Error loading frontend: " + err.message);
-      }
+    if (fs.existsSync(indexHtmlPath)) {
+        app.use(express.static(frontendDistPath));
+        app.get(/.*/, (req, res) => {
+            res.sendFile(indexHtmlPath, (err) => {
+                if (err && !res.headersSent) {
+                    res.status(500).send("Error loading frontend: " + err.message);
+                }
+            });
+        });
     }
-  });
-});
 
-// 3. Consolidated Database Connection
-console.log("Attempting to connect to MongoDB...");
+    connectToDatabase()
+        .then(() => {
+            app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+        })
+        .catch((err) => {
+            console.error("MongoDB Connection Error: ", err.message);
+            process.exit(1);
+        });
+}
 
-mongoose.connect(process.env.MONGO_URI, {
-    serverSelectionTimeoutMS: 5000,
-    family: 4, // <--- THIS is the key fix for the ECONNREFUSED DNS error
-})
-    .then(() => {
-        console.log("Connected to MongoDB successfully!");
-        // Only start the server AFTER the database is connected
-        app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
-    })
-    .catch(err => {
-        console.error("MongoDB Connection Error: ", err.message);
-        // Log the full error for debugging but don't let the app hang in a broken state
-        process.exit(1);
-    });
+module.exports = app;
