@@ -3,9 +3,9 @@ const cloudinary = require('cloudinary').v2;
 const multer = require("multer");
 
 cloudinary.config({
-    cloud_name: "dnahyuqxs",
-    api_key: "921667883752761",
-    api_secret: "tdLL9PPqS6bs_VzU5TVt1-0HG6Q"
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
 
 });
 

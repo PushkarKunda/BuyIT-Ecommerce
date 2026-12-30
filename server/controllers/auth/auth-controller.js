@@ -50,11 +50,12 @@ const loginUser = async(req,res) => {
             return res.json({success: false, message: "Invalid password. Please try again."})
         }
 
-        const token = jwt.sign({id:checkUser._id, role:checkUser.role, email: checkUser.email, userName: checkUser.userName}, 'CLIENT_SECRET_KEY', {expiresIn:"60m"});
+        const token = jwt.sign({id:checkUser._id, role:checkUser.role, email: checkUser.email, userName: checkUser.userName}, process.env.JWT_SECRET, {expiresIn:"60m"});
 
         res.cookie("token",token,{
             httpOnly:true,
-            secure:false,
+            secure: Boolean(process.env.VERCEL) || process.env.NODE_ENV === 'production',
+            sameSite: 'lax',
         }).json({
             success:true,
             message:"User logged in successfully",
@@ -93,21 +94,43 @@ const authMiddleware = async(req,res,next) => {
         }
     try{
         
-        const decodedToken = jwt.verify(token, 'CLIENT_SECRET_KEY');
+        const decodedToken = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });
         req.user = decodedToken;
-        next();
     }catch(e){
-        console.log(e);
-        res.status(500).json({
-            success:false,
-            message:"Something went wrong"
-        })
+        // Expired, forged, or JWT_SECRET missing: never let the request through
+        console.error("Auth rejected:", e.message);
+        return res.status(401).json({success: false, message: "Unauthorized"})
     }
+    next();
+}
+
+const requireAdmin = (req, res, next) => {
+    if(req.user?.role !== "admin"){
+        return res.status(403).json({success: false, message: "Admin access required"})
+    }
+    next();
+}
+
+// Require login on a router and tie every request to the logged-in user,
+// whatever userId the client sends in the body or URL.
+const protectUserRoutes = (router) => {
+    router.use(authMiddleware, (req, res, next) => {
+        if(req.body) req.body.userId = req.user.id;
+        next();
+    });
+    router.param("userId", (req, res, next, userId) => {
+        if(userId !== req.user.id){
+            return res.status(403).json({success: false, message: "Forbidden"})
+        }
+        next();
+    });
 }
 
 module.exports = {
     registerUser,
     loginUser,
     logoutUser,
-    authMiddleware
+    authMiddleware,
+    requireAdmin,
+    protectUserRoutes
 };
