@@ -102,12 +102,12 @@ function UserCartItemsContent({ cartItem, compact = false }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-[9.5px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+            <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
               {brandLabel(cartItem?.brand)}
             </p>
             <Link
               to={`/shop/product/${cartItem?.productId}`}
-              className="mt-0.5 line-clamp-2 text-[12.5px] font-bold leading-snug text-ink hover:text-ember-dark"
+              className="mt-0.5 line-clamp-2 text-[14px] font-bold leading-snug text-ink hover:text-ember-dark"
             >
               {cartItem?.title}
             </Link>
@@ -134,7 +134,7 @@ function UserCartItemsContent({ cartItem, compact = false }) {
             >
               <Minus size={12} />
             </button>
-            <span className="min-w-7 text-center text-[11.5px] font-extrabold tabular-nums">
+            <span className="min-w-7 text-center text-[13px] font-extrabold tabular-nums">
               {pending ? <Loader2 size={11} className="mx-auto animate-spin" /> : cartItem?.quantity}
             </span>
             <button
@@ -149,11 +149,11 @@ function UserCartItemsContent({ cartItem, compact = false }) {
           </div>
 
           <div className="text-right">
-            <p className="text-[13px] font-extrabold text-ink">
+            <p className="text-[14px] font-extrabold text-ink">
               {formatMoney(unitPrice * Number(cartItem?.quantity || 1))}
             </p>
             {unitPrice !== Number(cartItem?.price) && (
-              <p className="text-[10.5px] text-muted-foreground line-through">
+              <p className="text-[12px] text-muted-foreground line-through">
                 {formatMoney(Number(cartItem?.price) * Number(cartItem?.quantity || 1))}
               </p>
             )}
@@ -164,7 +164,7 @@ function UserCartItemsContent({ cartItem, compact = false }) {
           <button
             type="button"
             onClick={() => handleSaveForLater(cartItem)}
-            className="mt-2 inline-flex w-fit items-center gap-1 text-[10.5px] font-semibold text-muted-foreground transition-colors hover:text-ember"
+            className="mt-2 inline-flex w-fit items-center gap-1 text-[12px] font-semibold text-muted-foreground transition-colors hover:text-ember"
           >
             <Heart size={11} /> Save for later
           </button>

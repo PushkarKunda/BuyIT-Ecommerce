@@ -65,13 +65,13 @@ function AuthRegister() {
   return (
     <div>
       <div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-cream px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-cream px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
           <UserRound size={10} className="text-ember" /> Join BuyIT
         </span>
         <h1 className="mt-3 text-[26px] font-extrabold leading-tight tracking-[-0.05em] text-ink">
           Create your account
         </h1>
-        <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted-foreground">
+        <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
           Save favourites, track orders and check out faster. It takes less than
           a minute.
         </p>
@@ -79,7 +79,7 @@ function AuthRegister() {
 
       <form onSubmit={onSubmit} className="mt-6 space-y-4">
         <div className="grid gap-1.5">
-          <Label htmlFor="userName" className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
+          <Label htmlFor="userName" className="text-[12px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
             Username
           </Label>
           <div className="relative">
@@ -95,13 +95,13 @@ function AuthRegister() {
               }
               placeholder="How should we call you?"
               autoComplete="username"
-              className="h-11 rounded-xl border-line bg-cream/50 pl-9 text-[12.5px]"
+              className="h-11 rounded-xl border-line bg-cream/50 pl-9 text-[14px]"
             />
           </div>
         </div>
 
         <div className="grid gap-1.5">
-          <Label htmlFor="email" className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
+          <Label htmlFor="email" className="text-[12px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
             Email
           </Label>
           <div className="relative">
@@ -118,13 +118,13 @@ function AuthRegister() {
                 setFormData({ ...formData, email: event.target.value })
               }
               placeholder="you@example.com"
-              className="h-11 rounded-xl border-line bg-cream/50 pl-9 text-[12.5px]"
+              className="h-11 rounded-xl border-line bg-cream/50 pl-9 text-[14px]"
             />
           </div>
         </div>
 
         <div className="grid gap-1.5">
-          <Label htmlFor="password" className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
+          <Label htmlFor="password" className="text-[12px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
             Password
           </Label>
           <div className="relative">
@@ -141,7 +141,7 @@ function AuthRegister() {
                 setFormData({ ...formData, password: event.target.value })
               }
               placeholder="At least 6 characters"
-              className="h-11 rounded-xl border-line bg-cream/50 pl-9 pr-10 text-[12.5px]"
+              className="h-11 rounded-xl border-line bg-cream/50 pl-9 pr-10 text-[14px]"
             />
             <button
               type="button"
@@ -170,7 +170,7 @@ function AuthRegister() {
                 />
               ))}
             </div>
-            <span className="text-[9px] font-bold text-muted-foreground">
+            <span className="text-[11px] font-bold text-muted-foreground">
               {strengthLabels[strength]}
             </span>
           </div>
@@ -179,7 +179,7 @@ function AuthRegister() {
         <button
           type="submit"
           disabled={submitting}
-          className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-ink text-[12.5px] font-extrabold text-cream transition-colors hover:bg-ember disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-ink text-[14px] font-extrabold text-cream transition-colors hover:bg-ember disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? (
             <>
@@ -194,7 +194,7 @@ function AuthRegister() {
         </button>
       </form>
 
-      <p className="mt-5 text-center text-[11.5px] text-muted-foreground">
+      <p className="mt-5 text-center text-[13px] text-muted-foreground">
         Already have an account?{" "}
         <Link
           to="/auth/login"

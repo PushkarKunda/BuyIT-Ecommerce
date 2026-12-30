@@ -26,7 +26,7 @@ const initialAddressFormData = {
 function Field({ label, children, className }) {
   return (
     <div className={cn("grid gap-1.5", className)}>
-      <Label className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
+      <Label className="text-[12px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
         {label}
       </Label>
       {children}
@@ -139,12 +139,12 @@ function Address({ setCurrentSelectedAddress, selectedId }) {
     <div className="rounded-[22px] border border-line bg-white p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="text-[12.5px] font-extrabold text-ink">
+          <p className="text-[14px] font-extrabold text-ink">
             {addressList.length > 0
               ? "Saved addresses"
               : "Add a delivery address"}
           </p>
-          <p className="mt-0.5 text-[10.5px] text-muted-foreground">
+          <p className="mt-0.5 text-[12px] text-muted-foreground">
             {addressList.length > 0
               ? "Choose where this order should arrive."
               : "We’ll use this to deliver your order."}
@@ -163,7 +163,7 @@ function Address({ setCurrentSelectedAddress, selectedId }) {
               setFormOpen(true);
             }}
             disabled={atLimit}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-ink px-3 text-[10.5px] font-extrabold text-cream transition-colors hover:bg-ember disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-ink px-3 text-[12px] font-extrabold text-cream transition-colors hover:bg-ember disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Plus size={13} /> Add address
           </button>
@@ -194,7 +194,7 @@ function Address({ setCurrentSelectedAddress, selectedId }) {
           )}
         >
           <div className="mb-3 flex items-center justify-between">
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-ink">
+            <p className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-ink">
               {currentEditedId ? "Edit address" : "New address"}
             </p>
             {addressList.length > 0 && (
@@ -217,7 +217,7 @@ function Address({ setCurrentSelectedAddress, selectedId }) {
                   setFormData({ ...formData, address: event.target.value })
                 }
                 placeholder="Apartment, street, area"
-                className="h-10 rounded-lg border-line bg-white text-[12px]"
+                className="h-10 rounded-lg border-line bg-white text-[13px]"
               />
             </Field>
 
@@ -229,7 +229,7 @@ function Address({ setCurrentSelectedAddress, selectedId }) {
                     setFormData({ ...formData, city: event.target.value })
                   }
                   placeholder="City"
-                  className="h-10 rounded-lg border-line bg-white text-[12px]"
+                  className="h-10 rounded-lg border-line bg-white text-[13px]"
                 />
               </Field>
               <Field label="Pincode">
@@ -239,7 +239,7 @@ function Address({ setCurrentSelectedAddress, selectedId }) {
                     setFormData({ ...formData, pincode: event.target.value })
                   }
                   placeholder="Postal code"
-                  className="h-10 rounded-lg border-line bg-white text-[12px]"
+                  className="h-10 rounded-lg border-line bg-white text-[13px]"
                 />
               </Field>
               <Field label="Phone">
@@ -249,7 +249,7 @@ function Address({ setCurrentSelectedAddress, selectedId }) {
                     setFormData({ ...formData, phone: event.target.value })
                   }
                   placeholder="Contact number"
-                  className="h-10 rounded-lg border-line bg-white text-[12px]"
+                  className="h-10 rounded-lg border-line bg-white text-[13px]"
                 />
               </Field>
             </div>
@@ -261,7 +261,7 @@ function Address({ setCurrentSelectedAddress, selectedId }) {
                   setFormData({ ...formData, notes: event.target.value })
                 }
                 placeholder="Gate code, landmark, preferred time…"
-                className="min-h-16 rounded-lg border-line bg-white text-[12px]"
+                className="min-h-16 rounded-lg border-line bg-white text-[13px]"
               />
             </Field>
           </div>
@@ -269,7 +269,7 @@ function Address({ setCurrentSelectedAddress, selectedId }) {
           <button
             type="submit"
             disabled={!isFormValid}
-            className="mt-3 flex h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-ink text-[11px] font-extrabold text-cream transition-colors hover:bg-ember disabled:cursor-not-allowed disabled:opacity-40"
+            className="mt-3 flex h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-ink text-[12px] font-extrabold text-cream transition-colors hover:bg-ember disabled:cursor-not-allowed disabled:opacity-40"
           >
             {currentEditedId ? "Save changes" : "Save address"}
           </button>
@@ -277,7 +277,7 @@ function Address({ setCurrentSelectedAddress, selectedId }) {
       )}
 
       {addressList.length >= 3 && !showForm && (
-        <p className="mt-3 text-[10px] font-semibold text-muted-foreground">
+        <p className="mt-3 text-[12px] font-semibold text-muted-foreground">
           You’ve reached the 3-address limit. Remove one to add another.
         </p>
       )}

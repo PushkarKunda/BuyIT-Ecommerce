@@ -27,12 +27,12 @@ function DepartmentStrip() {
   return (
     <div className="mt-6 overflow-hidden rounded-[22px] border border-line bg-white p-3">
       <div className="mb-2 flex items-center justify-between px-1">
-        <p className="text-[9.5px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">
+        <p className="text-[12px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">
           Jump to a department
         </p>
         <Link
           to="/shop/listing"
-          className="text-[10px] font-bold text-ember hover:underline"
+          className="text-[12px] font-bold text-ember hover:underline"
         >
           Reset
         </Link>
@@ -50,7 +50,7 @@ function DepartmentStrip() {
             >
               <CategoryIcon slug={group.slug} size={14} />
             </span>
-            <span className="text-[11px] font-bold text-ink">
+            <span className="text-[12px] font-bold text-ink">
               {group.shortLabel}
             </span>
           </Link>

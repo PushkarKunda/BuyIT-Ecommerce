@@ -34,7 +34,7 @@ function EmptyState({
       {actionLabel && actionTo && (
         <Link
           to={actionTo}
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[12.5px] font-extrabold text-cream transition-colors hover:bg-ember"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[14px] font-extrabold text-cream transition-colors hover:bg-ember"
         >
           {actionLabel} <ArrowRight size={14} />
         </Link>

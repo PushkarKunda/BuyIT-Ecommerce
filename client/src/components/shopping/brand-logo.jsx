@@ -42,8 +42,8 @@ function BrandLogo({ className, compact = false, tone = "dark" }) {
         {!compact && (
           <span
             className={cn(
-              "mt-1 block text-[8.5px] font-extrabold uppercase tracking-[0.28em]",
-              tone === "light" ? "text-cream/45" : "text-muted-foreground"
+              "mt-1 hidden text-[11px] font-extrabold uppercase tracking-[0.18em] sm:block",
+              tone === "light" ? "text-cream/75" : "text-muted-foreground"
             )}
           >
             The everything store

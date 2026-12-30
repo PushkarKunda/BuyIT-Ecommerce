@@ -14,7 +14,7 @@ function NotFound() {
         <BrandLogo />
         <Link
           to="/shop/home"
-          className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-4 py-2 text-[10.5px] font-extrabold text-ink transition-colors hover:border-ink/20"
+          className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-4 py-2 text-[12px] font-extrabold text-ink transition-colors hover:border-ink/20"
         >
           <Home size={12} /> Home
         </Link>
@@ -31,7 +31,7 @@ function NotFound() {
         <h1 className="mt-2 max-w-xl text-[26px] font-extrabold leading-tight tracking-[-0.05em] text-ink sm:text-[34px]">
           This aisle doesn’t exist.
         </h1>
-        <p className="mt-3 max-w-md text-[12.5px] leading-relaxed text-muted-foreground">
+        <p className="mt-3 max-w-md text-[14px] leading-relaxed text-muted-foreground">
           The page may have moved, sold out, or taken a wrong turn. Let’s get you
           back to something worth finding.
         </p>
@@ -39,26 +39,26 @@ function NotFound() {
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
           <Link
             to="/shop/home"
-            className="inline-flex h-11 items-center gap-2 rounded-xl bg-ink px-5 text-[12px] font-extrabold text-cream transition-colors hover:bg-ember"
+            className="inline-flex h-11 items-center gap-2 rounded-xl bg-ink px-5 text-[13px] font-extrabold text-cream transition-colors hover:bg-ember"
           >
             <Home size={14} /> Back to home
           </Link>
           <Link
             to="/shop/listing"
-            className="inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-white px-5 text-[12px] font-extrabold text-ink transition-colors hover:bg-sand"
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-white px-5 text-[13px] font-extrabold text-ink transition-colors hover:bg-sand"
           >
             <Compass size={14} /> Browse the shop
           </Link>
           <Link
             to="/shop/search"
-            className="inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-white px-5 text-[12px] font-extrabold text-ink transition-colors hover:bg-sand"
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-white px-5 text-[13px] font-extrabold text-ink transition-colors hover:bg-sand"
           >
             <Search size={14} /> Search
           </Link>
         </div>
 
         <div className="mt-10 w-full max-w-3xl">
-          <p className="mb-3 text-[9.5px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">
+          <p className="mb-3 text-[12px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">
             Popular departments
           </p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
@@ -69,10 +69,10 @@ function NotFound() {
                 className="group flex items-center justify-between gap-2 rounded-xl border border-line bg-white px-3 py-2.5 text-left transition-colors hover:border-ink/20"
               >
                 <span>
-                  <span className="block text-[11px] font-extrabold text-ink">
+                  <span className="block text-[12px] font-extrabold text-ink">
                     {group.label}
                   </span>
-                  <span className="block text-[9px] text-muted-foreground">
+                  <span className="block text-[11px] text-muted-foreground">
                     {group.tagline}
                   </span>
                 </span>

@@ -24,17 +24,17 @@ function CategoryChildren({ group, scopedLeaf }) {
             <CategoryIcon slug={group.slug} size={16} />
           </span>
           <div>
-            <p className="text-[9.5px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">
+            <p className="text-[12px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">
               In this department
             </p>
-            <p className="text-[12px] font-extrabold text-ink">
+            <p className="text-[13px] font-extrabold text-ink">
               {categoryLabel(scopedLeaf) || group.label}
             </p>
           </div>
         </div>
         <Link
           to={`/shop/category/${group.slug}`}
-          className="inline-flex items-center gap-1 text-[10.5px] font-bold text-muted-foreground transition-colors hover:text-ink"
+          className="inline-flex items-center gap-1 text-[12px] font-bold text-muted-foreground transition-colors hover:text-ink"
         >
           <ArrowLeft size={11} /> All {group.label}
         </Link>
@@ -53,8 +53,8 @@ function CategoryChildren({ group, scopedLeaf }) {
               }
               className={
                 active
-                  ? "inline-flex items-center gap-1 rounded-full bg-ink px-3 py-1.5 text-[10.5px] font-bold text-cream"
-                  : "inline-flex items-center gap-1 rounded-full border border-line bg-cream px-3 py-1.5 text-[10.5px] font-bold text-ink/75 transition-colors hover:border-ink/20 hover:text-ink"
+                  ? "inline-flex items-center gap-1 rounded-full bg-ink px-3 py-1.5 text-[12px] font-bold text-cream"
+                  : "inline-flex items-center gap-1 rounded-full border border-line bg-cream px-3 py-1.5 text-[12px] font-bold text-ink/75 transition-colors hover:border-ink/20 hover:text-ink"
               }
             >
               {categoryLabel(category)}

@@ -13,8 +13,14 @@ function ShoppingLayout() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-cream"
+      >
+        Skip to content
+      </a>
       <ShoppingHeader />
-      <main className="flex-1">
+      <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <div key={location.pathname} className="page-enter">
           <Suspense fallback={<RouteFallback />}>
             <Outlet />

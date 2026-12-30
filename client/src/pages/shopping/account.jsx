@@ -46,14 +46,14 @@ function StatCard({ icon: Icon, label, value, hint, onClick }) {
         <Icon size={17} />
       </span>
       <span className="min-w-0">
-        <span className="block text-[9.5px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+        <span className="block text-[12px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
           {label}
         </span>
         <span className="mt-0.5 block text-[17px] font-extrabold leading-none tracking-[-0.04em] text-ink">
           {value}
         </span>
         {hint && (
-          <span className="mt-0.5 block truncate text-[9.5px] text-muted-foreground">
+          <span className="mt-0.5 block truncate text-[12px] text-muted-foreground">
             {hint}
           </span>
         )}
@@ -91,11 +91,11 @@ function SavedRow({ item }) {
       <div className="min-w-0 flex-1">
         <Link
           to={`/shop/product/${item._id}`}
-          className="line-clamp-2 text-[11.5px] font-bold leading-snug text-ink hover:text-ember-dark"
+          className="line-clamp-2 text-[13px] font-bold leading-snug text-ink hover:text-ember-dark"
         >
           {item.title}
         </Link>
-        <p className="mt-0.5 text-[10.5px] font-extrabold text-ink">
+        <p className="mt-0.5 text-[12px] font-extrabold text-ink">
           {formatMoney(item.salePrice > 0 ? item.salePrice : item.price)}
         </p>
       </div>
@@ -103,14 +103,14 @@ function SavedRow({ item }) {
         <button
           type="button"
           onClick={addToBag}
-          className="inline-flex h-8 items-center gap-1 rounded-lg bg-ink px-2.5 text-[10px] font-extrabold text-cream transition-colors hover:bg-ember"
+          className="inline-flex h-8 items-center gap-1 rounded-lg bg-ink px-2.5 text-[12px] font-extrabold text-cream transition-colors hover:bg-ember"
         >
           <ShoppingBag size={11} /> Add
         </button>
         <button
           type="button"
           onClick={() => dispatch(removeSavedItem(item._id))}
-          className="inline-flex items-center gap-1 text-[9.5px] font-semibold text-muted-foreground hover:text-red-600"
+          className="inline-flex items-center gap-1 text-[12px] font-semibold text-muted-foreground hover:text-red-600"
         >
           <Trash2 size={10} /> Remove
         </button>
@@ -157,7 +157,7 @@ function ShoppingAccount() {
 
   return (
     <div className="container-shell pb-16 pt-6 sm:pt-8">
-      <nav className="mb-4 flex items-center gap-1.5 text-[10.5px] font-semibold text-muted-foreground">
+      <nav className="mb-4 flex items-center gap-1.5 text-[12px] font-semibold text-muted-foreground">
         <Link to="/shop/home" className="hover:text-ink">
           Home
         </Link>
@@ -175,27 +175,27 @@ function ShoppingAccount() {
               {initials}
             </span>
             <div>
-              <p className="eyebrow text-cream/45">
+              <p className="eyebrow text-cream/75">
                 <span className="h-px w-5 bg-cream/25" />
                 My BuyIT account
               </p>
               <h1 className="mt-1 text-[26px] font-extrabold leading-none tracking-[-0.04em] text-cream sm:text-[32px]">
                 {user?.userName || "Welcome back"}
               </h1>
-              <p className="mt-1.5 text-[11px] font-medium text-cream/55">
+              <p className="mt-1.5 text-[12px] font-medium text-cream/75">
                 {user?.email}
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-cream/10 px-3 py-1.5 text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-cream/80 ring-1 ring-cream/15">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-cream/10 px-3 py-1.5 text-[12px] font-extrabold uppercase tracking-[0.12em] text-cream/80 ring-1 ring-cream/15">
               <ShieldCheck size={11} className="text-gold" /> Signed in
             </span>
             <button
               type="button"
               onClick={() => changeTab("orders")}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-cream px-4 text-[10.5px] font-extrabold text-ink transition-colors hover:bg-ember hover:text-white"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-cream px-4 text-[12px] font-extrabold text-ink transition-colors hover:bg-ember hover:text-white"
             >
               Track an order <ArrowRight size={12} />
             </button>
@@ -213,7 +213,7 @@ function ShoppingAccount() {
               key={item.label}
               className="rounded-xl bg-cream/[0.06] px-3 py-2 ring-1 ring-cream/10"
             >
-              <p className="text-[8.5px] font-extrabold uppercase tracking-[0.14em] text-cream/45">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-cream/75">
                 {item.label}
               </p>
               <p className="mt-0.5 text-[18px] font-extrabold leading-none text-cream">
@@ -233,12 +233,12 @@ function ShoppingAccount() {
             <TabsTrigger
               key={tab.id}
               value={tab.id}
-              className="h-auto shrink-0 gap-1.5 rounded-none px-3 py-2.5 text-[11px] font-extrabold after:bottom-0"
+              className="h-auto shrink-0 gap-1.5 rounded-none px-3 py-2.5 text-[12px] font-extrabold after:bottom-0"
             >
               <tab.icon size={13} />
               {tab.label}
               {tab.id === "wishlist" && wishlist.length > 0 && (
-                <span className="rounded-full bg-sand px-1.5 py-0.5 text-[8.5px] font-extrabold text-muted-foreground">
+                <span className="rounded-full bg-sand px-1.5 py-0.5 text-[11px] font-extrabold text-muted-foreground">
                   {wishlist.length}
                 </span>
               )}
@@ -275,45 +275,45 @@ function ShoppingAccount() {
             <div className="rounded-2xl border border-line bg-white p-5">
               <div className="flex items-center gap-2">
                 <UserRound size={15} className="text-ember" />
-                <h2 className="text-[13px] font-extrabold tracking-[-0.02em] text-ink">
+                <h2 className="text-[14px] font-extrabold tracking-[-0.02em] text-ink">
                   Account details
                 </h2>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <div className="rounded-xl bg-cream/60 p-3">
-                  <p className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
                     Name
                   </p>
-                  <p className="mt-1 text-[12px] font-bold text-ink">
+                  <p className="mt-1 text-[13px] font-bold text-ink">
                     {user?.userName || "—"}
                   </p>
                 </div>
                 <div className="rounded-xl bg-cream/60 p-3">
-                  <p className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
                     Email
                   </p>
-                  <p className="mt-1 truncate text-[12px] font-bold text-ink">
+                  <p className="mt-1 truncate text-[13px] font-bold text-ink">
                     {user?.email || "—"}
                   </p>
                 </div>
                 <div className="rounded-xl bg-cream/60 p-3">
-                  <p className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
                     Account type
                   </p>
-                  <p className="mt-1 text-[12px] font-bold capitalize text-ink">
+                  <p className="mt-1 text-[13px] font-bold capitalize text-ink">
                     {user?.role || "Customer"}
                   </p>
                 </div>
                 <div className="rounded-xl bg-cream/60 p-3">
-                  <p className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
                     Security
                   </p>
-                  <p className="mt-1 inline-flex items-center gap-1 text-[12px] font-bold text-success">
+                  <p className="mt-1 inline-flex items-center gap-1 text-[13px] font-bold text-success">
                     <ShieldCheck size={12} /> Protected
                   </p>
                 </div>
               </div>
-              <p className="mt-4 flex items-start gap-2 text-[10.5px] leading-relaxed text-muted-foreground">
+              <p className="mt-4 flex items-start gap-2 text-[12px] leading-relaxed text-muted-foreground">
                 <Sparkles size={13} className="mt-0.5 shrink-0 text-ember" />
                 Your details are used only to deliver orders and improve your
                 shopping experience. We never sell your data.
@@ -323,14 +323,14 @@ function ShoppingAccount() {
             <div className="space-y-4">
               <div className="rounded-2xl border border-line bg-white p-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-ink">
+                  <h2 className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-ink">
                     Latest order
                   </h2>
                   {recentOrder && (
                     <button
                       type="button"
                       onClick={() => changeTab("orders")}
-                      className="text-[10px] font-bold text-ember hover:underline"
+                      className="text-[12px] font-bold text-ember hover:underline"
                     >
                       View all
                     </button>
@@ -355,10 +355,10 @@ function ShoppingAccount() {
                         ))}
                       </div>
                       <div className="min-w-0">
-                        <p className="truncate text-[11px] font-extrabold text-ink">
+                        <p className="truncate text-[12px] font-extrabold text-ink">
                           #{String(recentOrder._id).slice(-8).toUpperCase()}
                         </p>
-                        <p className="text-[9.5px] capitalize text-muted-foreground">
+                        <p className="text-[12px] capitalize text-muted-foreground">
                           {recentOrder.orderStatus} ·{" "}
                           {formatMoney(recentOrder.totalAmount)}
                         </p>
@@ -367,20 +367,20 @@ function ShoppingAccount() {
                     <button
                       type="button"
                       onClick={() => changeTab("orders")}
-                      className="mt-3 flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-line text-[10px] font-bold text-ink hover:bg-cream"
+                      className="mt-3 flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-line text-[12px] font-bold text-ink hover:bg-cream"
                     >
                       Track this order <ArrowRight size={11} />
                     </button>
                   </div>
                 ) : (
                   <div className="mt-3 rounded-xl border border-dashed border-line bg-cream/40 p-4 text-center">
-                    <p className="text-[11px] font-bold text-ink">No orders yet</p>
-                    <p className="mt-1 text-[9.5px] text-muted-foreground">
+                    <p className="text-[12px] font-bold text-ink">No orders yet</p>
+                    <p className="mt-1 text-[12px] text-muted-foreground">
                       Your first find is waiting.
                     </p>
                     <Link
                       to="/shop/listing"
-                      className="mt-2 inline-flex items-center gap-1 text-[10px] font-extrabold text-ember hover:underline"
+                      className="mt-2 inline-flex items-center gap-1 text-[12px] font-extrabold text-ember hover:underline"
                     >
                       Shop now <ArrowRight size={11} />
                     </Link>
@@ -389,17 +389,17 @@ function ShoppingAccount() {
               </div>
 
               <div className="rounded-2xl border border-line bg-cream/60 p-4">
-                <p className="text-[10.5px] font-extrabold text-ink">
+                <p className="text-[12px] font-extrabold text-ink">
                   Need to change something?
                 </p>
-                <p className="mt-1 text-[9.5px] leading-relaxed text-muted-foreground">
+                <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
                   Update your delivery address or add a new one before your next
                   order.
                 </p>
                 <button
                   type="button"
                   onClick={() => changeTab("addresses")}
-                  className="mt-2 inline-flex items-center gap-1 text-[10px] font-extrabold text-ember hover:underline"
+                  className="mt-2 inline-flex items-center gap-1 text-[12px] font-extrabold text-ember hover:underline"
                 >
                   Manage addresses <ArrowRight size={11} />
                 </button>
@@ -420,13 +420,13 @@ function ShoppingAccount() {
           {wishlist.length > 0 ? (
             <>
               <div className="flex items-center justify-between">
-                <p className="text-[12px] font-extrabold text-ink">
+                <p className="text-[13px] font-extrabold text-ink">
                   {wishlist.length} saved{" "}
                   {wishlist.length === 1 ? "piece" : "pieces"}
                 </p>
                 <Link
                   to="/shop/wishlist"
-                  className="text-[10.5px] font-bold text-ember hover:underline"
+                  className="text-[12px] font-bold text-ember hover:underline"
                 >
                   Open wishlist
                 </Link>

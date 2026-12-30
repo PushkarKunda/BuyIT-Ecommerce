@@ -26,7 +26,7 @@ function AuthLayout() {
         </div>
 
         <div className="relative my-auto max-w-md">
-          <p className="eyebrow text-cream/45">
+          <p className="eyebrow text-cream/75">
             <span className="h-px w-6 bg-cream/25" />
             The everything store
           </p>
@@ -35,7 +35,7 @@ function AuthLayout() {
             <br />
             <span className="text-ember">carefully found.</span>
           </h1>
-          <p className="mt-5 max-w-sm text-[13px] leading-relaxed text-cream/55">
+          <p className="mt-5 max-w-sm text-[14px] leading-relaxed text-cream/75">
             Tech, style, home and more — one considered edit, one simple
             checkout, delivered with care.
           </p>
@@ -53,7 +53,7 @@ function AuthLayout() {
                 >
                   <CategoryIcon slug={group.slug} size={13} />
                 </span>
-                <span className="text-[7.5px] font-bold uppercase tracking-wide text-cream/45">
+                <span className="text-[7.5px] font-bold uppercase tracking-wide text-cream/75">
                   {group.shortLabel}
                 </span>
               </div>
@@ -67,17 +67,17 @@ function AuthLayout() {
                   <perk.icon size={14} />
                 </span>
                 <div>
-                  <p className="text-[11px] font-extrabold text-cream">
+                  <p className="text-[12px] font-extrabold text-cream">
                     {perk.title}
                   </p>
-                  <p className="text-[9.5px] text-cream/40">{perk.copy}</p>
+                  <p className="text-[12px] text-cream/75">{perk.copy}</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="relative flex items-center gap-2 text-[9.5px] font-semibold text-cream/35">
+        <div className="relative flex items-center gap-2 text-[12px] font-semibold text-cream/75">
           <BadgeCheck size={12} className="text-gold" />
           Trusted by thousands of shoppers · Rated 4.8/5
         </div>
@@ -103,7 +103,7 @@ function AuthLayout() {
               <Outlet />
             </Suspense>
           </div>
-          <p className="mt-5 text-center text-[10px] leading-relaxed text-muted-foreground">
+          <p className="mt-5 text-center text-[12px] leading-relaxed text-muted-foreground">
             By continuing you agree to BuyIT’s terms of service and privacy
             policy.
           </p>
