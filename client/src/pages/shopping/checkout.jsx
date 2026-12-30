@@ -43,7 +43,7 @@ function Step({ index, label, active, complete }) {
     <div className="flex items-center gap-2.5">
       <span
         className={cn(
-          "grid size-7 place-items-center rounded-full text-[10px] font-extrabold",
+          "grid size-7 place-items-center rounded-full text-[12px] font-extrabold",
           complete
             ? "bg-success text-white"
             : active
@@ -55,7 +55,7 @@ function Step({ index, label, active, complete }) {
       </span>
       <span
         className={cn(
-          "text-[10.5px] font-extrabold uppercase tracking-[0.12em]",
+          "text-[12px] font-extrabold uppercase tracking-[0.12em]",
           active || complete ? "text-ink" : "text-muted-foreground"
         )}
       >
@@ -76,17 +76,17 @@ function SummaryLine({ item }) {
           className="h-full w-full object-cover"
           loading="lazy"
         />
-        <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-ink text-[8px] font-extrabold text-cream">
+        <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-ink text-[11px] font-extrabold text-cream">
           {item.quantity}
         </span>
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[11px] font-bold text-ink">{item.title}</p>
-        <p className="text-[10px] text-muted-foreground">
+        <p className="truncate text-[12px] font-bold text-ink">{item.title}</p>
+        <p className="text-[12px] text-muted-foreground">
           {formatMoney(unit)} each
         </p>
       </div>
-      <span className="text-[11px] font-extrabold text-ink">
+      <span className="text-[12px] font-extrabold text-ink">
         {formatMoney(unit * Number(item.quantity || 1))}
       </span>
     </div>
@@ -241,7 +241,7 @@ function ShoppingCheckout() {
             <h1 className="relative mt-5 text-[30px] font-extrabold tracking-[-0.05em] sm:text-[38px]">
               Order confirmed
             </h1>
-            <p className="relative mt-2 text-[12.5px] text-cream/65">
+            <p className="relative mt-2 text-[14px] text-cream/65">
               Thank you, {user?.userName || "friend"}. Your order is in good
               hands.
             </p>
@@ -258,10 +258,10 @@ function ShoppingCheckout() {
                   key={entry.label}
                   className="rounded-xl border border-line bg-cream/60 p-3 text-center"
                 >
-                  <p className="text-[9.5px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+                  <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
                     {entry.label}
                   </p>
-                  <p className="mt-1 text-[13px] font-extrabold text-ink">
+                  <p className="mt-1 text-[14px] font-extrabold text-ink">
                     {entry.value}
                   </p>
                 </div>
@@ -269,15 +269,15 @@ function ShoppingCheckout() {
             </div>
 
             <div className="mt-4 rounded-xl border border-line bg-white p-3">
-              <p className="text-[9.5px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+              <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
                 Order number
               </p>
-              <p className="mt-1 break-all text-[12px] font-extrabold text-ink">
+              <p className="mt-1 break-all text-[13px] font-extrabold text-ink">
                 {placedOrder.orderId}
               </p>
             </div>
 
-            <p className="mt-4 flex items-start gap-2 text-[11.5px] leading-relaxed text-muted-foreground">
+            <p className="mt-4 flex items-start gap-2 text-[13px] leading-relaxed text-muted-foreground">
               <Truck size={15} className="mt-0.5 shrink-0 text-ember" />
               We’ll email you as soon as your parcel ships. You can track every
               step from your account.
@@ -287,14 +287,14 @@ function ShoppingCheckout() {
               <button
                 type="button"
                 onClick={() => navigate("/shop/account?tab=orders")}
-                className="flex h-11 items-center justify-center gap-2 rounded-xl bg-ink text-[12px] font-extrabold text-cream transition-colors hover:bg-ember"
+                className="flex h-11 items-center justify-center gap-2 rounded-xl bg-ink text-[13px] font-extrabold text-cream transition-colors hover:bg-ember"
               >
                 <Package size={15} /> View my orders
               </button>
               <button
                 type="button"
                 onClick={() => navigate("/shop/listing")}
-                className="flex h-11 items-center justify-center gap-2 rounded-xl border border-line bg-white text-[12px] font-extrabold text-ink transition-colors hover:bg-sand"
+                className="flex h-11 items-center justify-center gap-2 rounded-xl border border-line bg-white text-[13px] font-extrabold text-ink transition-colors hover:bg-sand"
               >
                 Continue shopping <ArrowRight size={14} />
               </button>
@@ -321,7 +321,7 @@ function ShoppingCheckout() {
 
   return (
     <div className="container-shell pb-16 pt-6 sm:pt-8">
-      <nav className="mb-4 flex items-center gap-1.5 text-[10.5px] font-semibold text-muted-foreground">
+      <nav className="mb-4 flex items-center gap-1.5 text-[12px] font-semibold text-muted-foreground">
         <Link to="/shop/cart" className="inline-flex items-center gap-1 hover:text-ink">
           <ArrowLeft size={11} /> Back to bag
         </Link>
@@ -338,7 +338,7 @@ function ShoppingCheckout() {
           <h1 className="mt-2 text-[32px] font-extrabold leading-[1.03] tracking-[-0.055em] text-ink sm:text-[44px]">
             Almost yours.
           </h1>
-          <p className="mt-1.5 text-[12px] font-semibold text-muted-foreground">
+          <p className="mt-1.5 text-[13px] font-semibold text-muted-foreground">
             {count} {count === 1 ? "item" : "items"} · {formatMoney(totals.total)}{" "}
             total
           </p>
@@ -357,7 +357,7 @@ function ShoppingCheckout() {
           {/* Delivery */}
           <section>
             <div className="mb-3 flex items-center gap-2">
-              <span className="grid size-7 place-items-center rounded-full bg-ink text-[10px] font-extrabold text-cream">
+              <span className="grid size-7 place-items-center rounded-full bg-ink text-[12px] font-extrabold text-cream">
                 1
               </span>
               <h2 className="text-[16px] font-extrabold tracking-[-0.03em] text-ink">
@@ -373,7 +373,7 @@ function ShoppingCheckout() {
           {/* Payment */}
           <section>
             <div className="mb-3 flex items-center gap-2">
-              <span className="grid size-7 place-items-center rounded-full bg-ink text-[10px] font-extrabold text-cream">
+              <span className="grid size-7 place-items-center rounded-full bg-ink text-[12px] font-extrabold text-cream">
                 2
               </span>
               <h2 className="text-[16px] font-extrabold tracking-[-0.03em] text-ink">
@@ -395,13 +395,13 @@ function ShoppingCheckout() {
                   <Banknote size={19} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-1.5 text-[12.5px] font-extrabold text-ink">
+                  <span className="flex items-center gap-1.5 text-[14px] font-extrabold text-ink">
                     Cash on delivery
-                    <span className="rounded-full bg-success/10 px-2 py-0.5 text-[8.5px] font-extrabold uppercase tracking-wide text-success">
+                    <span className="rounded-full bg-success/10 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-success">
                       Recommended
                     </span>
                   </span>
-                  <span className="mt-0.5 block text-[10.5px] leading-relaxed text-muted-foreground">
+                  <span className="mt-0.5 block text-[12px] leading-relaxed text-muted-foreground">
                     Pay in cash when your parcel arrives. No card details needed.
                   </span>
                 </span>
@@ -431,13 +431,13 @@ function ShoppingCheckout() {
                   <CreditCard size={19} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-1.5 text-[12.5px] font-extrabold text-ink">
+                  <span className="flex items-center gap-1.5 text-[14px] font-extrabold text-ink">
                     Card (Stripe)
-                    <span className="rounded-full bg-cream px-2 py-0.5 text-[8.5px] font-extrabold uppercase tracking-wide text-muted-foreground">
+                    <span className="rounded-full bg-cream px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-muted-foreground">
                       Instant
                     </span>
                   </span>
-                  <span className="mt-0.5 block text-[10.5px] leading-relaxed text-muted-foreground">
+                  <span className="mt-0.5 block text-[12px] leading-relaxed text-muted-foreground">
                     Pay securely with debit or credit card via Stripe Hosted Checkout.
                   </span>
                 </span>
@@ -458,7 +458,7 @@ function ShoppingCheckout() {
           {/* Review items */}
           <section>
             <div className="mb-3 flex items-center gap-2">
-              <span className="grid size-7 place-items-center rounded-full bg-ink text-[10px] font-extrabold text-cream">
+              <span className="grid size-7 place-items-center rounded-full bg-ink text-[12px] font-extrabold text-cream">
                 3
               </span>
               <h2 className="text-[16px] font-extrabold tracking-[-0.03em] text-ink">
@@ -466,7 +466,7 @@ function ShoppingCheckout() {
               </h2>
               <Link
                 to="/shop/cart"
-                className="ml-auto text-[10.5px] font-bold text-muted-foreground hover:text-ember"
+                className="ml-auto text-[12px] font-bold text-muted-foreground hover:text-ember"
               >
                 Edit bag
               </Link>
@@ -487,7 +487,7 @@ function ShoppingCheckout() {
                 Order summary
               </h2>
               {totals.freeShippingRemaining === 0 && subtotal > 0 && (
-                <span className="rounded-full bg-success/10 px-2 py-0.5 text-[8.5px] font-extrabold uppercase tracking-wide text-success">
+                <span className="rounded-full bg-success/10 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-success">
                   Free delivery
                 </span>
               )}
@@ -509,13 +509,13 @@ function ShoppingCheckout() {
                   }}
                   placeholder="Coupon code"
                   aria-label="Coupon code"
-                  className="h-9 min-w-0 flex-1 rounded-lg border border-line bg-cream px-3 text-[11px] font-bold uppercase tracking-wide text-ink outline-none placeholder:font-semibold placeholder:normal-case placeholder:tracking-normal placeholder:text-muted-foreground/70 focus:border-ink/25"
+                  className="h-9 min-w-0 flex-1 rounded-lg border border-line bg-cream px-3 text-[12px] font-bold uppercase tracking-wide text-ink outline-none placeholder:font-semibold placeholder:normal-case placeholder:tracking-normal placeholder:text-muted-foreground/70 focus:border-ink/25"
                 />
                 {activeCoupon ? (
                   <button
                     type="button"
                     onClick={removeCoupon}
-                    className="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-line px-3 text-[10.5px] font-bold text-muted-foreground hover:text-ember"
+                    className="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-line px-3 text-[12px] font-bold text-muted-foreground hover:text-ember"
                   >
                     <X size={11} /> Remove
                   </button>
@@ -523,31 +523,31 @@ function ShoppingCheckout() {
                   <button
                     type="button"
                     onClick={applyCoupon}
-                    className="h-9 shrink-0 rounded-lg bg-ink px-3.5 text-[10.5px] font-extrabold text-cream transition-colors hover:bg-ember"
+                    className="h-9 shrink-0 rounded-lg bg-ink px-3.5 text-[12px] font-extrabold text-cream transition-colors hover:bg-ember"
                   >
                     Apply
                   </button>
                 )}
               </div>
               {couponError && (
-                <p className="mt-1.5 text-[10px] font-semibold text-red-600">
+                <p className="mt-1.5 text-[12px] font-semibold text-red-600">
                   {couponError}
                 </p>
               )}
               {activeCoupon && (
-                <p className="mt-1.5 flex items-center gap-1.5 text-[10px] font-bold text-success">
+                <p className="mt-1.5 flex items-center gap-1.5 text-[12px] font-bold text-success">
                   <BadgePercent size={11} /> {activeCoupon.code} —{" "}
                   {activeCoupon.label}
                 </p>
               )}
               {couponCheck && !couponCheck.ok && !couponError && (
-                <p className="mt-1.5 text-[10px] font-semibold text-ember-dark">
+                <p className="mt-1.5 text-[12px] font-semibold text-ember-dark">
                   {couponCheck.message}
                 </p>
               )}
             </div>
 
-            <div className="mt-4 space-y-2 border-t border-line pt-4 text-[11.5px]">
+            <div className="mt-4 space-y-2 border-t border-line pt-4 text-[13px]">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">
                   Subtotal ({count} {count === 1 ? "item" : "items"})
@@ -569,7 +569,7 @@ function ShoppingCheckout() {
                 </span>
               </div>
               {totals.freeShippingRemaining > 0 && (
-                <p className="rounded-lg bg-cream px-2.5 py-1.5 text-[9.5px] font-semibold text-muted-foreground">
+                <p className="rounded-lg bg-cream px-2.5 py-1.5 text-[12px] font-semibold text-muted-foreground">
                   Add {formatMoney(totals.freeShippingRemaining)} more for free
                   delivery.
                 </p>
@@ -578,10 +578,10 @@ function ShoppingCheckout() {
 
             <div className="mt-4 flex items-end justify-between border-t border-line pt-4">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
+                <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
                   Total
                 </p>
-                <p className="mt-0.5 text-[10px] text-muted-foreground">
+                <p className="mt-0.5 text-[12px] text-muted-foreground">
                   {paymentMethod === "stripe" ? "Pay by card (Stripe)" : "Pay on delivery"}
                 </p>
               </div>
@@ -594,7 +594,7 @@ function ShoppingCheckout() {
               type="button"
               onClick={handlePlaceOrder}
               disabled={placing || items.length === 0}
-              className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-ember text-[13px] font-extrabold text-white shadow-glow transition-colors hover:bg-ember-dark disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-ember text-[14px] font-extrabold text-white shadow-glow transition-colors hover:bg-ember-dark disabled:cursor-not-allowed disabled:opacity-60"
             >
               {placing ? (
                 <>
@@ -610,7 +610,7 @@ function ShoppingCheckout() {
             </button>
 
             {!effectiveAddress && (
-              <p className="mt-2 flex items-center justify-center gap-1.5 text-[10px] font-semibold text-ember-dark">
+              <p className="mt-2 flex items-center justify-center gap-1.5 text-[12px] font-semibold text-ember-dark">
                 <MapPin size={11} /> Add a delivery address to continue
               </p>
             )}
@@ -623,7 +623,7 @@ function ShoppingCheckout() {
               ].map((item) => (
                 <div key={item.label} className="flex flex-col items-center gap-1">
                   <item.icon size={13} className="text-success" />
-                  <span className="text-[8.5px] font-bold uppercase tracking-wide text-muted-foreground">
+                  <span className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
                     {item.label}
                   </span>
                 </div>
@@ -633,7 +633,7 @@ function ShoppingCheckout() {
 
           <div className="mt-3 flex items-start gap-2 rounded-2xl border border-line bg-cream/60 p-3.5">
             <Sparkles size={15} className="mt-0.5 shrink-0 text-ember" />
-            <p className="text-[10.5px] leading-relaxed text-muted-foreground">
+            <p className="text-[12px] leading-relaxed text-muted-foreground">
               <span className="font-bold text-ink">Need a hand?</span> Our support
               team is here 7 days a week. Free returns within 30 days, always.
             </p>

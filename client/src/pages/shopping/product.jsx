@@ -106,7 +106,7 @@ function BadgePill({ badge }) {
   return (
     <span
       className={cn(
-        "rounded-full px-2.5 py-1 text-[10px] font-extrabold tracking-wide",
+        "rounded-full px-2.5 py-1 text-[12px] font-extrabold tracking-wide",
         tones[badge.tone] || tones.dark
       )}
     >
@@ -261,7 +261,7 @@ function ProductPage() {
 
   return (
     <div className="container-shell pb-24 pt-5 sm:pt-7 lg:pb-16">
-      <nav className="mb-5 flex flex-wrap items-center gap-1.5 text-[10.5px] font-semibold text-muted-foreground">
+      <nav className="mb-5 flex flex-wrap items-center gap-1.5 text-[12px] font-semibold text-muted-foreground">
         {productBreadcrumb(product).map((crumb, index) => (
           <span key={crumb.label} className="flex items-center gap-1.5">
             {index > 0 && (
@@ -307,7 +307,7 @@ function ProductPage() {
             >
               <Heart size={17} className={wishlisted ? "fill-current" : ""} />
             </button>
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-ink/45 to-transparent px-4 pb-3 pt-10 text-[9.5px] font-semibold text-cream/90">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-ink/45 to-transparent px-4 pb-3 pt-10 text-[12px] font-semibold text-cream/90">
               <span className="inline-flex items-center gap-1.5">
                 <Sparkles size={11} className="text-gold" /> Hover to inspect
               </span>
@@ -344,18 +344,18 @@ function ProductPage() {
           <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl border border-line bg-white p-3 text-center">
             <div>
               <Truck size={16} className="mx-auto text-ember" />
-              <p className="mt-1.5 text-[10px] font-extrabold text-ink">Free over $50</p>
-              <p className="text-[9px] text-muted-foreground">Tracked delivery</p>
+              <p className="mt-1.5 text-[12px] font-extrabold text-ink">Free over $50</p>
+              <p className="text-[11px] text-muted-foreground">Tracked delivery</p>
             </div>
             <div className="border-x border-line">
               <RotateCcw size={16} className="mx-auto text-ember" />
-              <p className="mt-1.5 text-[10px] font-extrabold text-ink">30-day returns</p>
-              <p className="text-[9px] text-muted-foreground">No-fuss policy</p>
+              <p className="mt-1.5 text-[12px] font-extrabold text-ink">30-day returns</p>
+              <p className="text-[11px] text-muted-foreground">No-fuss policy</p>
             </div>
             <div>
               <ShieldCheck size={16} className="mx-auto text-ember" />
-              <p className="mt-1.5 text-[10px] font-extrabold text-ink">Buyer protection</p>
-              <p className="text-[9px] text-muted-foreground">Secure checkout</p>
+              <p className="mt-1.5 text-[12px] font-extrabold text-ink">Buyer protection</p>
+              <p className="text-[11px] text-muted-foreground">Secure checkout</p>
             </div>
           </div>
         </div>
@@ -363,11 +363,11 @@ function ProductPage() {
         {/* Buy box */}
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-ember-dark">
+            <span className="text-[12px] font-extrabold uppercase tracking-[0.18em] text-ember-dark">
               {brandLabel(product.brand)}
             </span>
             <span className="size-1 rounded-full bg-line" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
               {categoryLabel(product.category)}
             </span>
           </div>
@@ -380,17 +380,17 @@ function ProductPage() {
             {rating ? (
               <RatingStars rating={rating} reviewCount={reviewCount} size={15} />
             ) : (
-              <span className="text-[11.5px] font-semibold text-muted-foreground">
+              <span className="text-[13px] font-semibold text-muted-foreground">
                 Be the first to rate this
               </span>
             )}
             <a
               href="#reviews"
-              className="text-[11px] font-bold text-ink/60 hover:text-ember"
+              className="text-[12px] font-bold text-ink/60 hover:text-ember"
             >
               Read reviews
             </a>
-            <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-1 text-[9.5px] font-extrabold text-success">
+            <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-1 text-[12px] font-extrabold text-success">
               <BadgeCheck size={11} /> Verified seller
             </span>
           </div>
@@ -398,18 +398,18 @@ function ProductPage() {
           <div className="mt-5">
             <Price product={product} size="xl" />
             {compare && (
-              <p className="mt-1.5 text-[11.5px] font-semibold text-success">
+              <p className="mt-1.5 text-[13px] font-semibold text-success">
                 You save {formatMoney(compare - effectivePrice(product))} (
                 {discount}% off)
               </p>
             )}
-            <p className="mt-1 text-[10.5px] text-muted-foreground">
+            <p className="mt-1 text-[12px] text-muted-foreground">
               Inclusive of all taxes · split into 4 interest-free payments at
               checkout
             </p>
           </div>
 
-          <p className="mt-5 text-[13px] leading-relaxed text-muted-foreground">
+          <p className="mt-5 text-[14px] leading-relaxed text-muted-foreground">
             {productSummary(product, 260) || "A considered everyday essential."}
           </p>
 
@@ -418,7 +418,7 @@ function ProductPage() {
               {highlights.slice(0, 4).map((highlight) => (
                 <li
                   key={highlight}
-                  className="flex items-start gap-2 text-[11.5px] font-medium text-ink/80"
+                  className="flex items-start gap-2 text-[13px] font-medium text-ink/80"
                 >
                   <Check size={13} className="mt-0.5 shrink-0 text-success" />
                   <span className="capitalize">{highlight}</span>
@@ -431,10 +431,10 @@ function ProductPage() {
             <div className="mt-6 space-y-4">
               <div>
                 <div className="mb-2 flex items-center justify-between">
-                  <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-ink">
+                  <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-ink">
                     Size
                   </p>
-                  <span className="text-[10px] font-semibold text-muted-foreground">
+                  <span className="text-[12px] font-semibold text-muted-foreground">
                     {selectedSize || "Select a size"}
                   </span>
                 </div>
@@ -445,7 +445,7 @@ function ProductPage() {
                       type="button"
                       onClick={() => setSelectedSize(size)}
                       className={cn(
-                        "min-w-11 rounded-lg border px-3 py-2 text-[11px] font-bold transition-colors",
+                        "min-w-11 rounded-lg border px-3 py-2 text-[12px] font-bold transition-colors",
                         selectedSize === size
                           ? "border-ink bg-ink text-cream"
                           : "border-line bg-white text-ink hover:border-ink/30"
@@ -461,10 +461,10 @@ function ProductPage() {
 
           <div className="mt-6">
             <div className="mb-2 flex items-center justify-between">
-              <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-ink">
+              <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-ink">
                 Colour
               </p>
-              <span className="text-[10px] font-semibold text-muted-foreground">
+              <span className="text-[12px] font-semibold text-muted-foreground">
                 {selectedColor || "As shown"}
               </span>
             </div>
@@ -503,10 +503,10 @@ function ProductPage() {
           <div className="mt-6 rounded-2xl border border-line bg-white p-4">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-[11px] font-extrabold text-ink">
+                <p className="text-[12px] font-extrabold text-ink">
                   {stockMessage(product)}
                 </p>
-                <p className="mt-0.5 text-[10.5px] text-muted-foreground">
+                <p className="mt-0.5 text-[12px] text-muted-foreground">
                   Arrives {deliveryWindow(product)}
                 </p>
               </div>
@@ -521,7 +521,7 @@ function ProductPage() {
                   >
                     <Minus size={13} />
                   </button>
-                  <span className="min-w-8 text-center text-[12px] font-extrabold tabular-nums">
+                  <span className="min-w-8 text-center text-[13px] font-extrabold tabular-nums">
                     {quantity}
                   </span>
                   <button
@@ -544,7 +544,7 @@ function ProductPage() {
                 type="button"
                 onClick={() => handleAdd()}
                 disabled={outOfStock || adding}
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-ink text-[13px] font-extrabold text-cream transition-colors hover:bg-ember disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-ink text-[14px] font-extrabold text-cream transition-colors hover:bg-ember disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {adding ? (
                   <>
@@ -563,7 +563,7 @@ function ProductPage() {
                 type="button"
                 onClick={() => handleAdd({ redirect: true })}
                 disabled={outOfStock || buying}
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-ink/15 bg-white text-[12.5px] font-extrabold text-ink transition-colors hover:border-ink/30 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-ink/15 bg-white text-[14px] font-extrabold text-ink transition-colors hover:border-ink/30 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {buying ? (
                   "Taking you to checkout…"
@@ -575,7 +575,7 @@ function ProductPage() {
               </button>
             </div>
 
-            <p className="mt-3 flex items-center justify-center gap-1.5 text-[10px] font-semibold text-muted-foreground">
+            <p className="mt-3 flex items-center justify-center gap-1.5 text-[12px] font-semibold text-muted-foreground">
               <ShieldCheck size={12} className="text-success" /> Secure checkout
               · Cash on delivery available
             </p>
@@ -584,14 +584,14 @@ function ProductPage() {
           {/* Details */}
           <div className="mt-6 divide-y divide-line rounded-2xl border border-line bg-white">
             <details open className="group px-4 py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between text-[11.5px] font-extrabold text-ink">
+              <summary className="flex cursor-pointer list-none items-center justify-between text-[13px] font-extrabold text-ink">
                 Product details
                 <ChevronRight
                   size={14}
                   className="text-muted-foreground transition-transform group-open:rotate-90"
                 />
               </summary>
-              <div className="pt-3 text-[12.5px] leading-relaxed text-muted-foreground">
+              <div className="pt-3 text-[14px] leading-relaxed text-muted-foreground">
                 {product.description ||
                   productSummary(product, 600) ||
                   "No description available for this product."}
@@ -601,7 +601,7 @@ function ProductPage() {
                   {product.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full bg-cream px-2.5 py-1 text-[9.5px] font-semibold capitalize text-muted-foreground"
+                      className="rounded-full bg-cream px-2.5 py-1 text-[12px] font-semibold capitalize text-muted-foreground"
                     >
                       {tag}
                     </span>
@@ -611,7 +611,7 @@ function ProductPage() {
             </details>
 
             <details className="group px-4 py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between text-[11.5px] font-extrabold text-ink">
+              <summary className="flex cursor-pointer list-none items-center justify-between text-[13px] font-extrabold text-ink">
                 Specifications
                 <ChevronRight
                   size={14}
@@ -624,10 +624,10 @@ function ProductPage() {
                     key={label}
                     className="flex items-start justify-between gap-4 border-b border-line/60 pb-2 last:border-0 last:pb-0"
                   >
-                    <dt className="text-[11px] font-semibold text-muted-foreground">
+                    <dt className="text-[12px] font-semibold text-muted-foreground">
                       {label}
                     </dt>
-                    <dd className="max-w-[65%] text-right text-[11px] font-bold text-ink">
+                    <dd className="max-w-[65%] text-right text-[12px] font-bold text-ink">
                       {value}
                     </dd>
                   </div>
@@ -636,14 +636,14 @@ function ProductPage() {
             </details>
 
             <details className="group px-4 py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between text-[11.5px] font-extrabold text-ink">
+              <summary className="flex cursor-pointer list-none items-center justify-between text-[13px] font-extrabold text-ink">
                 Delivery & returns
                 <ChevronRight
                   size={14}
                   className="text-muted-foreground transition-transform group-open:rotate-90"
                 />
               </summary>
-              <div className="mt-3 space-y-2 text-[12px] leading-relaxed text-muted-foreground">
+              <div className="mt-3 space-y-2 text-[13px] leading-relaxed text-muted-foreground">
                 <p className="flex items-start gap-2">
                   <Truck size={14} className="mt-0.5 shrink-0 text-ember" />
                   Free standard delivery on orders over $50. Estimated arrival{" "}
@@ -681,7 +681,7 @@ function ProductPage() {
                 <span className="text-[40px] font-extrabold leading-none tracking-[-0.05em] text-ink">
                   {rating ? Number(rating).toFixed(1) : "—"}
                 </span>
-                <span className="pb-1 text-[11px] font-semibold text-muted-foreground">
+                <span className="pb-1 text-[12px] font-semibold text-muted-foreground">
                   / 5
                 </span>
               </div>
@@ -692,7 +692,7 @@ function ProductPage() {
                 showValue={false}
                 className="mt-2"
               />
-              <p className="mt-2 text-[10.5px] font-semibold text-muted-foreground">
+              <p className="mt-2 text-[12px] font-semibold text-muted-foreground">
                 {reviewCount > 0
                   ? `${reviewCount} verified ratings`
                   : "No ratings yet"}
@@ -706,7 +706,7 @@ function ProductPage() {
               ].map(([label, Icon]) => (
                 <p
                   key={label}
-                  className="flex items-center gap-2 text-[10.5px] font-semibold text-muted-foreground"
+                  className="flex items-center gap-2 text-[12px] font-semibold text-muted-foreground"
                 >
                   <Icon size={12} className="text-ember" /> {label}
                 </p>
@@ -724,16 +724,16 @@ function ProductPage() {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="grid size-8 place-items-center rounded-full bg-ink text-[10px] font-extrabold text-cream">
+                        <span className="grid size-8 place-items-center rounded-full bg-ink text-[12px] font-extrabold text-cream">
                           {(review.reviewerName || "B")
                             .slice(0, 2)
                             .toUpperCase()}
                         </span>
                         <div>
-                          <p className="text-[11.5px] font-extrabold text-ink">
+                          <p className="text-[13px] font-extrabold text-ink">
                             {review.reviewerName || "Verified buyer"}
                           </p>
-                          <p className="text-[9.5px] text-muted-foreground">
+                          <p className="text-[12px] text-muted-foreground">
                             {formatReviewDate(review.date) || "Verified purchase"}
                           </p>
                         </div>
@@ -745,7 +745,7 @@ function ProductPage() {
                         className="gap-0"
                       />
                     </div>
-                    <p className="mt-3 text-[11.5px] leading-relaxed text-muted-foreground">
+                    <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
                       {review.comment || "A great buy — exactly as described."}
                     </p>
                   </article>
@@ -754,10 +754,10 @@ function ProductPage() {
             ) : (
               <div className="flex h-full min-h-[220px] flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-cream/40 p-6 text-center">
                 <Star size={22} className="text-sand-dark" />
-                <p className="mt-3 text-[13px] font-extrabold text-ink">
+                <p className="mt-3 text-[14px] font-extrabold text-ink">
                   No written reviews yet
                 </p>
-                <p className="mt-1 max-w-xs text-[11.5px] text-muted-foreground">
+                <p className="mt-1 max-w-xs text-[13px] text-muted-foreground">
                   This piece is new to the shelf. Be the first to share how it
                   fits into your life.
                 </p>
@@ -781,7 +781,7 @@ function ProductPage() {
             </div>
             <Link
               to={`/shop/category/${product.category}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-4 py-2.5 text-[11.5px] font-extrabold text-ink transition-colors hover:border-ink/20 hover:bg-sand"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-4 py-2.5 text-[13px] font-extrabold text-ink transition-colors hover:border-ink/20 hover:bg-sand"
             >
               More in {categoryLabel(product.category)} <ArrowRight size={13} />
             </Link>
@@ -798,7 +798,7 @@ function ProductPage() {
             </h2>
             <Link
               to="/shop/listing"
-              className="text-[11px] font-bold text-muted-foreground hover:text-ember"
+              className="text-[12px] font-bold text-muted-foreground hover:text-ember"
             >
               Shop everything
             </Link>
@@ -820,13 +820,13 @@ function ProductPage() {
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream/95 px-4 py-3 backdrop-blur-xl lg:hidden">
         <div className="flex items-center gap-3">
           <div className="min-w-0">
-            <p className="truncate text-[11px] font-bold text-ink">
+            <p className="truncate text-[12px] font-bold text-ink">
               {product.title}
             </p>
-            <p className="text-[13px] font-extrabold text-ink">
+            <p className="text-[14px] font-extrabold text-ink">
               {formatMoney(effectivePrice(product))}
               {compare && (
-                <span className="ml-1.5 text-[10.5px] font-medium text-muted-foreground line-through">
+                <span className="ml-1.5 text-[12px] font-medium text-muted-foreground line-through">
                   {formatMoney(compare)}
                 </span>
               )}
@@ -836,7 +836,7 @@ function ProductPage() {
             type="button"
             onClick={() => handleAdd()}
             disabled={outOfStock || adding}
-            className="ml-auto flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-ink px-4 text-[11.5px] font-extrabold text-cream transition-colors hover:bg-ember disabled:opacity-50"
+            className="ml-auto flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-ink px-4 text-[13px] font-extrabold text-cream transition-colors hover:bg-ember disabled:opacity-50"
           >
             <ShoppingBag size={14} />
             {outOfStock ? "Sold out" : adding ? "Adding…" : "Add to bag"}

@@ -45,12 +45,12 @@ function RatingStars({
         })}
       </span>
       {showValue && (
-        <span className="text-[11.5px] font-bold text-ink">
+        <span className="text-[13px] font-bold text-ink">
           {Number(rating).toFixed(1)}
         </span>
       )}
       {reviewCount > 0 && (
-        <span className="text-[11px] text-muted-foreground">
+        <span className="text-[12px] text-muted-foreground">
           ({reviewCount})
         </span>
       )}

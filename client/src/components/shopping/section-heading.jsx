@@ -25,7 +25,7 @@ function SectionHeading({
           <p
             className={cn(
               "eyebrow mb-2.5",
-              tone === "dark" && "text-cream/55"
+              tone === "dark" && "text-cream/75"
             )}
           >
             <span
@@ -48,8 +48,8 @@ function SectionHeading({
         {description && (
           <p
             className={cn(
-              "mt-3 max-w-xl text-[13.5px] leading-relaxed sm:text-sm",
-              tone === "dark" ? "text-cream/60" : "text-muted-foreground"
+              "mt-3 max-w-xl text-[14px] leading-relaxed sm:text-sm",
+              tone === "dark" ? "text-cream/75" : "text-muted-foreground"
             )}
           >
             {description}
@@ -61,7 +61,7 @@ function SectionHeading({
         <Link
           to={actionTo}
           className={cn(
-            "group inline-flex shrink-0 items-center gap-2 self-start rounded-full border px-4 py-2.5 text-[12px] font-extrabold transition-all sm:self-auto",
+            "group inline-flex shrink-0 items-center gap-2 self-start rounded-full border px-4 py-2.5 text-[13px] font-extrabold transition-all sm:self-auto",
             tone === "dark"
               ? "border-cream/20 text-cream hover:border-cream/40 hover:bg-cream/10"
               : "border-line bg-white text-ink hover:border-ink/20 hover:bg-sand"

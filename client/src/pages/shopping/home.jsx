@@ -77,10 +77,10 @@ function TrustStrip() {
               <item.icon size={16} strokeWidth={1.7} />
             </span>
             <div>
-              <p className="text-[11px] font-extrabold leading-tight text-ink">
+              <p className="text-[12px] font-extrabold leading-tight text-ink">
                 {item.title}
               </p>
-              <p className="mt-0.5 text-[10px] leading-snug text-muted-foreground">
+              <p className="mt-0.5 text-[12px] leading-snug text-muted-foreground">
                 {item.copy}
               </p>
             </div>
@@ -158,7 +158,7 @@ function CategoryBento({ products }) {
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06]"
                   />
                 ) : null}
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/45 via-35% to-transparent to-65%" />
                 <div className="absolute inset-x-0 top-0 flex items-start justify-between p-3.5">
                   <span
                     className="grid size-9 place-items-center rounded-xl bg-white/85 backdrop-blur transition-transform duration-300 group-hover:-rotate-6"
@@ -166,12 +166,12 @@ function CategoryBento({ products }) {
                   >
                     <CategoryIcon slug={group.slug} size={17} />
                   </span>
-                  <span className="rounded-full bg-white/80 px-2 py-1 text-[9px] font-extrabold text-ink backdrop-blur">
+                  <span className="rounded-full bg-white/80 px-2 py-1 text-[11px] font-extrabold text-ink backdrop-blur">
                     {counts[group.slug]} items
                   </span>
                 </div>
                 <div className="absolute inset-x-0 bottom-0 p-4">
-                  <p className="text-[9px] font-extrabold uppercase tracking-[0.18em] text-cream/60">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-cream/75">
                     {group.tagline}
                   </p>
                   <div className="mt-1 flex items-end justify-between gap-2">
@@ -205,19 +205,22 @@ function DealCard({ product }) {
           src={product.image}
           alt={product.title}
           loading="lazy"
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         {discount > 0 && (
-          <span className="absolute left-2 top-2 rounded-full bg-ember px-2 py-0.5 text-[9px] font-extrabold text-white">
+          <span className="absolute left-2 top-2 rounded-full bg-ember px-2 py-0.5 text-[11px] font-extrabold text-white">
             −{discount}%
           </span>
         )}
       </div>
       <div className="flex flex-1 flex-col p-2.5">
-        <p className="text-[8.5px] font-extrabold uppercase tracking-[0.16em] text-muted-foreground">
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-muted-foreground">
           {brandLabel(product.brand)}
         </p>
-        <p className="mt-1 line-clamp-2 min-h-[2.2rem] text-[11.5px] font-bold leading-snug text-ink">
+        <p className="mt-1 line-clamp-2 min-h-[2.2rem] text-[13px] font-bold leading-snug text-ink">
           {product.title}
         </p>
         <div className="mt-auto flex items-baseline gap-1.5 pt-2">
@@ -225,7 +228,7 @@ function DealCard({ product }) {
             {formatMoney(effectivePrice(product))}
           </span>
           {compare && (
-            <span className="text-[10px] text-muted-foreground line-through">
+            <span className="text-[12px] text-muted-foreground line-through">
               {formatMoney(compare)}
             </span>
           )}
@@ -260,7 +263,7 @@ function DealsBand({ deals }) {
             className="max-w-xl"
           />
           <div className="flex flex-col items-start gap-2 sm:items-end">
-            <p className="text-[9px] font-extrabold uppercase tracking-[0.18em] text-cream/40">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-cream/75">
               Ends in
             </p>
             <Countdown hours={9} tone="dark" />
@@ -274,12 +277,12 @@ function DealsBand({ deals }) {
         </div>
 
         <div className="relative mt-5 flex items-center justify-between">
-          <p className="text-[10px] text-cream/40">
+          <p className="text-[12px] text-cream/75">
             Up to 40% off selected lines. While stocks last.
           </p>
           <Link
             to="/shop/listing?sort=discount"
-            className="group inline-flex items-center gap-2 text-[11px] font-extrabold text-cream hover:text-ember"
+            className="group inline-flex items-center gap-2 text-[12px] font-extrabold text-cream hover:text-ember"
           >
             Shop all deals
             <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
@@ -303,11 +306,11 @@ function BestSellerFeature({ product }) {
         className="absolute inset-0 h-full w-full object-cover opacity-90 transition-transform duration-[1100ms] group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
-      <span className="absolute left-5 top-5 rounded-full bg-cream/90 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.12em] text-ink backdrop-blur">
+      <span className="absolute left-5 top-5 rounded-full bg-cream/90 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-ink backdrop-blur">
         #1 best seller
       </span>
       <div className="relative">
-        <p className="text-[9px] font-extrabold uppercase tracking-[0.18em] text-cream/55">
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-cream/75">
           {brandLabel(product.brand)}
         </p>
         <h3 className="mt-2 max-w-md font-display text-[30px] leading-[1.03] tracking-[-0.02em] sm:text-[36px]">
@@ -323,7 +326,7 @@ function BestSellerFeature({ product }) {
             {formatMoney(effectivePrice(product))}
           </span>
         </div>
-        <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-cream px-4 py-2.5 text-[11px] font-extrabold text-ink transition-colors group-hover:bg-ember group-hover:text-white">
+        <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-cream px-4 py-2.5 text-[12px] font-extrabold text-ink transition-colors group-hover:bg-ember group-hover:text-white">
           Shop this piece <ArrowUpRight size={13} />
         </span>
       </div>
@@ -337,7 +340,7 @@ function RankedProduct({ product, rank }) {
       to={`/shop/product/${product._id}`}
       className="group flex items-center gap-3 rounded-2xl border border-line bg-white p-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-soft"
     >
-      <span className="grid size-7 shrink-0 place-items-center rounded-full bg-sand text-[10px] font-extrabold text-ink">
+      <span className="grid size-7 shrink-0 place-items-center rounded-full bg-sand text-[12px] font-extrabold text-ink">
         {rank}
       </span>
       <div className="size-16 shrink-0 overflow-hidden rounded-xl bg-sand">
@@ -349,10 +352,10 @@ function RankedProduct({ product, rank }) {
         />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-[8.5px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
           {brandLabel(product.brand)}
         </p>
-        <p className="mt-0.5 line-clamp-2 text-[11.5px] font-bold leading-snug text-ink">
+        <p className="mt-0.5 line-clamp-2 text-[13px] font-bold leading-snug text-ink">
           {product.title}
         </p>
         <div className="mt-1 flex items-center gap-2">
@@ -362,7 +365,7 @@ function RankedProduct({ product, rank }) {
             size={11}
             showValue={false}
           />
-          <span className="text-[11.5px] font-extrabold text-ink">
+          <span className="text-[13px] font-extrabold text-ink">
             {formatMoney(effectivePrice(product))}
           </span>
         </div>
@@ -404,10 +407,10 @@ function BestSellers({ bestSellers }) {
               className="group flex items-center justify-between rounded-2xl bg-sand/70 px-5 py-4 transition-colors hover:bg-sand"
             >
               <div>
-                <p className="text-[11px] font-extrabold text-ink">
+                <p className="text-[12px] font-extrabold text-ink">
                   The people’s shortlist
                 </p>
-                <p className="mt-0.5 text-[10px] text-muted-foreground">
+                <p className="mt-0.5 text-[12px] text-muted-foreground">
                   Explore the 50 most-loved products this month.
                 </p>
               </div>
@@ -439,7 +442,7 @@ function NewArrivals({ newArrivals }) {
       <div className="mt-8 grid gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
         <Reveal className="relative">
           <BestSellerFeature product={items[0]} />
-          <span className="absolute right-4 top-4 rounded-full bg-ember px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.12em] text-white">
+          <span className="absolute right-4 top-4 rounded-full bg-ember px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-white">
             New this week
           </span>
         </Reveal>
@@ -474,7 +477,7 @@ function BrandTicker({ brands }) {
           </div>
           <Link
             to="/shop/listing"
-            className="text-[11px] font-extrabold text-ink/60 hover:text-ember"
+            className="text-[12px] font-extrabold text-ink/60 hover:text-ember"
           >
             Explore 60+ brands →
           </Link>
@@ -487,7 +490,7 @@ function BrandTicker({ brands }) {
             <Link
               key={`${brand}-${index}`}
               to={`/shop/search?q=${encodeURIComponent(brandLabel(brand))}`}
-              className="group flex h-12 min-w-[140px] items-center justify-center rounded-xl border border-line bg-cream px-5 text-[13px] font-extrabold tracking-[-0.02em] text-ink/55 transition-colors hover:border-ink/20 hover:text-ink"
+              className="group flex h-12 min-w-[140px] items-center justify-center rounded-xl border border-line bg-cream px-5 text-[14px] font-extrabold tracking-[-0.02em] text-ink/65 transition-colors hover:border-ink/20 hover:text-ink"
             >
               {brandLabel(brand)}
             </Link>
@@ -549,16 +552,16 @@ function SeasonalCollections({ products }) {
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-transparent" />
             <div className="relative max-w-sm">
-              <p className="text-[9px] font-extrabold uppercase tracking-[0.2em] text-cream/50">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-cream/75">
                 {collection.group?.tagline || "The collection"}
               </p>
               <h3 className="mt-2 font-display text-[34px] leading-[1.02] tracking-[-0.02em] sm:text-[42px]">
                 {collection.title}
               </h3>
-              <p className="mt-2 max-w-xs text-[11.5px] leading-relaxed text-cream/60">
+              <p className="mt-2 max-w-xs text-[13px] leading-relaxed text-cream/75">
                 {collection.copy}
               </p>
-              <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-cream px-4 py-2.5 text-[10.5px] font-extrabold text-ink transition-colors group-hover:bg-ember group-hover:text-white">
+              <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-cream px-4 py-2.5 text-[12px] font-extrabold text-ink transition-colors group-hover:bg-ember group-hover:text-white">
                 {collection.cta} <ArrowRight size={12} />
               </span>
             </div>
@@ -649,7 +652,7 @@ function Campaigns({ featureImages }) {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
             <div className="relative">
-              <p className="text-[9px] font-extrabold uppercase tracking-[0.18em] text-cream/60">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-cream/75">
                 Featured campaign
               </p>
               <p className="mt-1 text-[15px] font-extrabold text-cream">
@@ -679,13 +682,13 @@ function MembershipBand() {
             <h2 className="mt-2 max-w-xl font-display text-[36px] leading-[1.02] tracking-[-0.03em] text-ink sm:text-[48px]">
               Better finds. Earlier access. <span className="italic text-ember">Always.</span>
             </h2>
-            <p className="mt-3 max-w-md text-[12.5px] leading-relaxed text-ink/55">
+            <p className="mt-3 max-w-md text-[14px] leading-relaxed text-ink/65">
               Members get first look at new drops, members-only pricing and
               free delivery on every order over $50.
             </p>
             <Link
               to="/shop/account"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[11.5px] font-extrabold text-cream transition-colors hover:bg-ember"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[13px] font-extrabold text-cream transition-colors hover:bg-ember"
             >
               Explore your account <ArrowRight size={14} />
             </Link>
@@ -702,8 +705,8 @@ function MembershipBand() {
                 className="rounded-2xl border border-ink/8 bg-white/60 p-4 backdrop-blur"
               >
                 <perk.icon size={17} className="text-ember" />
-                <p className="mt-2.5 text-[11.5px] font-extrabold text-ink">{perk.title}</p>
-                <p className="mt-0.5 text-[10px] leading-snug text-ink/50">{perk.copy}</p>
+                <p className="mt-2.5 text-[13px] font-extrabold text-ink">{perk.title}</p>
+                <p className="mt-0.5 text-[12px] leading-snug text-ink/65">{perk.copy}</p>
               </div>
             ))}
           </div>

@@ -40,8 +40,8 @@ function Countdown({ hours = 10, className, tone = "light" }) {
             </span>
             <span
               className={cn(
-                "mt-1 text-[8px] font-bold uppercase tracking-[0.16em]",
-                tone === "dark" ? "text-cream/50" : "text-cream/55"
+                "mt-1 text-[11px] font-bold uppercase tracking-[0.16em]",
+                tone === "dark" ? "text-cream/75" : "text-cream/75"
               )}
             >
               {unit.label}
@@ -51,7 +51,7 @@ function Countdown({ hours = 10, className, tone = "light" }) {
             <span
               className={cn(
                 "text-sm font-bold",
-                tone === "dark" ? "text-cream/30" : "text-ink/30"
+                tone === "dark" ? "text-cream/75" : "text-ink/65"
               )}
             >
               :

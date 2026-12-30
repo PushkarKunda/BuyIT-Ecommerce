@@ -26,7 +26,7 @@ function UserCartWrapper({ cartItems, setOpenCartSheet }) {
       <SheetHeader className="border-b border-line bg-white px-5 py-5 pr-12">
         <SheetTitle className="flex items-center gap-2 text-[17px] font-extrabold tracking-[-0.03em]">
           <ShoppingBag size={18} /> Your bag
-          <span className="rounded-full bg-sand px-2 py-0.5 text-[10px] font-bold text-muted-foreground">
+          <span className="rounded-full bg-sand px-2 py-0.5 text-[12px] font-bold text-muted-foreground">
             {cartItems?.length || 0}
           </span>
         </SheetTitle>
@@ -38,7 +38,7 @@ function UserCartWrapper({ cartItems, setOpenCartSheet }) {
       {cartItems && cartItems.length > 0 ? (
         <>
           <div className="border-b border-line bg-white px-5 py-3">
-            <div className="flex items-center justify-between text-[10.5px] font-semibold">
+            <div className="flex items-center justify-between text-[12px] font-semibold">
               <span className="flex items-center gap-1.5 text-ink">
                 <Truck size={13} className="text-ember" />
                 {totals.freeShippingRemaining > 0
@@ -68,20 +68,20 @@ function UserCartWrapper({ cartItems, setOpenCartSheet }) {
               <span className="font-semibold text-muted-foreground">Subtotal</span>
               <span className="text-lg font-extrabold tracking-[-0.03em]">{formatMoney(totals.subtotal)}</span>
             </div>
-            <p className="mt-1 text-[10.5px] text-muted-foreground">
+            <p className="mt-1 text-[12px] text-muted-foreground">
               Delivery and savings calculated at checkout.
             </p>
             <div className="mt-4 grid gap-2">
               <Button
                 onClick={() => go("/shop/checkout")}
-                className="h-11 w-full rounded-xl bg-ember text-[12.5px] font-extrabold text-white shadow-glow hover:bg-ember-dark"
+                className="h-11 w-full rounded-xl bg-ember text-[14px] font-extrabold text-white shadow-glow hover:bg-ember-dark"
               >
                 Checkout <ArrowRight size={15} />
               </Button>
               <Button
                 variant="outline"
                 onClick={() => go("/shop/cart")}
-                className="h-10 w-full rounded-xl border-line text-[12px] font-bold"
+                className="h-10 w-full rounded-xl border-line text-[13px] font-bold"
               >
                 View full bag
               </Button>
@@ -99,7 +99,7 @@ function UserCartWrapper({ cartItems, setOpenCartSheet }) {
           </p>
           <Button
             onClick={() => go("/shop/listing")}
-            className="mt-6 rounded-full bg-ink px-5 text-[12px] font-extrabold hover:bg-ember"
+            className="mt-6 rounded-full bg-ink px-5 text-[13px] font-extrabold hover:bg-ember"
           >
             Start shopping <ArrowRight size={14} />
           </Button>

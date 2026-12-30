@@ -11,7 +11,7 @@ function Section({ title, children, defaultOpen = true }) {
   return (
     <details open={defaultOpen} className="group border-b border-line py-4 last:border-0">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-2">
-        <span className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-ink">
+        <span className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-ink">
           {title}
         </span>
         <ChevronDown
@@ -60,11 +60,11 @@ function CatalogFilters({
       <div className="flex items-center justify-between border-b border-line px-4 py-4">
         <div className="flex items-center gap-2">
           <SlidersHorizontal size={15} className="text-ember" />
-          <h2 className="text-[12px] font-extrabold tracking-[-0.02em] text-ink">
+          <h2 className="text-[13px] font-extrabold tracking-[-0.02em] text-ink">
             Refine
           </h2>
           {activeCount > 0 && (
-            <span className="grid size-5 place-items-center rounded-full bg-ink text-[9px] font-extrabold text-cream">
+            <span className="grid size-5 place-items-center rounded-full bg-ink text-[11px] font-extrabold text-cream">
               {activeCount}
             </span>
           )}
@@ -73,7 +73,7 @@ function CatalogFilters({
           <button
             type="button"
             onClick={onClear}
-            className="text-[10px] font-bold text-muted-foreground underline-offset-2 hover:text-ember hover:underline"
+            className="text-[12px] font-bold text-muted-foreground underline-offset-2 hover:text-ember hover:underline"
           >
             Clear all
           </button>
@@ -85,14 +85,14 @@ function CatalogFilters({
           <div className="space-y-3">
             {CATEGORY_GROUPS.map((group) => (
               <div key={group.slug}>
-                <p className="mb-1.5 text-[9.5px] font-extrabold uppercase tracking-[0.1em] text-muted-foreground">
+                <p className="mb-1.5 text-[12px] font-extrabold uppercase tracking-[0.1em] text-muted-foreground">
                   {group.label}
                 </p>
                 <div className="grid gap-1.5">
                   {group.categories.map((category) => (
                     <label
                       key={category}
-                      className="flex cursor-pointer items-center gap-2.5 rounded-md px-1 py-0.5 text-[11px] font-medium text-ink/75 hover:text-ink"
+                      className="flex cursor-pointer items-center gap-2.5 rounded-md px-1 py-0.5 text-[12px] font-medium text-ink/75 hover:text-ink"
                     >
                       <Checkbox
                         checked={Boolean(filters.category?.includes(category))}
@@ -110,7 +110,7 @@ function CatalogFilters({
         <Section title="Price">
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="mb-1 block text-[9px] font-bold uppercase tracking-wide text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
                 Min $
               </label>
               <Input
@@ -121,11 +121,11 @@ function CatalogFilters({
                   setPriceDraft((current) => ({ ...current, min: event.target.value }))
                 }
                 placeholder="0"
-                className="h-9 rounded-lg bg-cream text-[11px]"
+                className="h-9 rounded-lg bg-cream text-[12px]"
               />
             </div>
             <div>
-              <label className="mb-1 block text-[9px] font-bold uppercase tracking-wide text-muted-foreground">
+              <label className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
                 Max $
               </label>
               <Input
@@ -136,7 +136,7 @@ function CatalogFilters({
                   setPriceDraft((current) => ({ ...current, max: event.target.value }))
                 }
                 placeholder="Any"
-                className="h-9 rounded-lg bg-cream text-[11px]"
+                className="h-9 rounded-lg bg-cream text-[12px]"
               />
             </div>
           </div>
@@ -149,7 +149,7 @@ function CatalogFilters({
                 max: priceDraft.max,
               })
             }
-            className="mt-2 h-8 w-full rounded-lg text-[10.5px] font-bold"
+            className="mt-2 h-8 w-full rounded-lg text-[12px] font-bold"
           >
             Apply price
           </Button>
@@ -167,7 +167,7 @@ function CatalogFilters({
                   setPriceDraft({ min: range.min, max: range.max });
                   onPriceChange(range);
                 }}
-                className="rounded-full border border-line bg-cream px-2.5 py-1 text-[9.5px] font-semibold text-ink/70 transition-colors hover:border-ink/20 hover:text-ink"
+                className="rounded-full border border-line bg-cream px-2.5 py-1 text-[12px] font-semibold text-ink/70 transition-colors hover:border-ink/20 hover:text-ink"
               >
                 {range.label}
               </button>
@@ -185,7 +185,7 @@ function CatalogFilters({
                   type="button"
                   onClick={() => onChange("rating", active ? null : value)}
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-full border px-2.5 py-1.5 text-[10.5px] font-bold transition-colors",
+                    "inline-flex items-center gap-1 rounded-full border px-2.5 py-1.5 text-[12px] font-bold transition-colors",
                     active
                       ? "border-ink bg-ink text-cream"
                       : "border-line bg-cream text-ink/70 hover:border-ink/20"
@@ -201,7 +201,7 @@ function CatalogFilters({
 
         <Section title="Availability">
           <label className="flex cursor-pointer items-center justify-between gap-3">
-            <span className="text-[11px] font-medium text-ink/75">
+            <span className="text-[12px] font-medium text-ink/75">
               In stock only
             </span>
             <button
@@ -229,7 +229,7 @@ function CatalogFilters({
             {brands.map((brand) => (
               <label
                 key={brand.id}
-                className="flex cursor-pointer items-center gap-2.5 rounded-md px-1 py-0.5 text-[11px] font-medium text-ink/75 hover:text-ink"
+                className="flex cursor-pointer items-center gap-2.5 rounded-md px-1 py-0.5 text-[12px] font-medium text-ink/75 hover:text-ink"
               >
                 <Checkbox
                   checked={Boolean(filters.brand?.includes(brand.id))}
@@ -242,7 +242,7 @@ function CatalogFilters({
           <button
             type="button"
             onClick={() => setShowAllBrands((value) => !value)}
-            className="mt-2 text-[10px] font-bold text-ember hover:underline"
+            className="mt-2 text-[12px] font-bold text-ember hover:underline"
           >
             {showAllBrands
               ? "Show fewer"
@@ -252,7 +252,7 @@ function CatalogFilters({
       </div>
 
       <div className="border-t border-line bg-cream/60 px-4 py-3">
-        <p className="text-center text-[10px] font-semibold text-muted-foreground">
+        <p className="text-center text-[12px] font-semibold text-muted-foreground">
           {resultCount ?? 0} products match
         </p>
       </div>

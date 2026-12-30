@@ -50,14 +50,14 @@ function ShoppingOrderDetailsView({ orderDetails }) {
           </DialogTitle>
           <span
             className={cn(
-              "rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide",
+              "rounded-full px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide",
               statusTone(orderDetails?.orderStatus)
             )}
           >
             {orderDetails?.orderStatus || "pending"}
           </span>
         </div>
-        <DialogDescription className="text-[10.5px] font-semibold text-muted-foreground">
+        <DialogDescription className="text-[12px] font-semibold text-muted-foreground">
           #{String(orderDetails?._id || "").slice(-10).toUpperCase()} ·{" "}
           {formatDate(orderDetails?.orderDate)}
         </DialogDescription>
@@ -86,7 +86,7 @@ function ShoppingOrderDetailsView({ orderDetails }) {
                 </span>
                 <span
                   className={cn(
-                    "text-[8px] font-extrabold uppercase tracking-wide",
+                    "text-[11px] font-extrabold uppercase tracking-wide",
                     step.done ? "text-ink" : "text-muted-foreground"
                   )}
                 >
@@ -107,7 +107,7 @@ function ShoppingOrderDetailsView({ orderDetails }) {
 
         {/* Items */}
         <div>
-          <p className="mb-2 text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-muted-foreground">
+          <p className="mb-2 text-[12px] font-extrabold uppercase tracking-[0.16em] text-muted-foreground">
             Items ({items.length})
           </p>
           <div className="divide-y divide-line rounded-xl border border-line bg-white px-3">
@@ -122,14 +122,14 @@ function ShoppingOrderDetailsView({ orderDetails }) {
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[11.5px] font-bold text-ink">
+                  <p className="truncate text-[13px] font-bold text-ink">
                     {item.title}
                   </p>
-                  <p className="text-[10px] text-muted-foreground">
+                  <p className="text-[12px] text-muted-foreground">
                     Qty {item.quantity} · {formatMoney(item.price)} each
                   </p>
                 </div>
-                <span className="text-[11.5px] font-extrabold text-ink">
+                <span className="text-[13px] font-extrabold text-ink">
                   {formatMoney(Number(item.price || 0) * Number(item.quantity || 1))}
                 </span>
               </div>
@@ -140,31 +140,31 @@ function ShoppingOrderDetailsView({ orderDetails }) {
         {/* Address + payment */}
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-xl border border-line bg-white p-3.5">
-            <p className="flex items-center gap-1.5 text-[9.5px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+            <p className="flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
               <MapPin size={11} className="text-ember" /> Delivery address
             </p>
-            <p className="mt-2 text-[11.5px] font-bold leading-relaxed text-ink">
+            <p className="mt-2 text-[13px] font-bold leading-relaxed text-ink">
               {orderDetails?.addressInfo?.address}
             </p>
-            <p className="text-[10.5px] text-muted-foreground">
+            <p className="text-[12px] text-muted-foreground">
               {[orderDetails?.addressInfo?.city, orderDetails?.addressInfo?.pincode]
                 .filter(Boolean)
                 .join(" · ")}
             </p>
             {orderDetails?.addressInfo?.phone && (
-              <p className="mt-1 text-[10px] font-semibold text-muted-foreground">
+              <p className="mt-1 text-[12px] font-semibold text-muted-foreground">
                 {orderDetails.addressInfo.phone}
               </p>
             )}
             {orderDetails?.addressInfo?.notes && (
-              <p className="mt-1 text-[9.5px] italic text-muted-foreground">
+              <p className="mt-1 text-[12px] italic text-muted-foreground">
                 “{orderDetails.addressInfo.notes}”
               </p>
             )}
           </div>
 
           <div className="rounded-xl border border-line bg-white p-3.5">
-            <p className="flex items-center gap-1.5 text-[9.5px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+            <p className="flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
               {orderDetails?.paymentMethod === "cod" ? (
                 <Banknote size={11} className="text-success" />
               ) : (
@@ -172,16 +172,16 @@ function ShoppingOrderDetailsView({ orderDetails }) {
               )}
               Payment
             </p>
-            <p className="mt-2 text-[11.5px] font-bold capitalize text-ink">
+            <p className="mt-2 text-[13px] font-bold capitalize text-ink">
               {orderDetails?.paymentMethod === "cod"
                 ? "Cash on delivery"
                 : orderDetails?.paymentMethod || "—"}
             </p>
-            <p className="text-[10.5px] capitalize text-muted-foreground">
+            <p className="text-[12px] capitalize text-muted-foreground">
               Status: {orderDetails?.paymentStatus || "pending"}
             </p>
             {orderDetails?.paymentId && (
-              <p className="mt-1 break-all text-[9px] text-muted-foreground">
+              <p className="mt-1 break-all text-[11px] text-muted-foreground">
                 Ref: {orderDetails.paymentId}
               </p>
             )}
@@ -190,16 +190,16 @@ function ShoppingOrderDetailsView({ orderDetails }) {
 
         {/* Totals */}
         <div className="rounded-xl border border-line bg-cream/50 p-3.5">
-          <div className="flex justify-between text-[11px]">
+          <div className="flex justify-between text-[12px]">
             <span className="text-muted-foreground">Items subtotal</span>
             <span className="font-bold text-ink">{formatMoney(subtotal)}</span>
           </div>
-          <div className="mt-1.5 flex justify-between text-[11px]">
+          <div className="mt-1.5 flex justify-between text-[12px]">
             <span className="text-muted-foreground">Delivery</span>
             <span className="font-bold text-success">Included</span>
           </div>
           <div className="mt-2 flex items-end justify-between border-t border-line pt-2">
-            <span className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-muted-foreground">
+            <span className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-muted-foreground">
               Order total
             </span>
             <span className="text-[18px] font-extrabold tracking-[-0.04em] text-ink">

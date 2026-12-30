@@ -212,6 +212,16 @@
     -webkit-user-drag: none;
   }
 
+  /* Press feedback for every control */
+  button,
+  a.rounded-full {
+    touch-action: manipulation;
+  }
+  button:active:not(:disabled),
+  a.rounded-full:active {
+    scale: 0.97;
+  }
+
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;

@@ -92,7 +92,7 @@ const capturePayment = async (req, res) => {
 
     const { paymentId, orderId } = req.body;
 
-    let order = await Order.findById(orderId);
+    let order = await Order.findOne({ _id: orderId, userId: req.user.id, paymentId: String(paymentId) });
 
     if (!order) {
       return res.status(404).json({
@@ -132,7 +132,7 @@ const capturePayment = async (req, res) => {
     }
 
     const getCartId = order.cartId;
-    await Cart.findByIdAndDelete(getCartId);
+    await Cart.findOneAndDelete({ _id: getCartId, userId: req.user.id });
 
     await order.save();
 
@@ -254,7 +254,7 @@ const createCodOrder = async (req, res) => {
     }
 
     if (cartId) {
-      await Cart.findByIdAndDelete(cartId);
+      await Cart.findOneAndDelete({ _id: cartId, userId: req.user.id });
     }
 
     res.status(201).json({
@@ -302,7 +302,7 @@ const getOrderDetails = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const order = await Order.findById(id);
+    const order = await Order.findOne({ _id: id, userId: req.user.id });
 
     if (!order) {
       return res.status(404).json({

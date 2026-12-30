@@ -181,7 +181,7 @@ function CatalogView({
 
   return (
     <div className="container-shell pb-16 pt-6 sm:pt-8">
-      <nav className="mb-5 flex flex-wrap items-center gap-1.5 text-[10.5px] font-semibold text-muted-foreground">
+      <nav className="mb-5 flex flex-wrap items-center gap-1.5 text-[12px] font-semibold text-muted-foreground">
         <Link to="/shop/home" className="hover:text-ink">
           Home
         </Link>
@@ -211,11 +211,11 @@ function CatalogView({
             {title}
           </h1>
           {description && (
-            <p className="mt-3 max-w-2xl text-[12.5px] leading-relaxed text-muted-foreground sm:text-[13.5px]">
+            <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-muted-foreground sm:text-[14px]">
               {description}
             </p>
           )}
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] font-semibold text-muted-foreground">
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] font-semibold text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <Truck size={13} className="text-success" /> Free delivery over $50
             </span>
@@ -245,11 +245,11 @@ function CatalogView({
                 <button
                   type="button"
                   onClick={() => setMobileFiltersOpen(true)}
-                  className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-white px-3.5 text-[11px] font-bold text-ink lg:hidden"
+                  className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-white px-3.5 text-[12px] font-bold text-ink lg:hidden"
                 >
                   <SlidersHorizontal size={13} /> Filters
                   {activeCount > 0 && (
-                    <span className="grid size-4 place-items-center rounded-full bg-ember text-[8.5px] font-extrabold text-white">
+                    <span className="grid size-4 place-items-center rounded-full bg-ember text-[11px] font-extrabold text-white">
                       {activeCount}
                     </span>
                   )}
@@ -264,14 +264,14 @@ function CatalogView({
                 </SheetContent>
               </Sheet>
 
-              <p className="text-[11px] font-semibold text-muted-foreground">
+              <p className="text-[12px] font-semibold text-muted-foreground">
                 <span className="font-extrabold text-ink">{visibleProducts.length}</span>{" "}
                 products
               </p>
             </div>
 
             <label className="relative inline-flex items-center gap-2">
-              <span className="hidden text-[10px] font-bold uppercase tracking-[0.12em] text-muted-foreground sm:inline">
+              <span className="hidden text-[12px] font-bold uppercase tracking-[0.12em] text-muted-foreground sm:inline">
                 Sort
               </span>
               <span className="relative">
@@ -279,7 +279,7 @@ function CatalogView({
                   value={sort}
                   onChange={(event) => setSort(event.target.value)}
                   aria-label="Sort products"
-                  className="h-9 cursor-pointer appearance-none rounded-full border border-line bg-white pl-3.5 pr-8 text-[11px] font-bold text-ink outline-none transition-colors hover:border-ink/20"
+                  className="h-9 cursor-pointer appearance-none rounded-full border border-line bg-white pl-3.5 pr-8 text-[12px] font-bold text-ink outline-none transition-colors hover:border-ink/20"
                 >
                   {sortOptions.map((option) => (
                     <option key={option.id} value={option.id}>
@@ -297,7 +297,7 @@ function CatalogView({
 
           {chips.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5 py-3">
-              <span className="text-[9.5px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+              <span className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
                 Active
               </span>
               {chips.map((chip) => (
@@ -305,7 +305,7 @@ function CatalogView({
                   key={chip.key}
                   type="button"
                   onClick={chip.remove}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1.5 text-[10px] font-bold text-ink transition-colors hover:border-ember/30 hover:text-ember-dark"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1.5 text-[12px] font-bold text-ink transition-colors hover:border-ember/30 hover:text-ember-dark"
                 >
                   {chip.label} <X size={10} />
                 </button>
@@ -313,7 +313,7 @@ function CatalogView({
               <button
                 type="button"
                 onClick={clearAll}
-                className="ml-1 text-[10px] font-bold text-muted-foreground underline-offset-2 hover:text-ember hover:underline"
+                className="ml-1 text-[12px] font-bold text-muted-foreground underline-offset-2 hover:text-ember hover:underline"
               >
                 Clear all
               </button>
@@ -345,7 +345,7 @@ function CatalogView({
                 <button
                   type="button"
                   onClick={clearAll}
-                  className="mt-3 text-[11px] font-bold text-ember hover:underline"
+                  className="mt-3 text-[12px] font-bold text-ember hover:underline"
                 >
                   Or clear all filters
                 </button>
@@ -354,7 +354,7 @@ function CatalogView({
           </div>
 
           {visibleProducts.length > 0 && (
-            <p className="mt-10 text-center text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground/60">
+            <p className="mt-10 text-center text-[12px] font-semibold uppercase tracking-[0.18em] text-muted-foreground/60">
               You’ve seen all {visibleProducts.length} pieces
             </p>
           )}

@@ -29,12 +29,12 @@ function Price({ product, size = "md", showDiscount = true, className }) {
         {formatMoney(current)}
       </span>
       {compare && (
-        <span className="text-[12.5px] font-medium text-muted-foreground line-through">
+        <span className="text-[14px] font-medium text-muted-foreground line-through">
           {formatMoney(compare)}
         </span>
       )}
       {showDiscount && discount > 0 && (
-        <span className="rounded-full bg-ember-soft px-2 py-0.5 text-[10.5px] font-extrabold text-ember-dark">
+        <span className="rounded-full bg-ember-soft px-2 py-0.5 text-[12px] font-extrabold text-ember-dark">
           {discount}% off
         </span>
       )}

@@ -53,28 +53,28 @@ function OrderCard({ order, onView }) {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-cream/40 px-4 py-3">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <div>
-            <p className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
               Order
             </p>
-            <p className="text-[11px] font-extrabold text-ink">
+            <p className="text-[12px] font-extrabold text-ink">
               #{String(order?._id || "").slice(-8).toUpperCase()}
             </p>
           </div>
           <div className="hidden h-7 w-px bg-line sm:block" />
           <div>
-            <p className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
               Placed
             </p>
-            <p className="text-[11px] font-bold text-ink">
+            <p className="text-[12px] font-bold text-ink">
               {formatDate(order?.orderDate)}
             </p>
           </div>
           <div className="hidden h-7 w-px bg-line sm:block" />
           <div>
-            <p className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
               Payment
             </p>
-            <p className="flex items-center gap-1 text-[11px] font-bold capitalize text-ink">
+            <p className="flex items-center gap-1 text-[12px] font-bold capitalize text-ink">
               {order?.paymentMethod === "cod" ? (
                 <Banknote size={11} className="text-success" />
               ) : (
@@ -86,7 +86,7 @@ function OrderCard({ order, onView }) {
         </div>
         <span
           className={cn(
-            "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[9.5px] font-extrabold uppercase tracking-wide",
+            "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] font-extrabold uppercase tracking-wide",
             statusTone(order?.orderStatus)
           )}
         >
@@ -110,18 +110,18 @@ function OrderCard({ order, onView }) {
             </div>
           ))}
           {items.length > 4 && (
-            <div className="grid size-12 place-items-center rounded-xl border-2 border-white bg-sand text-[10px] font-extrabold text-muted-foreground">
+            <div className="grid size-12 place-items-center rounded-xl border-2 border-white bg-sand text-[12px] font-extrabold text-muted-foreground">
               +{items.length - 4}
             </div>
           )}
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[11.5px] font-bold text-ink">
+          <p className="truncate text-[13px] font-bold text-ink">
             {items[0]?.title || "Your order"}
             {items.length > 1 ? ` + ${items.length - 1} more` : ""}
           </p>
-          <p className="mt-0.5 text-[10px] text-muted-foreground">
+          <p className="mt-0.5 text-[12px] text-muted-foreground">
             {itemCount} {itemCount === 1 ? "item" : "items"} ·{" "}
             {order?.addressInfo?.city || "Delivery address on file"}
           </p>
@@ -129,7 +129,7 @@ function OrderCard({ order, onView }) {
 
         <div className="flex items-center gap-4">
           <div className="text-right">
-            <p className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
               Total
             </p>
             <p className="text-[14px] font-extrabold tracking-[-0.03em] text-ink">
@@ -139,7 +139,7 @@ function OrderCard({ order, onView }) {
           <button
             type="button"
             onClick={() => onView(order?._id)}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-ink px-3 text-[10.5px] font-extrabold text-cream transition-colors hover:bg-ember"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-ink px-3 text-[12px] font-extrabold text-cream transition-colors hover:bg-ember"
           >
             Details <ChevronRight size={12} />
           </button>
@@ -190,16 +190,16 @@ function ShoppingOrders() {
     <>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="text-[12.5px] font-extrabold text-ink">
+          <p className="text-[14px] font-extrabold text-ink">
             {orders.length} {orders.length === 1 ? "order" : "orders"}
           </p>
-          <p className="mt-0.5 text-[10.5px] text-muted-foreground">
+          <p className="mt-0.5 text-[12px] text-muted-foreground">
             Newest first · tap details to track an order
           </p>
         </div>
         <Link
           to="/shop/listing"
-          className="inline-flex items-center gap-1 text-[10.5px] font-bold text-ember hover:underline"
+          className="inline-flex items-center gap-1 text-[12px] font-bold text-ember hover:underline"
         >
           Shop again <ArrowRight size={12} />
         </Link>

@@ -4,7 +4,11 @@ const { handleImageUpload, addProduct, fetchProduct, editProduct, deleteProduct}
 
 const { upload } = require('../../helpers/cloudinary');
 
+const { authMiddleware, requireAdmin } = require('../../controllers/auth/auth-controller');
+
 const router = express.Router();
+
+router.use(authMiddleware, requireAdmin);
 
 router.post("/upload-image", upload.single("my_file"), handleImageUpload);
 router.post('/add', addProduct);
