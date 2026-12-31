@@ -39,9 +39,10 @@ function App() {
   );
   const dispatch = useDispatch();
   // These pages look the same signed in or out, so don't hold them up
-  const isPublicPage = /^\/(shop\/(home|listing|category|search|product)(\/|$)|$)/.test(
-    useLocation().pathname
-  );
+  const { pathname } = useLocation();
+  const isPublicPage = /^\/(shop\/(home|listing|category|search|product)(\/|$)|$)/.test(pathname);
+  // "clip" hides overflow like "hidden", but lets the homepage opening stick
+  const overflow = pathname === "/shop/home" ? "overflow-clip" : "overflow-hidden";
 
   useEffect(() => {
     dispatch(checkAuth());
@@ -56,7 +57,7 @@ function App() {
   }
 
   return (
-    <div className="flex flex-col overflow-hidden bg-background">
+    <div className={`flex flex-col bg-background ${overflow}`}>
       <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route path="/" element={<Navigate to="/shop/home" replace />} />
