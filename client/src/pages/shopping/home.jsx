@@ -16,7 +16,7 @@ import {
   productGallery,
 } from "@/lib/product";
 import { cn } from "@/lib/utils";
-import Lineup from "@/components/shopping/lineup";
+import Opening from "@/components/shopping/opening";
 import ProductRail from "@/components/shopping/product-rail";
 import SectionHeading from "@/components/shopping/section-heading";
 import { ProductGridSkeleton } from "@/components/shopping/skeletons";
@@ -37,30 +37,6 @@ function Photo({ product, large = false, className }) {
       onError={hideBroken}
       className={cn("object-contain", className)}
     />
-  );
-}
-
-function Opening({ products }) {
-  return (
-    <section className="overflow-hidden bg-ember">
-      <div className="container-shell pb-10 pt-12 sm:pt-16 lg:grid lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12">
-        <h1 className="max-w-[13ch] text-[clamp(2.75rem,1.2rem+6.4vw,6.75rem)] font-extrabold leading-[0.95] text-ink [font-stretch:108%]">
-          Nail polish, laptops and motorbikes.
-        </h1>
-        <div className="mt-7 lg:mb-2 lg:max-w-[17rem]">
-          <p className="text-[18px] font-medium leading-snug text-ink">
-            Small things and big things in one shop. Delivery is free over ${FREE_SHIPPING_THRESHOLD}.
-          </p>
-          <Link
-            to="/shop/listing"
-            className="mt-5 inline-flex h-13 items-center rounded-lg bg-ink px-7 text-[17px] font-bold text-white transition-colors hover:bg-white hover:text-ink"
-          >
-            Shop all products
-          </Link>
-        </div>
-      </div>
-      <Lineup products={products} />
-    </section>
   );
 }
 
@@ -284,6 +260,7 @@ function WatchRow({ products }) {
   );
 }
 
+// The last stop of the opening introduces this list, so it has no heading
 function Cars({ products }) {
   const cars = products
     .filter((product) => product.category === "vehicle" && !isOutOfStock(product))
@@ -293,15 +270,7 @@ function Cars({ products }) {
   return (
     <section className="overflow-hidden bg-[#c9dcea] py-20 text-ink sm:py-28">
       <div className="container-shell">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className="max-w-[14ch] text-[clamp(2.25rem,1.2rem+4.4vw,5rem)] font-extrabold leading-[0.98]">
-            Yes, we also sell cars.
-          </h2>
-          <Link to="/shop/listing?category=vehicle,motorcycle" className="text-link inline-flex min-h-11 items-center text-[17px]">
-            See cars and motorbikes
-          </Link>
-        </div>
-        <ul className="hide-scrollbar -mx-4 mt-12 flex snap-x gap-3 overflow-x-auto px-4 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
+        <ul className="hide-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
           {cars.map((product) => (
             <li key={product._id} className="w-[58vw] max-w-64 shrink-0 snap-center lg:w-auto lg:max-w-none">
               <Link to={`/shop/product/${product._id}`} className="group block">
@@ -438,10 +407,10 @@ function ShoppingHome() {
         </div>
       ) : (
         <>
+          <Cars products={products} />
           <Departments products={products} />
           <BudgetFinder products={products} />
           <PriceCuts deals={sections.deals} />
-          <Cars products={products} />
           {sections.trending.length > 0 && (
             <section className="container-shell py-20 sm:py-28">
               <SectionHeading
