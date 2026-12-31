@@ -1,68 +1,35 @@
 import { useMemo } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import CatalogView from "@/components/shopping/catalog-view";
 import CategoryIcon from "@/components/shopping/category-icon";
 import EmptyState from "@/components/shopping/empty-state";
 import {
   categoryLabel,
-  categorySearchCopy,
   groupForSlug,
   parseCatalogFilters,
 } from "@/lib/catalog";
 
 function CategoryChildren({ group, scopedLeaf }) {
   return (
-    <div className="mt-6 rounded-[22px] border border-line bg-white p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
-          <span
-            className="grid size-8 place-items-center rounded-xl"
-            style={{ background: group.accent, color: group.ink }}
+    <div className="mt-6 flex flex-wrap gap-2">
+      {[null, ...group.categories].map((category) => {
+        const active = scopedLeaf === category;
+        return (
+          <Link
+            key={category || "all"}
+            to={`/shop/category/${group.slug}${category ? `?leaf=${category}` : ""}`}
+            aria-current={active ? "page" : undefined}
+            className={
+              active
+                ? "inline-flex h-11 items-center rounded-lg bg-ink px-4 text-[16px] font-semibold text-white"
+                : "inline-flex h-11 items-center rounded-lg bg-mist px-4 text-[16px] font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
+            }
           >
-            <CategoryIcon slug={group.slug} size={16} />
-          </span>
-          <div>
-            <p className="text-[12px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">
-              In this department
-            </p>
-            <p className="text-[13px] font-extrabold text-ink">
-              {categoryLabel(scopedLeaf) || group.label}
-            </p>
-          </div>
-        </div>
-        <Link
-          to={`/shop/category/${group.slug}`}
-          className="inline-flex items-center gap-1 text-[12px] font-bold text-muted-foreground transition-colors hover:text-ink"
-        >
-          <ArrowLeft size={11} /> All {group.label}
-        </Link>
-      </div>
-
-      <div className="mt-3 flex flex-wrap gap-1.5">
-        {group.categories.map((category) => {
-          const active = scopedLeaf === category;
-          return (
-            <Link
-              key={category}
-              to={
-                active
-                  ? `/shop/category/${group.slug}`
-                  : `/shop/category/${group.slug}?leaf=${category}`
-              }
-              className={
-                active
-                  ? "inline-flex items-center gap-1 rounded-full bg-ink px-3 py-1.5 text-[12px] font-bold text-cream"
-                  : "inline-flex items-center gap-1 rounded-full border border-line bg-cream px-3 py-1.5 text-[12px] font-bold text-ink/75 transition-colors hover:border-ink/20 hover:text-ink"
-              }
-            >
-              {categoryLabel(category)}
-              {active && <ArrowUpRight size={10} />}
-            </Link>
-          );
-        })}
-      </div>
+            {category ? categoryLabel(category) : `All ${group.label.toLowerCase()}`}
+          </Link>
+        );
+      })}
     </div>
   );
 }
@@ -103,9 +70,8 @@ function ShoppingCategory() {
   return (
     <CatalogView
       key={`${group.slug}-${scopedLeaf || "all"}`}
-      eyebrow="Department"
       title={scopedLeaf ? categoryLabel(scopedLeaf) : group.label}
-      description={categorySearchCopy(group)}
+      description={group.description}
       breadcrumbs={[
         { label: "Shop all", to: "/shop/listing" },
         { label: scopedLeaf ? categoryLabel(scopedLeaf) : group.label },

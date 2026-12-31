@@ -22,7 +22,7 @@ function ProductRail({ products = [], className, cardClassName, priority = false
           type="button"
           onClick={() => scroll(-1)}
           aria-label="Scroll products left"
-          className="grid size-9 place-items-center rounded-full border border-line bg-white text-ink transition-colors hover:border-ink/20 hover:bg-sand"
+          className="grid size-11 place-items-center rounded-full bg-mist text-ink transition-colors hover:bg-ink hover:text-white"
         >
           <ChevronLeft size={16} />
         </button>
@@ -30,7 +30,7 @@ function ProductRail({ products = [], className, cardClassName, priority = false
           type="button"
           onClick={() => scroll(1)}
           aria-label="Scroll products right"
-          className="grid size-9 place-items-center rounded-full border border-line bg-white text-ink transition-colors hover:border-ink/20 hover:bg-sand"
+          className="grid size-11 place-items-center rounded-full bg-mist text-ink transition-colors hover:bg-ink hover:text-white"
         >
           <ChevronRight size={16} />
         </button>

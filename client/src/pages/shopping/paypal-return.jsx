@@ -54,14 +54,14 @@ function PayPalReturn() {
 
   return (
     <div className="container-shell py-14">
-      <div className="mx-auto max-w-lg rounded-[26px] border border-line bg-white p-8 text-center shadow-soft">
+      <div className="mx-auto max-w-lg rounded-lg border border-line bg-white p-8 text-center">
         <span
           className={
             status === "success"
               ? "mx-auto grid size-16 place-items-center rounded-full bg-success text-white"
               : status === "error"
               ? "mx-auto grid size-16 place-items-center rounded-full bg-ember-soft text-ember-dark"
-              : "mx-auto grid size-16 place-items-center rounded-full bg-sand text-ink"
+              : "mx-auto grid size-16 place-items-center rounded-full bg-mist text-ink"
           }
         >
           {status === "success" ? (
@@ -72,14 +72,14 @@ function PayPalReturn() {
             <Loader2 size={26} className="animate-spin" />
           )}
         </span>
-        <h1 className="mt-5 text-[24px] font-extrabold tracking-[-0.04em] text-ink">
+        <h1 className="mt-5 text-[24px] font-bold text-ink">
           {status === "success"
             ? "Payment confirmed"
             : status === "error"
             ? "Something went wrong"
             : "Finishing up"}
         </h1>
-        <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+        <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
           {message}
         </p>
 
@@ -87,7 +87,7 @@ function PayPalReturn() {
           <button
             type="button"
             onClick={() => navigate("/shop/account?tab=orders")}
-            className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-ink text-[13px] font-extrabold text-cream transition-colors hover:bg-ember"
+            className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-ink text-[14px] font-bold text-white transition-colors hover:bg-ember hover:text-ink"
           >
             View my orders <ArrowRight size={14} />
           </button>
@@ -95,13 +95,13 @@ function PayPalReturn() {
           <div className="mt-6 grid gap-2">
             <Link
               to="/shop/checkout"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-ink text-[13px] font-extrabold text-cream transition-colors hover:bg-ember"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-ink text-[14px] font-bold text-white transition-colors hover:bg-ember hover:text-ink"
             >
               Return to checkout <ArrowRight size={14} />
             </Link>
             <Link
               to="/shop/cart"
-              className="inline-flex h-10 items-center justify-center rounded-xl border border-line text-[13px] font-bold text-ink hover:bg-sand"
+              className="inline-flex h-10 items-center justify-center rounded-xl border border-line text-[14px] font-semibold text-ink hover:bg-mist"
             >
               Back to bag
             </Link>

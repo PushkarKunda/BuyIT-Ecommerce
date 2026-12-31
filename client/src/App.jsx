@@ -45,8 +45,8 @@ function App() {
 
   if (!initialized) {
     return (
-      <div className="grid min-h-screen place-items-center bg-cream">
-        <Skeleton className="h-[420px] w-[min(90vw,720px)] rounded-[26px] bg-sand" />
+      <div className="grid min-h-screen place-items-center bg-white">
+        <Skeleton className="h-[420px] w-[min(90vw,720px)] bg-mist" />
       </div>
     );
   }

@@ -1,194 +1,65 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  ArrowRight,
-  Facebook,
-  Instagram,
-  Mail,
-  ShieldCheck,
-  Twitter,
-  Youtube,
-} from "lucide-react";
-import { toast } from "sonner";
 
 import { CATEGORY_GROUPS } from "@/lib/catalog";
+import { FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING } from "@/lib/coupons";
 import BrandLogo from "./brand-logo";
 
-const HELP_LINKS = [
-  { label: "Track your order", to: "/shop/account?tab=orders" },
-  { label: "Shipping & delivery", to: "/shop/account?tab=orders" },
-  { label: "Returns & exchanges", to: "/shop/account?tab=orders" },
-  { label: "Payment options", to: "/shop/checkout" },
-  { label: "Contact support", to: "/shop/account" },
+const ACCOUNT_LINKS = [
+  { label: "Your account", to: "/shop/account" },
+  { label: "Orders", to: "/shop/account?tab=orders" },
+  { label: "Addresses", to: "/shop/account?tab=addresses" },
+  { label: "Wishlist", to: "/shop/wishlist" },
+  { label: "Bag", to: "/shop/cart" },
 ];
 
-const COMPANY_LINKS = [
-  { label: "About BuyIT", to: "/shop/home" },
-  { label: "Our sourcing promise", to: "/shop/home" },
-  { label: "Careers", to: "/shop/home" },
-  { label: "Press & partnerships", to: "/shop/home" },
-  { label: "Sell on BuyIT", to: "/shop/home" },
-];
+function FooterLink({ to, children }) {
+  return (
+    <li>
+      <Link
+        to={to}
+        className="inline-flex min-h-9 items-center text-[16px] text-white/80 underline-offset-4 hover:text-white hover:underline"
+      >
+        {children}
+      </Link>
+    </li>
+  );
+}
 
 function SiteFooter() {
-  const [email, setEmail] = useState("");
-
-  function subscribe(event) {
-    event.preventDefault();
-    if (!email.trim()) return;
-    toast.success("You’re on the list", {
-      description: "Look out for our next edit — no noise, just good finds.",
-    });
-    setEmail("");
-  }
-
   return (
-    <footer className="mt-20 bg-ink text-cream">
-      <div className="container-shell pb-10 pt-14 sm:pt-16">
-        <div className="grid gap-12 lg:grid-cols-[1.05fr_1.4fr]">
-          <div>
-            <BrandLogo tone="light" />
-            <p className="mt-5 max-w-sm text-[14px] leading-relaxed text-cream/75">
-              One considered place for electronics, style, beauty, home and the
-              everyday essentials in between. Curated by people, delivered with care.
-            </p>
-
-            <div className="mt-7 max-w-md">
-              <p className="text-[12px] font-extrabold uppercase tracking-[0.2em] text-cream/75">
-                The Sunday edit
-              </p>
-              <p className="mt-2 text-[13px] text-cream/75">
-                New drops, quiet markdowns and stories worth your inbox. Once a week.
-              </p>
-              <form onSubmit={subscribe} className="mt-3 flex items-center gap-2 rounded-full border border-cream/15 bg-cream/5 p-1 pl-4">
-                <Mail size={15} className="text-cream/75" />
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  placeholder="Your email address"
-                  aria-label="Email address for newsletter"
-                  className="min-w-0 flex-1 bg-transparent py-2 text-[13px] text-cream outline-none placeholder:text-cream/35"
-                />
-                <button
-                  type="submit"
-                  className="grid size-8 shrink-0 place-items-center rounded-full bg-ember text-white transition-colors hover:bg-ember-dark"
-                  aria-label="Subscribe to the newsletter"
-                >
-                  <ArrowRight size={14} />
-                </button>
-              </form>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
-            <div>
-              <h3 className="text-[12px] font-extrabold uppercase tracking-[0.2em] text-cream/75">
-                Shop
-              </h3>
-              <ul className="mt-4 space-y-2.5">
-                {CATEGORY_GROUPS.slice(0, 7).map((group) => (
-                  <li key={group.slug}>
-                    <Link
-                      to={`/shop/category/${group.slug}`}
-                      className="link-underline text-[13px] font-medium text-cream/65 hover:text-cream"
-                    >
-                      {group.label}
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <Link
-                    to="/shop/listing"
-                    className="link-underline text-[13px] font-medium text-cream/65 hover:text-cream"
-                  >
-                    All products
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="text-[12px] font-extrabold uppercase tracking-[0.2em] text-cream/75">
-                Help
-              </h3>
-              <ul className="mt-4 space-y-2.5">
-                {HELP_LINKS.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      to={link.to}
-                      className="link-underline text-[13px] font-medium text-cream/65 hover:text-cream"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="text-[12px] font-extrabold uppercase tracking-[0.2em] text-cream/75">
-                Company
-              </h3>
-              <ul className="mt-4 space-y-2.5">
-                {COMPANY_LINKS.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      to={link.to}
-                      className="link-underline text-[13px] font-medium text-cream/65 hover:text-cream"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+    <footer className="mt-24 bg-ink text-white">
+      <div className="container-shell grid gap-12 py-16 md:grid-cols-[1.2fr_1.4fr_0.7fr]">
+        <div>
+          <BrandLogo tone="light" />
+          <p className="mt-5 max-w-xs text-[16px] leading-relaxed text-white/80">
+            Delivery is ${STANDARD_SHIPPING}, or free when you spend $
+            {FREE_SHIPPING_THRESHOLD} or more.
+          </p>
         </div>
-
-        <div className="mt-12 flex flex-col gap-5 border-t border-cream/10 pt-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex items-center gap-2 text-[12px] text-cream/75">
-            <ShieldCheck size={14} className="text-success" />
-            <span>Secure checkout · Buyer protection · Privacy first</span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            {["VISA", "Mastercard", "PayPal", "AMEX", "Apple Pay"].map((method) => (
-              <span
-                key={method}
-                className="rounded-md border border-cream/10 bg-cream/5 px-2.5 py-1 text-[11px] font-extrabold tracking-wide text-cream/75"
-              >
-                {method}
-              </span>
+        <nav aria-label="Departments">
+          <h2 className="text-[16px] font-bold">Departments</h2>
+          <ul className="mt-3 grid grid-cols-2 gap-x-6">
+            {CATEGORY_GROUPS.map((group) => (
+              <FooterLink key={group.slug} to={`/shop/category/${group.slug}`}>
+                {group.label}
+              </FooterLink>
             ))}
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            {[Instagram, Facebook, Twitter, Youtube].map((Icon, index) => (
-              <a
-                key={index}
-                href="#"
-                onClick={(event) => event.preventDefault()}
-                className="grid size-8 place-items-center rounded-full border border-cream/10 text-cream/75 transition-colors hover:border-cream/30 hover:text-cream"
-                aria-label="Social media"
-              >
-                <Icon size={13} />
-              </a>
+          </ul>
+        </nav>
+        <nav aria-label="Account">
+          <h2 className="text-[16px] font-bold">Account</h2>
+          <ul className="mt-3">
+            {ACCOUNT_LINKS.map((link) => (
+              <FooterLink key={link.label} to={link.to}>
+                {link.label}
+              </FooterLink>
             ))}
-          </div>
-        </div>
-
-        <div className="mt-6 flex flex-col gap-2 text-[12px] text-cream/75 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} BuyIT Commerce. All rights reserved.</p>
-          <div className="flex gap-4">
-            <Link to="/shop/home" className="hover:text-cream/60">Privacy</Link>
-            <Link to="/shop/home" className="hover:text-cream/60">Terms</Link>
-            <Link to="/shop/home" className="hover:text-cream/60">Cookies</Link>
-            <Link to="/shop/home" className="hover:text-cream/60">Accessibility</Link>
-          </div>
-        </div>
+          </ul>
+        </nav>
       </div>
+      <p className="container-shell pb-8 text-[14px] text-white/70">
+        © {new Date().getFullYear()} BuyIT
+      </p>
     </footer>
   );
 }

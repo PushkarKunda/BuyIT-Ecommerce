@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowRight, Search, Sparkles, X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 
 import CatalogView from "@/components/shopping/catalog-view";
@@ -23,29 +23,26 @@ function SearchLanding() {
 
   return (
     <div className="container-shell py-10 sm:py-14">
-      <div className="mx-auto max-w-3xl text-center">
-        <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-ink text-cream">
-          <Search size={24} strokeWidth={1.6} />
-        </span>
-        <h1 className="mt-5 text-[34px] font-extrabold leading-[1.04] tracking-[-0.055em] text-ink sm:text-[46px]">
+      <div className="max-w-3xl">
+        <h1 className="mt-5 text-[34px] font-bold leading-[1.04] text-ink sm:text-[46px]">
           What are you looking for?
         </h1>
-        <p className="mx-auto mt-3 max-w-xl text-[14px] leading-relaxed text-muted-foreground">
+        <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
           Search across every department — tech, fashion, home, beauty and more.
           Use the bar above, or start with one of these.
         </p>
       </div>
 
       {recentSearches.length > 0 && (
-        <div className="mx-auto mt-8 max-w-3xl rounded-[22px] border border-line bg-white p-5">
+        <div className="mt-8 max-w-3xl rounded-lg border border-line bg-white p-5">
           <div className="mb-3 flex items-center justify-between">
-            <p className="text-[12px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">
+            <p className="text-[14px] font-bold text-muted-foreground">
               Recent searches
             </p>
             <button
               type="button"
               onClick={() => dispatch(clearRecentSearches())}
-              className="text-[12px] font-bold text-muted-foreground hover:text-ember"
+              className="text-[14px] font-semibold text-muted-foreground hover:text-ember-dark"
             >
               Clear
             </button>
@@ -56,7 +53,7 @@ function SearchLanding() {
                 key={term}
                 to={`/shop/search?q=${encodeURIComponent(term)}`}
                 onClick={() => dispatch(addRecentSearch(term))}
-                className="inline-flex items-center gap-1.5 rounded-full border border-line bg-cream px-3 py-1.5 text-[12px] font-semibold text-ink transition-colors hover:border-ink/20"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-mist px-3 py-1.5 text-[14px] font-semibold text-ink transition-colors hover:border-ink/20"
               >
                 {term}
                 <ArrowRight size={11} className="text-muted-foreground" />
@@ -66,27 +63,26 @@ function SearchLanding() {
         </div>
       )}
 
-      <div className="mx-auto mt-8 max-w-3xl">
-        <p className="mb-3 text-center text-[12px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">
-          Trending right now
+      <div className="mt-8 max-w-3xl">
+        <p className="mb-3 text-[14px] font-bold text-muted-foreground">
+          Popular searches
         </p>
-        <div className="flex flex-wrap justify-center gap-2">
+        <div className="flex flex-wrap gap-2">
           {POPULAR_SEARCHES.map((term) => (
             <Link
               key={term}
               to={`/shop/search?q=${encodeURIComponent(term)}`}
               onClick={() => dispatch(addRecentSearch(term))}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-[13px] font-bold text-ink shadow-soft transition-colors hover:bg-ink hover:text-cream"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-mist px-4 py-2.5 text-[14px] font-semibold text-ink transition-colors hover:bg-ink hover:text-white"
             >
-              <Sparkles size={11} className="text-ember" />
               {term}
             </Link>
           ))}
         </div>
       </div>
 
-      <div className="mx-auto mt-12 max-w-4xl">
-        <p className="mb-4 text-center text-[12px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">
+      <div className="mt-12 max-w-5xl">
+        <p className="mb-4 text-[14px] font-bold text-muted-foreground">
           Or browse a department
         </p>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
@@ -97,10 +93,10 @@ function SearchLanding() {
               className="flex items-center justify-between gap-2 rounded-xl border border-line bg-white px-3 py-3 transition-colors hover:border-ink/15"
             >
               <span>
-                <span className="block text-[13px] font-extrabold text-ink">
+                <span className="block text-[14px] font-bold text-ink">
                   {group.label}
                 </span>
-                <span className="block text-[12px] text-muted-foreground">
+                <span className="block text-[14px] text-muted-foreground">
                   {group.tagline}
                 </span>
               </span>
@@ -123,16 +119,15 @@ function ShoppingSearch() {
   return (
     <CatalogView
       key={`search-${query}`}
-      eyebrow="Search"
       title={`Results for “${query}”`}
-      description={`Everything matching “${query}” across the BuyIT catalogue. Narrow the edit with filters or try a related term.`}
+      description={""}
       breadcrumbs={[{ label: "Search" }, { label: query }]}
       initialFilters={urlFilters}
       searchQuery={query}
       defaultSort="popularity"
     >
       <div className="mt-5 flex flex-wrap items-center gap-2">
-        <span className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-muted-foreground">
+        <span className="text-[14px] font-bold text-muted-foreground">
           Try also
         </span>
         {POPULAR_SEARCHES.filter(
@@ -143,7 +138,7 @@ function ShoppingSearch() {
             <Link
               key={term}
               to={`/shop/search?q=${encodeURIComponent(term)}`}
-              className="inline-flex items-center gap-1 rounded-full border border-line bg-white px-2.5 py-1 text-[12px] font-semibold text-ink/75 transition-colors hover:border-ink/20 hover:text-ink"
+              className="inline-flex items-center gap-1 rounded-lg border border-line bg-white px-2.5 py-1 text-[14px] font-semibold text-ink/75 transition-colors hover:border-ink/20 hover:text-ink"
             >
               {term}
             </Link>
@@ -152,7 +147,7 @@ function ShoppingSearch() {
           <button
             type="button"
             onClick={() => setSearchParams({})}
-            className="inline-flex items-center gap-1 rounded-full border border-line bg-white px-2.5 py-1 text-[12px] font-semibold text-muted-foreground transition-colors hover:text-ember"
+            className="inline-flex items-center gap-1 rounded-lg border border-line bg-white px-2.5 py-1 text-[14px] font-semibold text-muted-foreground transition-colors hover:text-ember-dark"
           >
             <X size={10} /> Clear search
           </button>

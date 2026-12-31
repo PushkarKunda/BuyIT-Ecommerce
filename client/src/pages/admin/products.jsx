@@ -117,7 +117,7 @@ function AdminProducts() {
                 setUploadedImage("")
             }}>
                 <SheetContent side="right" className="overflow-auto pl-3">
-                    <SheetHeader className="pl-0 pb-0 font-extrabold text-lg">
+                    <SheetHeader className="pl-0 pb-0 font-bold text-lg">
                         <SheetTitle>{currentEditedId !== null ? "Edit Product" : "Add New Product"}</SheetTitle>
                     </SheetHeader>
                     <ProductImageUpload imageFile={imageFile} setImageFile={setImageFile} uploadedImage={uploadedImage} setUploadedImage={setUploadedImage} isEditMode={currentEditedId !== null} />

@@ -13,7 +13,7 @@ function PaymentSuccessPage() {
           <div className="h-20 w-20 rounded-full bg-emerald-50 flex items-center justify-center mb-6">
             <CheckCircle2 className="h-12 w-12 text-emerald-500 animate-bounce" />
           </div>
-          <CardTitle className="text-3xl font-extrabold text-gray-900 mb-2">
+          <CardTitle className="text-3xl font-bold text-gray-900 mb-2">
             Payment Successful!
           </CardTitle>
         </CardHeader>
@@ -23,7 +23,7 @@ function PaymentSuccessPage() {
         <div className="flex flex-col gap-3">
           <Button
             onClick={() => navigate("/shop/account")}
-            className="w-full rounded-xl py-6 font-bold text-white shadow-lg transition-all duration-200"
+            className="w-full rounded-xl py-6 font-semibold text-white shadow-lg transition-all duration-200"
             style={{
               background: "linear-gradient(135deg, #1a1a2e, #0f3460)",
               cursor: "pointer",
@@ -43,7 +43,7 @@ function PaymentSuccessPage() {
           <Button
             variant="outline"
             onClick={() => navigate("/shop/home")}
-            className="w-full rounded-xl py-6 font-bold text-gray-700 hover:bg-gray-50 border-gray-200 cursor-pointer"
+            className="w-full rounded-xl py-6 font-semibold text-gray-700 hover:bg-gray-50 border-gray-200 cursor-pointer"
           >
             Continue Shopping
           </Button>

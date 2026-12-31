@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import {
   Check,
   Heart,
   Plus,
-  ShoppingBag,
-  Sparkles,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -26,7 +24,6 @@ import RatingStars from "./rating-stars";
 
 function ProductCard({ product, className, priority = false }) {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
   const { user } = useSelector((state) => state.auth);
   const wishlist = useSelector((state) => state.wishlist.items);
   const [adding, setAdding] = useState(false);
@@ -83,13 +80,13 @@ function ProductCard({ product, className, priority = false }) {
         className
       )}
     >
-      <div className="relative overflow-hidden rounded-[18px] bg-sand">
+      <div className="relative overflow-hidden rounded-lg bg-mist">
         <Link
           to={`/shop/product/${product?._id}`}
           aria-label={`View ${product?.title}`}
           className="block"
         >
-          <div className="aspect-[4/5] w-full overflow-hidden">
+          <div className="aspect-square w-full overflow-hidden p-4 sm:p-6">
             <img
               src={product?.image}
               alt={product?.title}
@@ -99,8 +96,8 @@ function ProductCard({ product, className, priority = false }) {
                 e.currentTarget.style.display = "none";
               }}
               className={cn(
-                "h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)]",
-                "group-hover:scale-[1.06]",
+                "h-full w-full object-contain transition-transform duration-300",
+                "group-hover:scale-105",
                 outOfStock && "opacity-55 grayscale"
               )}
             />
@@ -109,18 +106,12 @@ function ProductCard({ product, className, priority = false }) {
 
         <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
           {discount > 0 && !outOfStock && (
-            <span className="rounded-full bg-ember px-2.5 py-1 text-[12px] font-extrabold tracking-wide text-white shadow-sm">
+            <span className="rounded-lg bg-ember px-2 py-1 text-[14px] font-bold text-ink">
               −{discount}%
             </span>
           )}
-          {rating >= 4.7 && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-ink/90 px-2.5 py-1 text-[12px] font-bold text-cream backdrop-blur">
-              <Sparkles size={10} className="text-gold" />
-              Top rated
-            </span>
-          )}
           {outOfStock && (
-            <span className="rounded-full bg-white/90 px-2.5 py-1 text-[12px] font-bold text-ink backdrop-blur">
+            <span className="rounded-lg bg-white px-2 py-1 text-[14px] font-bold text-ink">
               Sold out
             </span>
           )}
@@ -131,24 +122,25 @@ function ProductCard({ product, className, priority = false }) {
           onClick={handleWishlist}
           aria-label={wishlisted ? "Remove from wishlist" : "Save to wishlist"}
           className={cn(
-            "absolute right-3 top-3 grid size-11 place-items-center rounded-full border border-white/70 bg-white/80 text-ink backdrop-blur transition-all duration-300 hover:scale-105 hover:bg-white",
-            wishlisted && "border-ember/30 bg-ember text-white hover:bg-ember-dark"
+            "absolute right-2 top-2 grid size-11 place-items-center rounded-full bg-white text-ink transition-colors hover:bg-ink hover:text-white",
+            wishlisted && "bg-ink text-white"
           )}
         >
           <Heart size={16} className={wishlisted ? "fill-current" : ""} />
         </button>
 
         {!outOfStock && (
-          <div className="absolute inset-x-3 bottom-3 translate-y-2 opacity-100 transition-all duration-300 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-within:translate-y-0 sm:group-focus-within:opacity-100">
+          <div className="absolute bottom-2 right-2">
             <button
               type="button"
               onClick={handleAdd}
               disabled={adding}
+              aria-label={`Add ${product.title} to bag`}
               className={cn(
-                "flex h-10 w-full items-center justify-center gap-2 rounded-xl text-[14px] font-extrabold shadow-lg transition-colors",
+                "flex h-11 items-center justify-center gap-1.5 rounded-lg px-3.5 text-[15px] font-bold transition-colors",
                 adding
                   ? "bg-success text-white"
-                  : "bg-ink/95 text-white hover:bg-ember"
+                  : "bg-ink text-white hover:bg-ember hover:text-ink"
               )}
             >
               {adding ? (
@@ -157,7 +149,7 @@ function ProductCard({ product, className, priority = false }) {
                 </>
               ) : (
                 <>
-                  <Plus size={15} /> Quick add
+                  <Plus size={15} /> Add
                 </>
               )}
             </button>
@@ -166,18 +158,13 @@ function ProductCard({ product, className, priority = false }) {
       </div>
 
       <div className="flex flex-1 flex-col pt-3">
-        <div className="flex items-center justify-between gap-2">
-          <span className="truncate text-[12px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
-            {brandLabel(product?.brand)}
-          </span>
-          <span className="shrink-0 text-[12px] text-muted-foreground/80">
-            {categoryLabel(product?.category)}
-          </span>
-        </div>
+        <span className="truncate text-[14px] text-muted-foreground">
+          {brandLabel(product?.brand) || categoryLabel(product?.category)}
+        </span>
 
         <Link
           to={`/shop/product/${product?._id}`}
-          className="mt-1.5 line-clamp-2 min-h-[2.55rem] text-[14.5px] font-bold leading-snug tracking-[-0.02em] text-ink transition-colors hover:text-ember-dark"
+          className="mt-0.5 line-clamp-2 text-[17px] font-medium leading-snug text-ink hover:underline"
         >
           {product?.title}
         </Link>
@@ -186,24 +173,8 @@ function ProductCard({ product, className, priority = false }) {
           <RatingStars rating={rating} reviewCount={reviewCount} size={13} />
         </div>
 
-        <div className="mt-2 flex items-end justify-between gap-2">
+        <div className="mt-1.5">
           <Price product={product} size="sm" showDiscount={false} />
-          {outOfStock ? (
-            <span className="text-[12px] font-semibold text-muted-foreground">
-              Notify me
-            </span>
-          ) : (
-            <button
-              type="button"
-              onClick={(event) => {
-                event.preventDefault();
-                navigate(`/shop/product/${product?._id}`);
-              }}
-              className="hidden items-center gap-1 text-[12px] font-bold text-ink/60 transition-colors hover:text-ember sm:inline-flex"
-            >
-              <ShoppingBag size={12} /> View
-            </button>
-          )}
         </div>
       </div>
       <span className="sr-only">

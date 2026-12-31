@@ -14,16 +14,16 @@ function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-[24px] border border-dashed border-line bg-white/60 px-6 py-16 text-center",
+        "flex flex-col items-center justify-center rounded-lg border border-dashed border-line bg-white/60 px-6 py-16 text-center",
         className
       )}
     >
       {Icon && (
-        <span className="mb-5 grid size-14 place-items-center rounded-2xl bg-sand text-ink">
+        <span className="mb-5 grid size-14 place-items-center rounded-2xl bg-mist text-ink">
           <Icon size={24} strokeWidth={1.6} />
         </span>
       )}
-      <h3 className="text-xl font-extrabold tracking-[-0.035em] text-ink">
+      <h3 className="text-xl font-bold text-ink">
         {title}
       </h3>
       {description && (
@@ -34,7 +34,7 @@ function EmptyState({
       {actionLabel && actionTo && (
         <Link
           to={actionTo}
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[14px] font-extrabold text-cream transition-colors hover:bg-ember"
+          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-3 text-[15px] font-bold text-white transition-colors hover:bg-ember hover:text-ink"
         >
           {actionLabel} <ArrowRight size={14} />
         </Link>

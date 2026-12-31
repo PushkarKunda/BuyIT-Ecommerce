@@ -22,11 +22,11 @@ function UserCartWrapper({ cartItems, setOpenCartSheet }) {
   }
 
   return (
-    <SheetContent className="w-full gap-0 border-l border-line bg-cream p-0 sm:max-w-[430px]">
+    <SheetContent className="w-full gap-0 border-l border-line bg-mist p-0 sm:max-w-[430px]">
       <SheetHeader className="border-b border-line bg-white px-5 py-5 pr-12">
-        <SheetTitle className="flex items-center gap-2 text-[17px] font-extrabold tracking-[-0.03em]">
+        <SheetTitle className="flex items-center gap-2 text-[17px] font-bold">
           <ShoppingBag size={18} /> Your bag
-          <span className="rounded-full bg-sand px-2 py-0.5 text-[12px] font-bold text-muted-foreground">
+          <span className="rounded-lg bg-mist px-2 py-0.5 text-[14px] font-semibold text-muted-foreground">
             {cartItems?.length || 0}
           </span>
         </SheetTitle>
@@ -38,16 +38,16 @@ function UserCartWrapper({ cartItems, setOpenCartSheet }) {
       {cartItems && cartItems.length > 0 ? (
         <>
           <div className="border-b border-line bg-white px-5 py-3">
-            <div className="flex items-center justify-between text-[12px] font-semibold">
+            <div className="flex items-center justify-between text-[14px] font-semibold">
               <span className="flex items-center gap-1.5 text-ink">
-                <Truck size={13} className="text-ember" />
+                <Truck size={13} className="text-ember-dark" />
                 {totals.freeShippingRemaining > 0
                   ? `${formatMoney(totals.freeShippingRemaining)} away from free delivery`
                   : "Free delivery unlocked"}
               </span>
               <span className="text-muted-foreground">{formatMoney(FREE_SHIPPING_THRESHOLD)}</span>
             </div>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-sand">
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-mist">
               <div
                 className="h-full rounded-full bg-ember transition-all duration-500"
                 style={{ width: `${progress}%` }}
@@ -66,22 +66,22 @@ function UserCartWrapper({ cartItems, setOpenCartSheet }) {
           <div className="border-t border-line bg-white p-5">
             <div className="flex items-center justify-between text-sm">
               <span className="font-semibold text-muted-foreground">Subtotal</span>
-              <span className="text-lg font-extrabold tracking-[-0.03em]">{formatMoney(totals.subtotal)}</span>
+              <span className="text-lg font-bold">{formatMoney(totals.subtotal)}</span>
             </div>
-            <p className="mt-1 text-[12px] text-muted-foreground">
+            <p className="mt-1 text-[14px] text-muted-foreground">
               Delivery and savings calculated at checkout.
             </p>
             <div className="mt-4 grid gap-2">
               <Button
                 onClick={() => go("/shop/checkout")}
-                className="h-11 w-full rounded-xl bg-ember text-[14px] font-extrabold text-white shadow-glow hover:bg-ember-dark"
+                className="h-11 w-full rounded-xl bg-ember text-[15px] font-bold text-ink hover:bg-ink hover:text-white"
               >
                 Checkout <ArrowRight size={15} />
               </Button>
               <Button
                 variant="outline"
                 onClick={() => go("/shop/cart")}
-                className="h-10 w-full rounded-xl border-line text-[13px] font-bold"
+                className="h-10 w-full rounded-xl border-line text-[14px] font-semibold"
               >
                 View full bag
               </Button>
@@ -90,16 +90,16 @@ function UserCartWrapper({ cartItems, setOpenCartSheet }) {
         </>
       ) : (
         <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
-          <span className="grid size-16 place-items-center rounded-2xl bg-sand text-ink">
+          <span className="grid size-16 place-items-center rounded-2xl bg-mist text-ink">
             <ShoppingBag size={26} strokeWidth={1.5} />
           </span>
-          <h3 className="mt-5 text-lg font-extrabold tracking-[-0.03em]">Your bag is empty</h3>
+          <h3 className="mt-5 text-lg font-bold">Your bag is empty</h3>
           <p className="mt-2 max-w-[260px] text-xs leading-relaxed text-muted-foreground">
             Discover something worth keeping. New arrivals land every week.
           </p>
           <Button
             onClick={() => go("/shop/listing")}
-            className="mt-6 rounded-full bg-ink px-5 text-[13px] font-extrabold hover:bg-ember"
+            className="mt-6 rounded-lg bg-ink px-5 text-[14px] font-bold hover:bg-ember hover:text-ink"
           >
             Start shopping <ArrowRight size={14} />
           </Button>

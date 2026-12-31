@@ -122,20 +122,12 @@ export function estimatedSavings(product) {
   return compare - effectivePrice(product);
 }
 
-export function buildDeliveryCopy() {
-  return "Free delivery on orders over $50 · 30-day returns";
-}
-
 export function sortProductsForRail(products = []) {
   return [...products].sort((a, b) => {
     const scoreA = (productRating(a) || 0) * 10 + productReviewCount(a);
     const scoreB = (productRating(b) || 0) * 10 + productReviewCount(b);
     return scoreB - scoreA;
   });
-}
-
-export function uniqueBrands(products = []) {
-  return [...new Set(products.map((product) => product.brand).filter(Boolean))];
 }
 
 export function derivedSections(products = []) {

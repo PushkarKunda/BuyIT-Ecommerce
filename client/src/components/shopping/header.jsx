@@ -12,7 +12,6 @@ import {
   Package,
   Search,
   ShoppingBag,
-  Sparkles,
   Truck,
   UserCog,
   X,
@@ -43,51 +42,9 @@ import BrandLogo from "./brand-logo";
 import CategoryIcon from "./category-icon";
 import UserCartWrapper from "./cart-wrapper";
 
-const ANNOUNCEMENTS = [
-  "Season drop live — enjoy an extra 10% off with code BUYIT10",
-  "Free delivery on orders over $50 · easy 30-day returns",
-  "New arrivals every week across tech, style, home & more",
-];
-
 const NAV_GROUPS = CATEGORY_GROUPS.filter(
   (group) => !["accessories", "grocery"].includes(group.slug)
 );
-
-function AnnouncementBar() {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(
-      () => setIndex((current) => (current + 1) % ANNOUNCEMENTS.length),
-      4600
-    );
-    return () => clearInterval(timer);
-  }, []);
-
-  return (
-    <div className="relative overflow-hidden bg-ink text-cream">
-      <div className="container-shell flex h-9 items-center justify-between gap-4">
-        <p className="flex min-w-0 items-center gap-2 text-[12px] font-semibold tracking-[0.01em]">
-          <Sparkles size={12} className="shrink-0 text-gold" />
-          <span key={index} className="animate-fade-in truncate">
-            {ANNOUNCEMENTS[index]}
-          </span>
-        </p>
-        <div className="hidden shrink-0 items-center gap-4 text-[12px] font-semibold text-cream/75 lg:flex">
-          <span className="inline-flex items-center gap-1.5">
-            <Truck size={11} /> Free over $50
-          </span>
-          <span className="h-3 w-px bg-cream/15" />
-          <span>30-day returns</span>
-          <span className="h-3 w-px bg-cream/15" />
-          <span className="inline-flex items-center gap-1.5">
-            <MapPin size={11} /> Ships worldwide
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function SearchBar({ mobile = false }) {
   const navigate = useNavigate();
@@ -188,7 +145,7 @@ function SearchBar({ mobile = false }) {
       <form
         onSubmit={submitSearch}
         className={cn(
-          "group flex w-full items-center gap-2 rounded-full border bg-white pl-4 pr-1.5 transition-all duration-300",
+          "group flex w-full items-center gap-2 rounded-lg border bg-white pl-4 pr-1.5 transition-all duration-300",
           open
             ? "border-ink/20 shadow-[0_8px_30px_-12px_rgba(11,13,15,0.25)]"
             : "border-line hover:border-ink/15",
@@ -207,7 +164,7 @@ function SearchBar({ mobile = false }) {
           onFocus={() => setOpen(true)}
           placeholder="Search products, brands, categories…"
           aria-label="Search products"
-          className="min-w-0 flex-1 bg-transparent text-[14px] font-medium text-ink outline-none placeholder:text-muted-foreground/70"
+          className="min-w-0 flex-1 bg-transparent text-[15px] font-medium text-ink outline-none placeholder:text-muted-foreground/70"
         />
         {query ? (
           <button
@@ -216,32 +173,32 @@ function SearchBar({ mobile = false }) {
               setQuery("");
               inputRef.current?.focus();
             }}
-            className="grid size-7 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-sand hover:text-ink"
+            className="grid size-7 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-mist hover:text-ink"
             aria-label="Clear search"
           >
             <X size={13} />
           </button>
         ) : (
-          <span className="hidden shrink-0 items-center gap-1 rounded-md border border-line bg-sand/60 px-1.5 py-0.5 text-[11px] font-bold text-muted-foreground sm:flex">
+          <span className="hidden shrink-0 items-center gap-1 rounded-md border border-line bg-mist/60 px-1.5 py-0.5 text-[13px] font-semibold text-muted-foreground sm:flex">
             ⌘ K
           </span>
         )}
         <button
           type="submit"
-          className="grid h-8 shrink-0 place-items-center rounded-full bg-ink px-4 text-[12px] font-extrabold text-cream transition-colors hover:bg-ember"
+          className="grid h-8 shrink-0 place-items-center rounded-lg bg-ink px-4 text-[14px] font-bold text-white transition-colors hover:bg-ember hover:text-ink"
         >
           Search
         </button>
       </form>
 
       {open && (
-        <div className="absolute left-0 right-0 top-[calc(100%+10px)] z-[70] overflow-hidden rounded-[20px] border border-line bg-white shadow-[0_30px_80px_-30px_rgba(11,13,15,0.4)] animate-scale-in">
+        <div className="absolute left-0 right-0 top-[calc(100%+10px)] z-[70] overflow-hidden rounded-lg border border-line bg-white shadow-[0_30px_80px_-30px_rgba(11,13,15,0.4)] animate-scale-in">
           {query.trim().length < 2 ? (
             <div className="p-4">
               {recentSearches.length > 0 && (
                 <div className="mb-4">
                   <div className="mb-2 flex items-center justify-between">
-                    <p className="text-[12px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">
+                    <p className="text-[14px] font-bold text-muted-foreground">
                       Recent searches
                     </p>
                   </div>
@@ -249,7 +206,7 @@ function SearchBar({ mobile = false }) {
                     {recentSearches.map((term) => (
                       <span
                         key={term}
-                        className="group/chip inline-flex items-center gap-1 rounded-full border border-line bg-cream px-2.5 py-1.5 text-[12px] font-semibold text-ink"
+                        className="group/chip inline-flex items-center gap-1 rounded-lg border border-line bg-mist px-2.5 py-1.5 text-[14px] font-semibold text-ink"
                       >
                         <button type="button" onClick={() => chooseRecent(term)}>
                           {term}
@@ -258,7 +215,7 @@ function SearchBar({ mobile = false }) {
                           type="button"
                           aria-label={`Remove ${term}`}
                           onClick={() => dispatch(removeRecentSearch(term))}
-                          className="text-muted-foreground hover:text-ember"
+                          className="text-muted-foreground hover:text-ember-dark"
                         >
                           <X size={10} />
                         </button>
@@ -268,7 +225,7 @@ function SearchBar({ mobile = false }) {
                 </div>
               )}
 
-              <p className="mb-2 text-[12px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="mb-2 text-[14px] font-bold text-muted-foreground">
                 Browse departments
               </p>
               <div className="grid grid-cols-2 gap-1">
@@ -277,7 +234,7 @@ function SearchBar({ mobile = false }) {
                     key={group.slug}
                     type="button"
                     onClick={() => openResult(`/shop/category/${group.slug}`)}
-                    className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-cream"
+                    className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-mist"
                   >
                     <span
                       className="grid size-8 place-items-center rounded-lg"
@@ -286,10 +243,10 @@ function SearchBar({ mobile = false }) {
                       <CategoryIcon slug={group.slug} size={15} />
                     </span>
                     <span>
-                      <span className="block text-[13px] font-bold text-ink">
+                      <span className="block text-[14px] font-semibold text-ink">
                         {group.label}
                       </span>
-                      <span className="block text-[12px] text-muted-foreground">
+                      <span className="block text-[14px] text-muted-foreground">
                         {group.tagline}
                       </span>
                     </span>
@@ -301,7 +258,7 @@ function SearchBar({ mobile = false }) {
             <div className="max-h-[440px] overflow-y-auto">
               {matchingGroups.length > 0 && (
                 <div className="border-b border-line px-3 py-2">
-                  <p className="px-2 pb-1 text-[11px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">
+                  <p className="px-2 pb-1 text-[13px] font-bold text-muted-foreground">
                     Departments
                   </p>
                   {matchingGroups.map((group) => (
@@ -309,7 +266,7 @@ function SearchBar({ mobile = false }) {
                       key={group.slug}
                       type="button"
                       onClick={() => openResult(`/shop/category/${group.slug}`)}
-                      className="flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left transition-colors hover:bg-cream"
+                      className="flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left transition-colors hover:bg-mist"
                     >
                       <span
                         className="grid size-7 place-items-center rounded-md"
@@ -317,7 +274,7 @@ function SearchBar({ mobile = false }) {
                       >
                         <CategoryIcon slug={group.slug} size={13} />
                       </span>
-                      <span className="text-[13px] font-bold text-ink">{group.label}</span>
+                      <span className="text-[14px] font-semibold text-ink">{group.label}</span>
                       <ArrowRight size={12} className="ml-auto text-muted-foreground" />
                     </button>
                   ))}
@@ -325,7 +282,7 @@ function SearchBar({ mobile = false }) {
               )}
 
               <div className="px-3 py-2">
-                <p className="px-2 pb-1 text-[11px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">
+                <p className="px-2 pb-1 text-[13px] font-bold text-muted-foreground">
                   Products
                 </p>
                 {loading ? (
@@ -346,28 +303,28 @@ function SearchBar({ mobile = false }) {
                       key={product._id}
                       type="button"
                       onClick={() => openResult(`/shop/product/${product._id}`)}
-                      className="flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors hover:bg-cream"
+                      className="flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors hover:bg-mist"
                     >
                       <img
                         src={product.image}
                         alt=""
-                        className="size-10 rounded-lg bg-sand object-cover"
+                        className="size-10 rounded-lg bg-mist object-cover"
                       />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[13px] font-bold text-ink">
+                        <span className="block truncate text-[14px] font-semibold text-ink">
                           {product.title}
                         </span>
-                        <span className="block text-[12px] uppercase tracking-wide text-muted-foreground">
+                        <span className="block text-[14px] text-muted-foreground">
                           {brandLabel(product.brand)}
                         </span>
                       </span>
-                      <span className="text-[12px] font-extrabold text-ink">
+                      <span className="text-[14px] font-bold text-ink">
                         {formatMoney(effectivePrice(product))}
                       </span>
                     </button>
                   ))
                 ) : (
-                  <p className="px-2 py-6 text-center text-[12px] text-muted-foreground">
+                  <p className="px-2 py-6 text-center text-[14px] text-muted-foreground">
                     No products matched “{query.trim()}”. Try a broader term.
                   </p>
                 )}
@@ -376,7 +333,7 @@ function SearchBar({ mobile = false }) {
               <button
                 type="button"
                 onClick={submitSearch}
-                className="flex w-full items-center justify-between border-t border-line bg-cream px-5 py-3 text-[12px] font-extrabold text-ink hover:bg-sand"
+                className="flex w-full items-center justify-between border-t border-line bg-mist px-5 py-3 text-[14px] font-bold text-ink hover:bg-mist"
               >
                 See all results for “{query.trim()}”
                 <ArrowRight size={13} />
@@ -422,8 +379,8 @@ function MegaMenu() {
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
         className={cn(
-          "flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] font-extrabold transition-colors",
-          open ? "bg-ink text-cream" : "text-ink hover:bg-sand"
+          "flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-[14px] font-bold transition-colors",
+          open ? "bg-ink text-white" : "text-ink hover:bg-mist"
         )}
       >
         <LayoutGrid size={13} /> All categories
@@ -431,14 +388,14 @@ function MegaMenu() {
       </button>
 
       {open && (
-        <div className="absolute left-0 top-[calc(100%+10px)] z-[60] w-[min(92vw,980px)] overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_40px_100px_-35px_rgba(11,13,15,0.45)] animate-scale-in">
-          <div className="grid lg:grid-cols-[1fr_300px]">
+        <div className="absolute left-0 top-[calc(100%+10px)] z-[60] w-[min(92vw,680px)] overflow-hidden rounded-lg border border-line bg-white shadow-[0_40px_100px_-35px_rgba(11,13,15,0.45)] animate-scale-in">
+          <div>
             <div className="grid grid-cols-2 gap-1 p-4">
               {CATEGORY_GROUPS.map((group) => (
                 <Link
                   key={group.slug}
                   to={`/shop/category/${group.slug}`}
-                  className="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-cream"
+                  className="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-mist"
                   onClick={() => setOpen(false)}
                 >
                   <span
@@ -448,11 +405,11 @@ function MegaMenu() {
                     <CategoryIcon slug={group.slug} size={17} />
                   </span>
                   <span className="min-w-0">
-                    <span className="flex items-center gap-1 text-[13px] font-extrabold text-ink">
+                    <span className="flex items-center gap-1 text-[14px] font-bold text-ink">
                       {group.label}
                       <ArrowRight size={10} className="opacity-0 transition-opacity group-hover:opacity-100" />
                     </span>
-                    <span className="block truncate text-[12px] text-muted-foreground">
+                    <span className="block truncate text-[14px] text-muted-foreground">
                       {group.tagline}
                     </span>
                   </span>
@@ -460,26 +417,6 @@ function MegaMenu() {
               ))}
             </div>
 
-            <div className="relative hidden overflow-hidden bg-ink p-6 text-cream lg:block">
-              <div className="absolute -right-10 -top-10 size-40 rounded-full bg-ember/25 blur-2xl" />
-              <div className="absolute -bottom-12 -left-4 size-44 rounded-full bg-gold/15 blur-2xl" />
-              <p className="relative eyebrow text-cream/75">The weekly edit</p>
-              <h3 className="relative mt-3 font-display text-[32px] leading-[1] text-cream">
-                Big savings.
-                <br />
-                Zero compromise.
-              </h3>
-              <p className="relative mt-3 text-[13px] leading-relaxed text-cream/75">
-                Hand-picked markdowns across every department, refreshed every Friday.
-              </p>
-              <Link
-                to="/shop/listing?sort=discount"
-                onClick={() => setOpen(false)}
-                className="relative mt-5 inline-flex items-center gap-2 rounded-full bg-ember px-4 py-2.5 text-[12px] font-extrabold text-white transition-colors hover:bg-ember-dark"
-              >
-                Shop the sale <ArrowRight size={13} />
-              </Link>
-            </div>
           </div>
         </div>
       )}
@@ -502,47 +439,47 @@ function AccountMenu() {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="flex items-center gap-2 rounded-full p-0.5 pr-1 transition-colors hover:bg-sand"
+          className="flex items-center gap-2 rounded-full p-0.5 pr-1 transition-colors hover:bg-mist"
           aria-label="Open account menu"
         >
           <Avatar className="size-8 border border-line">
-            <AvatarFallback className="bg-ink text-[12px] font-extrabold text-cream">
+            <AvatarFallback className="bg-ink text-[14px] font-bold text-white">
               {initials}
             </AvatarFallback>
           </Avatar>
           <span className="hidden text-left xl:block">
-            <span className="block max-w-24 truncate text-[12px] font-extrabold leading-tight text-ink">
+            <span className="block max-w-24 truncate text-[14px] font-bold leading-tight text-ink">
               {user?.userName}
             </span>
-            <span className="block text-[11px] text-muted-foreground">My account</span>
+            <span className="block text-[13px] text-muted-foreground">My account</span>
           </span>
           <ChevronDown size={12} className="hidden text-muted-foreground xl:block" />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-64 rounded-2xl border-line p-2 shadow-lift">
+      <DropdownMenuContent align="end" className="w-64 rounded-2xl border-line p-2">
         <DropdownMenuLabel className="px-2 py-2">
-          <span className="block text-[12px] font-extrabold text-ink">
+          <span className="block text-[14px] font-bold text-ink">
             {user?.userName}
           </span>
-          <span className="mt-0.5 block truncate text-[12px] font-normal text-muted-foreground">
+          <span className="mt-0.5 block truncate text-[14px] font-normal text-muted-foreground">
             {user?.email}
           </span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={() => navigate("/shop/account")} className="gap-2.5 rounded-lg py-2 text-[13px] font-semibold">
+        <DropdownMenuItem onClick={() => navigate("/shop/account")} className="gap-2.5 rounded-lg py-2 text-[14px] font-semibold">
           <UserCog size={15} /> Account overview
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => navigate("/shop/account?tab=orders")} className="gap-2.5 rounded-lg py-2 text-[13px] font-semibold">
+        <DropdownMenuItem onClick={() => navigate("/shop/account?tab=orders")} className="gap-2.5 rounded-lg py-2 text-[14px] font-semibold">
           <Package size={15} /> My orders
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => navigate("/shop/wishlist")} className="gap-2.5 rounded-lg py-2 text-[13px] font-semibold">
+        <DropdownMenuItem onClick={() => navigate("/shop/wishlist")} className="gap-2.5 rounded-lg py-2 text-[14px] font-semibold">
           <Heart size={15} /> Wishlist
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => navigate("/shop/account?tab=addresses")} className="gap-2.5 rounded-lg py-2 text-[13px] font-semibold">
+        <DropdownMenuItem onClick={() => navigate("/shop/account?tab=addresses")} className="gap-2.5 rounded-lg py-2 text-[14px] font-semibold">
           <MapPin size={15} /> Saved addresses
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={handleLogout} className="gap-2.5 rounded-lg py-2 text-[13px] font-semibold text-red-600 focus:text-red-600">
+        <DropdownMenuItem onClick={handleLogout} className="gap-2.5 rounded-lg py-2 text-[14px] font-semibold text-red-600 focus:text-red-600">
           <LogOut size={15} /> Log out
         </DropdownMenuItem>
       </DropdownMenuContent>
@@ -562,7 +499,7 @@ function MobileMenu({ open, setOpen }) {
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetContent side="left" className="w-[88vw] max-w-sm gap-0 border-r border-line bg-cream p-0">
+      <SheetContent side="left" className="w-[88vw] max-w-sm gap-0 border-r border-line bg-mist p-0">
         <SheetHeader className="border-b border-line bg-white px-5 py-4 pr-12">
           <SheetTitle className="sr-only">BuyIT navigation</SheetTitle>
           <BrandLogo />
@@ -572,14 +509,14 @@ function MobileMenu({ open, setOpen }) {
           <button
             type="button"
             onClick={() => go("/shop/listing")}
-            className="mb-3 flex w-full items-center gap-3 rounded-xl bg-ink px-4 py-3 text-left text-cream"
+            className="mb-3 flex w-full items-center gap-3 rounded-xl bg-ink px-4 py-3 text-left text-white"
           >
-            <LayoutGrid size={17} className="text-gold" />
-            <span className="text-[13px] font-extrabold">Shop everything</span>
+            <LayoutGrid size={17} className="text-ink" />
+            <span className="text-[14px] font-bold">Shop everything</span>
             <ArrowRight size={14} className="ml-auto" />
           </button>
 
-          <p className="mb-2 px-2 text-[12px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">
+          <p className="mb-2 px-2 text-[14px] font-bold text-muted-foreground">
             Departments
           </p>
           <div className="grid grid-cols-2 gap-1">
@@ -596,7 +533,7 @@ function MobileMenu({ open, setOpen }) {
                 >
                   <CategoryIcon slug={group.slug} size={15} />
                 </span>
-                <span className="text-[12px] font-bold leading-tight text-ink">
+                <span className="text-[14px] font-semibold leading-tight text-ink">
                   {group.shortLabel}
                 </span>
               </button>
@@ -604,7 +541,7 @@ function MobileMenu({ open, setOpen }) {
           </div>
 
           <div className="my-4 h-px bg-line" />
-          <p className="mb-2 px-2 text-[12px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">
+          <p className="mb-2 px-2 text-[14px] font-bold text-muted-foreground">
             Your account
           </p>
           <div className="space-y-1">
@@ -621,7 +558,7 @@ function MobileMenu({ open, setOpen }) {
                 className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-white"
               >
                 <item.icon size={16} className="text-muted-foreground" />
-                <span className="text-[13px] font-semibold text-ink">{item.label}</span>
+                <span className="text-[14px] font-semibold text-ink">{item.label}</span>
                 <ChevronDown size={13} className="-rotate-90 text-muted-foreground ml-auto" />
               </button>
             ))}
@@ -631,13 +568,13 @@ function MobileMenu({ open, setOpen }) {
         <div className="border-t border-line bg-white p-4">
           <div className="mb-3 flex items-center gap-2.5">
             <Avatar className="size-9">
-              <AvatarFallback className="bg-ink text-[12px] font-extrabold text-cream">
+              <AvatarFallback className="bg-ink text-[14px] font-bold text-white">
                 {(user?.userName || "B").slice(0, 2).toUpperCase()}
               </AvatarFallback>
             </Avatar>
             <div className="min-w-0">
-              <p className="truncate text-[13px] font-extrabold text-ink">{user?.userName}</p>
-              <p className="truncate text-[12px] text-muted-foreground">{user?.email}</p>
+              <p className="truncate text-[14px] font-bold text-ink">{user?.userName}</p>
+              <p className="truncate text-[14px] text-muted-foreground">{user?.email}</p>
             </div>
           </div>
           <button
@@ -647,7 +584,7 @@ function MobileMenu({ open, setOpen }) {
               dispatch(logoutUser());
               toast("You have been logged out");
             }}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-line py-2.5 text-[12px] font-bold text-red-600 transition-colors hover:bg-red-50"
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-line py-2.5 text-[14px] font-semibold text-red-600 transition-colors hover:bg-red-50"
           >
             <LogOut size={14} /> Log out
           </button>
@@ -678,11 +615,11 @@ function HeaderRightContent() {
       <Link
         to="/shop/wishlist"
         aria-label={`Wishlist, ${wishlist.length} items`}
-        className="relative grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-sand"
+        className="relative grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-mist"
       >
         <Heart size={18} strokeWidth={1.8} />
         {wishlist.length > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 grid min-w-[16px] place-items-center rounded-full bg-ember px-1 text-[11px] font-extrabold leading-4 text-white">
+          <span className="absolute -right-0.5 -top-0.5 grid min-w-[16px] place-items-center rounded-lg bg-ember px-1 text-[13px] font-bold leading-4 text-ink">
             {wishlist.length > 99 ? "99+" : wishlist.length}
           </span>
         )}
@@ -693,11 +630,11 @@ function HeaderRightContent() {
           type="button"
           onClick={() => setOpenCartSheet(true)}
           aria-label={`Shopping bag, ${cartCount} items`}
-          className="relative grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-sand"
+          className="relative grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-mist"
         >
           <ShoppingBag size={18} strokeWidth={1.8} />
           {cartCount > 0 && (
-            <span className="absolute -right-0.5 -top-0.5 grid min-w-[16px] place-items-center rounded-full bg-ink px-1 text-[11px] font-extrabold leading-4 text-cream">
+            <span className="absolute -right-0.5 -top-0.5 grid min-w-[16px] place-items-center rounded-lg bg-ink px-1 text-[13px] font-bold leading-4 text-white">
               {cartCount > 99 ? "99+" : cartCount}
             </span>
           )}
@@ -728,7 +665,7 @@ function MenuItems() {
             key={group.slug}
             to={`/shop/category/${group.slug}`}
             className={cn(
-              "relative whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-bold transition-colors",
+              "relative whitespace-nowrap rounded-lg px-2.5 py-2 text-[14px] font-semibold transition-colors",
               active ? "text-ember-dark" : "text-ink/70 hover:text-ink"
             )}
           >
@@ -741,13 +678,13 @@ function MenuItems() {
       })}
       <Link
         to="/shop/listing?sort=discount"
-        className="ml-1 inline-flex items-center gap-1 rounded-full bg-ember-soft px-2.5 py-1.5 text-[12px] font-extrabold text-ember-dark transition-colors hover:bg-ember hover:text-white"
+        className="whitespace-nowrap rounded-lg px-2.5 py-2 text-[15px] font-semibold text-ember-dark hover:underline"
       >
-        <Sparkles size={11} /> Deals
+        Deals
       </Link>
       <Link
         to="/shop/listing?sort=newest"
-        className="whitespace-nowrap rounded-full px-2.5 py-1.5 text-[12px] font-bold text-ink/70 transition-colors hover:text-ink"
+        className="whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[14px] font-semibold text-ink/70 transition-colors hover:text-ink"
       >
         New in
       </Link>
@@ -769,11 +706,9 @@ function ShoppingHeader() {
 
   return (
     <header className="sticky top-0 z-50">
-      <AnnouncementBar />
-
       <div
         className={cn(
-          "border-b border-line/80 bg-cream/95 backdrop-blur-xl transition-shadow duration-300",
+          "border-b border-line/80 bg-white transition-shadow duration-300",
           scrolled && "shadow-[0_8px_30px_-24px_rgba(11,13,15,0.4)]"
         )}
       >
@@ -806,10 +741,10 @@ function ShoppingHeader() {
         </div>
       </div>
 
-      <div className="hidden border-b border-line/70 bg-white/85 backdrop-blur-xl lg:block">
+      <div className="hidden border-b border-line/70 bg-white/85 lg:block">
         <div className="container-shell flex h-10 items-center">
           <MenuItems />
-          <div className="ml-auto hidden items-center gap-3 whitespace-nowrap text-[12px] min-[1400px]:flex font-semibold text-muted-foreground">
+          <div className="ml-auto hidden items-center gap-3 whitespace-nowrap text-[14px] min-[1400px]:flex font-semibold text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <Truck size={12} className="text-success" /> Free delivery over $50
             </span>
