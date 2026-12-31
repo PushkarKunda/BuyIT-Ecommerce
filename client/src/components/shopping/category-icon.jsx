@@ -21,7 +21,6 @@ const ICONS = {
   sports: Dumbbell,
   watches: Watch,
   accessories: Gem,
-  grocery: ShoppingBasket,
 };
 
 function CategoryIcon({ slug, size = 18, className, strokeWidth = 1.7 }) {

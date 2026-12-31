@@ -1,10 +1,21 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import ProductCard from "./product-card";
 
 function ProductRail({ products = [], className, cardClassName, priority = false }) {
   const trackRef = useRef(null);
+  const [overflows, setOverflows] = useState(false);
+
+  useEffect(() => {
+    const node = trackRef.current;
+    if (!node) return;
+    const observer = new ResizeObserver(() =>
+      setOverflows(node.scrollWidth > node.clientWidth + 1)
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [products.length]);
 
   function scroll(direction) {
     const node = trackRef.current;
@@ -17,7 +28,7 @@ function ProductRail({ products = [], className, cardClassName, priority = false
 
   return (
     <div className={cn("relative", className)}>
-      <div className="mb-4 hidden justify-end gap-2 sm:flex">
+      <div className={cn("mb-4 hidden justify-end gap-2", overflows && "sm:flex")}>
         <button
           type="button"
           onClick={() => scroll(-1)}
@@ -38,7 +49,7 @@ function ProductRail({ products = [], className, cardClassName, priority = false
 
       <div
         ref={trackRef}
-        className="hide-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:gap-5 sm:px-0"
+        className="hide-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:scroll-px-0 sm:gap-5 sm:px-0"
       >
         {products.map((product) => (
           <div

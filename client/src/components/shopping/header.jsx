@@ -43,7 +43,7 @@ import CategoryIcon from "./category-icon";
 import UserCartWrapper from "./cart-wrapper";
 
 const NAV_GROUPS = CATEGORY_GROUPS.filter(
-  (group) => !["accessories", "grocery"].includes(group.slug)
+  (group) => group.slug !== "accessories"
 );
 
 function SearchBar({ mobile = false }) {

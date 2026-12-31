@@ -100,7 +100,7 @@ function ShoppingWishlist() {
               actionTo="/shop/listing"
             />
           </div>
-          {recentlyViewed.length > 0 && (
+          {recentlyViewed.length > 2 && (
             <section className="mt-14">
               <SectionHeading
                 title="Recently viewed"
@@ -130,7 +130,7 @@ function ShoppingWishlist() {
             </p>
           </div>
 
-          {recentlyViewed.length > 0 && (
+          {recentlyViewed.length > 2 && (
             <section className="mt-14">
               <SectionHeading
                 title="Recently viewed"

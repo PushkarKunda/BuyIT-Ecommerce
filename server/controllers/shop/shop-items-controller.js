@@ -1,4 +1,14 @@
+const mongoose = require("mongoose");
 const Product = require("../../models/Product");
+
+// The stored rating came with the seed data and disagrees with the reviews,
+// so work it out from the reviews. No reviews means no rating.
+const RATING_FROM_REVIEWS = {
+  $set: {
+    rating: { $avg: "$reviews.rating" },
+    reviewCount: { $size: { $ifNull: ["$reviews", []] } },
+  },
+};
 
 const escapeRegex = (value = "") =>
   String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -92,18 +102,26 @@ const getItems = async (req, res) => {
         sort.price = 1;
     }
 
+    sort._id = 1; // keeps ties in a stable order across pages
+
     const parsedLimit = toPositiveNumber(limit);
     const parsedPage = Math.max(1, Number(page) || 1);
     const skip = parsedLimit ? (parsedPage - 1) * parsedLimit : 0;
 
-    let query = Product.find(filters).sort(sort);
-    if (parsedLimit) query = query.skip(skip).limit(parsedLimit);
-
-    const [items, total] = await Promise.all([
-      query.exec(),
-      Product.countDocuments(filters),
+    const matching = [RATING_FROM_REVIEWS, { $match: filters }];
+    const [items, counted] = await Promise.all([
+      Product.aggregate([
+        ...matching,
+        { $sort: sort },
+        ...(parsedLimit ? [{ $skip: skip }, { $limit: parsedLimit }] : []),
+      ]),
+      parsedLimit ? Product.aggregate([...matching, { $count: "total" }]) : null,
     ]);
+    const total = counted ? counted[0]?.total || 0 : items.length;
 
+    // Public list: let Vercel's CDN answer instantly. A price or stock change
+    // can take up to 11 minutes to show in lists; product pages stay live.
+    res.set("Cache-Control", "public, max-age=0, s-maxage=60, stale-while-revalidate=600");
     res.status(200).json({
       success: true,
       data: items,
@@ -121,7 +139,10 @@ const getItems = async (req, res) => {
 const getProductsDetails = async (req, res) => {
   try {
     const { id } = req.params;
-    const product = await Product.findById(id);
+    const [product] = await Product.aggregate([
+      { $match: { _id: new mongoose.Types.ObjectId(id) } },
+      RATING_FROM_REVIEWS,
+    ]);
 
     if (!product) {
       return res.status(404).json({

@@ -27,7 +27,6 @@ import {
 } from "@/lib/catalog";
 import {
   compareAtPrice,
-  deliveryWindow,
   discountPercent,
   effectivePrice,
   formatMoney,
@@ -37,7 +36,6 @@ import {
   productGallery,
   productRating,
   productReviewCount,
-  productSummary,
   stockMessage,
 } from "@/lib/product";
 import {
@@ -375,7 +373,7 @@ function ProductPage() {
           </div>
 
           <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
-            {productSummary(product, 260) || ""}
+            {product.description}
           </p>
 
           {highlights.length > 0 && (
@@ -430,9 +428,11 @@ function ProductPage() {
                 <p className="text-[14px] font-bold text-ink">
                   {stockMessage(product)}
                 </p>
-                <p className="mt-0.5 text-[14px] text-muted-foreground">
-                  Arrives {deliveryWindow(product)}
-                </p>
+                {!outOfStock && product.shippingInformation && (
+                  <p className="mt-0.5 text-[14px] text-muted-foreground">
+                    {product.shippingInformation}
+                  </p>
+                )}
               </div>
               {!outOfStock && (
                 <div className="flex items-center rounded-full border border-line bg-mist">
@@ -509,33 +509,6 @@ function ProductPage() {
           <div className="mt-6 divide-y divide-line rounded-2xl border border-line bg-white">
             <details open className="group px-4 py-4">
               <summary className="flex cursor-pointer list-none items-center justify-between text-[14px] font-bold text-ink">
-                Product details
-                <ChevronRight
-                  size={14}
-                  className="text-muted-foreground transition-transform group-open:rotate-90"
-                />
-              </summary>
-              <div className="pt-3 text-[15px] leading-relaxed text-muted-foreground">
-                {product.description ||
-                  productSummary(product, 600) ||
-                  "No description available for this product."}
-              </div>
-              {Array.isArray(product.tags) && product.tags.length > 0 && (
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {product.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-lg bg-mist px-2.5 py-1 text-[14px] font-semibold capitalize text-muted-foreground"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </details>
-
-            <details className="group px-4 py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between text-[14px] font-bold text-ink">
                 Specifications
                 <ChevronRight
                   size={14}
@@ -570,8 +543,8 @@ function ProductPage() {
               <div className="mt-3 space-y-2 text-[14px] leading-relaxed text-muted-foreground">
                 <p className="flex items-start gap-2">
                   <Truck size={14} className="mt-0.5 shrink-0 text-ember-dark" />
-                  Free delivery when you spend $50 or more. Estimated arrival{" "}
-                  {deliveryWindow(product)}.
+                  Free delivery when you spend $50 or more.
+                  {!outOfStock && product.shippingInformation && ` ${product.shippingInformation}.`}
                 </p>
                 <p className="flex items-start gap-2">
                   <RotateCcw size={14} className="mt-0.5 shrink-0 text-ember-dark" />
@@ -639,7 +612,7 @@ function ProductPage() {
                         </div>
                       </div>
                       <RatingStars
-                        rating={Number(review.rating) || 5}
+                        rating={Number(review.rating) || 0}
                         size={11}
                         showValue={false}
                         className="gap-0"
@@ -685,7 +658,7 @@ function ProductPage() {
         </section>
       )}
 
-      {recentlyViewed.filter((item) => item._id !== product._id).length > 0 && (
+      {recentlyViewed.filter((item) => item._id !== product._id).length > 2 && (
         <section className="mt-14">
           <div className="mb-5 flex items-end justify-between gap-3">
             <h2 className="text-[22px] font-bold text-ink sm:text-[26px]">

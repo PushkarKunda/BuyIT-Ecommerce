@@ -144,7 +144,7 @@ function ShoppingCart() {
           actionLabel="Start shopping"
           actionTo="/shop/listing"
         />
-        {recentlyViewed.length > 0 && (
+        {recentlyViewed.length > 2 && (
           <div className="mt-14">
             <SectionHeading
               title="Recently viewed"
@@ -377,7 +377,7 @@ function ShoppingCart() {
         </aside>
       </div>
 
-      {recentlyViewed.length > 0 && (
+      {recentlyViewed.length > 2 && (
         <section className="mt-14">
           <SectionHeading
             title="Recently viewed"
