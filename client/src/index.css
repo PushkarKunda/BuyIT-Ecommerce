@@ -315,8 +315,12 @@ section.opening-stage {
   position: relative;
   top: 0;
 }
+section.opening-stage + section.opening-stage {
+  height: calc(72svh - var(--header) * 0.72);
+  min-height: 22rem;
+}
 .opening-live {
-  height: 820svh;
+  height: 590svh;
 }
 .opening-stage canvas {
   animation: fade-in 0.7s ease both;

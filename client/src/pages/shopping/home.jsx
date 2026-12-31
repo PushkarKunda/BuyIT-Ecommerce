@@ -260,7 +260,8 @@ function WatchRow({ products }) {
   );
 }
 
-// The last stop of the opening introduces this list, so it has no heading
+// The last stop of the opening introduces this list, so it has no heading, and
+// the cars stand on the same floor: #f65b3b is the bottom edge of that picture
 function Cars({ products }) {
   const cars = products
     .filter((product) => product.category === "vehicle" && !isOutOfStock(product))
@@ -268,7 +269,7 @@ function Cars({ products }) {
     .slice(0, 5);
   if (cars.length < 3) return null;
   return (
-    <section className="overflow-hidden bg-[#c9dcea] py-20 text-ink sm:py-28">
+    <section className="relative -mt-px overflow-hidden bg-linear-to-b from-[#f65b3b] to-ember pb-16 pt-10 text-ink sm:pb-24 sm:pt-14">
       <div className="container-shell">
         <ul className="hide-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
           {cars.map((product) => (

@@ -188,11 +188,33 @@ function Words({ stop, index, price, state = "on", onFocus }) {
 const BUTTON =
   "opening-button inline-flex h-13 shrink-0 items-center rounded-lg px-4 text-[16px] font-bold sm:px-7 sm:text-[17px]";
 
+function Skip({ className }) {
+  return (
+    <a
+      href="#after-opening"
+      aria-label="Skip to the shop"
+      className={cn(
+        "inline-flex h-11 items-center px-2 text-[16px] font-bold underline-offset-4 hover:underline",
+        className
+      )}
+    >
+      Skip
+    </a>
+  );
+}
+
+const CORNER = "absolute right-2 top-2 flex items-center sm:right-5 lg:right-7 lg:top-4";
+
 function CalmOpening({ prices }) {
   return STOPS.map((stop, i) => (
     <section key={stop.id} className="opening-stage relative overflow-hidden bg-ember">
       <Still stop={stop} eager={i === 0} />
       <Words stop={stop} index={i} price={prices[i]} />
+      {i === 0 && (
+        <div className={CORNER}>
+          <Skip className="text-ink" />
+        </div>
+      )}
       {(i === 0 || i === STOPS.length - 1) && (
         <div className="container-shell absolute inset-x-0 bottom-0 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           <Link to="/shop/listing" className={cn(BUTTON, "bg-ink text-white")}>
@@ -347,20 +369,20 @@ function LiveOpening({ products }) {
             />
           )
         )}
-        {live && (
-          <button
-            type="button"
-            onClick={toggleSound}
-            aria-pressed={sound}
-            aria-label="Sound"
-            className={cn(
-              "absolute right-2 top-2 grid size-11 place-items-center rounded-lg transition-colors sm:right-5 lg:right-7 lg:top-4",
-              night ? "text-white" : "text-ink"
-            )}
-          >
-            {sound ? <Volume2 size={21} /> : <VolumeX size={21} />}
-          </button>
-        )}
+        <div className={cn(CORNER, "transition-colors", night ? "text-white" : "text-ink")}>
+          <Skip />
+          {live && (
+            <button
+              type="button"
+              onClick={toggleSound}
+              aria-pressed={sound}
+              aria-label="Sound"
+              className="grid size-11 place-items-center rounded-lg"
+            >
+              {sound ? <Volume2 size={21} /> : <VolumeX size={21} />}
+            </button>
+          )}
+        </div>
         <div className="opening-bar">
           <div className="container-shell flex items-center gap-3 sm:gap-6">
             <Link to="/shop/listing" className={BUTTON}>
@@ -372,7 +394,11 @@ function LiveOpening({ products }) {
               className="ml-auto whitespace-nowrap text-[clamp(1rem,0.8rem+1vw,1.6rem)] font-extrabold tabular-nums"
             />
           </div>
-          <div className="opening-track" aria-hidden="true">
+          {/* Gone at the last stop, where the floor runs on into the cars */}
+          <div
+            className={cn("opening-track transition-opacity duration-500", active >= STOPS.length - 1 && "opacity-0")}
+            aria-hidden="true"
+          >
             <div ref={fillRef} />
           </div>
         </div>
@@ -391,7 +417,7 @@ function Opening({ products }) {
         Skip to content
       </a>
       <LiveOpening products={products} />
-      <div id="after-opening" tabIndex={-1} className="scroll-mt-32 outline-none" />
+      <div id="after-opening" tabIndex={-1} className="scroll-mt-[121px] outline-none lg:scroll-mt-[106px]" />
     </>
   );
 }

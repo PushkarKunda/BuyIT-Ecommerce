@@ -741,7 +741,7 @@ function ShoppingHeader() {
         </div>
       </div>
 
-      <div className="hidden border-b border-line/70 bg-white/85 lg:block">
+      <div className="hidden border-b border-line/70 bg-white lg:block">
         <div className="container-shell flex h-10 items-center">
           <MenuItems />
           <div className="ml-auto hidden items-center gap-3 whitespace-nowrap text-[14px] min-[1400px]:flex font-semibold text-muted-foreground">
