@@ -13,7 +13,7 @@ function AdminProductTile({product, setCurrentEditedId, setopenCreateProductsDia
                     className="w-full h-[300px] object-cover rounded-t-lg"
                     />
                     <CardContent>
-                        <h2 className="text-xl font-bold mb-2 mt-3">{product?.title}</h2>
+                        <h2 className="text-xl font-semibold mb-2 mt-3">{product?.title}</h2>
                         <div className="flex justify-between items-center mb-2">
                             <span className={`${product?.salePrice > 0 ? 'line-through': ""}text-xl font-bold`}>${product?.price}</span>
                             <span className={`${product?.salePrice > 0 ? 'text-red-500': ""}text-xl font-bold`}>${product?.salePrice}</span>

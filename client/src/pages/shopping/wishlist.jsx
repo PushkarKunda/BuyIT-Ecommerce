@@ -46,7 +46,7 @@ function ShoppingWishlist() {
 
   return (
     <div className="container-shell pb-16 pt-6 sm:pt-8">
-      <nav className="mb-4 flex items-center gap-1.5 text-[12px] font-semibold text-muted-foreground">
+      <nav className="mb-4 flex items-center gap-1.5 text-[14px] font-semibold text-muted-foreground">
         <Link to="/shop/home" className="hover:text-ink">
           Home
         </Link>
@@ -56,19 +56,14 @@ function ShoppingWishlist() {
 
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow">
-            <span className="h-px w-6 bg-ink/25" />
-            Saved for later
-          </p>
-          <h1 className="mt-2 flex items-center gap-3 text-[32px] font-extrabold leading-[1.03] tracking-[-0.055em] text-ink sm:text-[44px]">
+          <h1 className="mt-2 flex items-center gap-3 text-[32px] font-bold leading-[1.03] text-ink sm:text-[44px]">
             Your wishlist
-            <span className="rounded-full bg-sand px-3 py-1 text-[14px] font-extrabold tracking-normal text-muted-foreground">
+            <span className="rounded-lg bg-mist px-3 py-1 text-[15px] font-bold text-muted-foreground">
               {wishlist.length}
             </span>
           </h1>
-          <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-muted-foreground">
-            Pieces you’re keeping an eye on. Prices and availability update live,
-            so save the good ones before they go.
+          <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
+            Products you’ve saved.
           </p>
         </div>
 
@@ -78,7 +73,7 @@ function ShoppingWishlist() {
               type="button"
               onClick={handleAddAll}
               disabled={addingAll}
-              className="inline-flex h-10 items-center gap-2 rounded-xl bg-ink px-4 text-[13px] font-extrabold text-cream transition-colors hover:bg-ember disabled:opacity-60"
+              className="inline-flex h-10 items-center gap-2 rounded-xl bg-ink px-4 text-[14px] font-bold text-white transition-colors hover:bg-ember hover:text-ink disabled:opacity-60"
             >
               <ShoppingBag size={14} />
               {addingAll ? "Adding…" : "Add all to bag"}
@@ -86,7 +81,7 @@ function ShoppingWishlist() {
             <button
               type="button"
               onClick={handleClear}
-              className="inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-white px-3.5 text-[13px] font-bold text-muted-foreground transition-colors hover:border-red-200 hover:text-red-600"
+              className="inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-white px-3.5 text-[14px] font-semibold text-muted-foreground transition-colors hover:border-red-200 hover:text-red-600"
             >
               <Trash2 size={13} /> Clear
             </button>
@@ -108,7 +103,6 @@ function ShoppingWishlist() {
           {recentlyViewed.length > 0 && (
             <section className="mt-14">
               <SectionHeading
-                eyebrow="Fresh inspiration"
                 title="Recently viewed"
                 actionLabel="Shop all"
                 actionTo="/shop/listing"
@@ -127,10 +121,10 @@ function ShoppingWishlist() {
             ))}
           </div>
 
-          <div className="mt-10 flex items-start gap-2.5 rounded-2xl border border-line bg-cream/60 p-4">
-            <Sparkles size={16} className="mt-0.5 shrink-0 text-ember" />
-            <p className="text-[12px] leading-relaxed text-muted-foreground">
-              <span className="font-bold text-ink">Good to know.</span> Saved
+          <div className="mt-10 flex items-start gap-2.5 rounded-2xl border border-line bg-mist p-4">
+            <Sparkles size={16} className="mt-0.5 shrink-0 text-ember-dark" />
+            <p className="text-[14px] leading-relaxed text-muted-foreground">
+              <span className="font-semibold text-ink">Good to know.</span> Saved
               items are stored on this device. Add them to your bag to reserve
               stock — checkout is where everything is confirmed.
             </p>
@@ -139,7 +133,6 @@ function ShoppingWishlist() {
           {recentlyViewed.length > 0 && (
             <section className="mt-14">
               <SectionHeading
-                eyebrow="Keep browsing"
                 title="Recently viewed"
                 actionLabel="Shop all"
                 actionTo="/shop/listing"

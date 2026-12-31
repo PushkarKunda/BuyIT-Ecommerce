@@ -12,7 +12,7 @@ function Price({ product, size = "md", showDiscount = true, className }) {
   const discount = discountPercent(product);
 
   const sizes = {
-    sm: "text-[15px]",
+    sm: "text-[18px]",
     md: "text-lg",
     lg: "text-2xl",
     xl: "text-3xl",
@@ -22,19 +22,19 @@ function Price({ product, size = "md", showDiscount = true, className }) {
     <span className={cn("flex flex-wrap items-baseline gap-x-2 gap-y-0.5", className)}>
       <span
         className={cn(
-          "font-extrabold tracking-[-0.035em] text-ink",
+          "font-bold text-ink",
           sizes[size] || sizes.md
         )}
       >
         {formatMoney(current)}
       </span>
       {compare && (
-        <span className="text-[14px] font-medium text-muted-foreground line-through">
+        <span className="text-[15px] font-medium text-muted-foreground line-through">
           {formatMoney(compare)}
         </span>
       )}
       {showDiscount && discount > 0 && (
-        <span className="rounded-full bg-ember-soft px-2 py-0.5 text-[12px] font-extrabold text-ember-dark">
+        <span className="rounded-lg bg-ember-soft px-2 py-0.5 text-[14px] font-bold text-ember-dark">
           {discount}% off
         </span>
       )}

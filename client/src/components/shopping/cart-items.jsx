@@ -89,7 +89,7 @@ function UserCartItemsContent({ cartItem, compact = false }) {
     <div className="group flex gap-3.5 py-4">
       <Link
         to={`/shop/product/${cartItem?.productId}`}
-        className="shrink-0 overflow-hidden rounded-xl bg-sand"
+        className="shrink-0 overflow-hidden rounded-xl bg-mist"
       >
         <img
           src={cartItem?.image}
@@ -102,12 +102,12 @@ function UserCartItemsContent({ cartItem, compact = false }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+            <p className="text-[14px] font-bold text-muted-foreground">
               {brandLabel(cartItem?.brand)}
             </p>
             <Link
               to={`/shop/product/${cartItem?.productId}`}
-              className="mt-0.5 line-clamp-2 text-[14px] font-bold leading-snug text-ink hover:text-ember-dark"
+              className="mt-0.5 line-clamp-2 text-[15px] font-semibold leading-snug text-ink hover:text-ember-dark"
             >
               {cartItem?.title}
             </Link>
@@ -129,19 +129,19 @@ function UserCartItemsContent({ cartItem, compact = false }) {
               type="button"
               disabled={cartItem?.quantity === 1 || pending}
               onClick={() => handleUpdateQuantity(cartItem, "minus")}
-              className="grid size-7 place-items-center rounded-full text-ink transition-colors hover:bg-sand disabled:opacity-30"
+              className="grid size-7 place-items-center rounded-full text-ink transition-colors hover:bg-mist disabled:opacity-30"
               aria-label="Decrease quantity"
             >
               <Minus size={12} />
             </button>
-            <span className="min-w-7 text-center text-[13px] font-extrabold tabular-nums">
+            <span className="min-w-7 text-center text-[14px] font-bold tabular-nums">
               {pending ? <Loader2 size={11} className="mx-auto animate-spin" /> : cartItem?.quantity}
             </span>
             <button
               type="button"
               disabled={pending}
               onClick={() => handleUpdateQuantity(cartItem, "plus")}
-              className="grid size-7 place-items-center rounded-full text-ink transition-colors hover:bg-sand disabled:opacity-30"
+              className="grid size-7 place-items-center rounded-full text-ink transition-colors hover:bg-mist disabled:opacity-30"
               aria-label="Increase quantity"
             >
               <Plus size={12} />
@@ -149,11 +149,11 @@ function UserCartItemsContent({ cartItem, compact = false }) {
           </div>
 
           <div className="text-right">
-            <p className="text-[14px] font-extrabold text-ink">
+            <p className="text-[15px] font-bold text-ink">
               {formatMoney(unitPrice * Number(cartItem?.quantity || 1))}
             </p>
             {unitPrice !== Number(cartItem?.price) && (
-              <p className="text-[12px] text-muted-foreground line-through">
+              <p className="text-[14px] text-muted-foreground line-through">
                 {formatMoney(Number(cartItem?.price) * Number(cartItem?.quantity || 1))}
               </p>
             )}
@@ -164,7 +164,7 @@ function UserCartItemsContent({ cartItem, compact = false }) {
           <button
             type="button"
             onClick={() => handleSaveForLater(cartItem)}
-            className="mt-2 inline-flex w-fit items-center gap-1 text-[12px] font-semibold text-muted-foreground transition-colors hover:text-ember"
+            className="mt-2 inline-flex w-fit items-center gap-1 text-[14px] font-semibold text-muted-foreground transition-colors hover:text-ember-dark"
           >
             <Heart size={11} /> Save for later
           </button>

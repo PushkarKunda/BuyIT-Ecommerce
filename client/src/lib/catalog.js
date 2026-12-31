@@ -9,10 +9,9 @@ export const CATEGORY_GROUPS = [
   {
     slug: "electronics",
     label: "Electronics",
-    shortLabel: "Tech",
-    tagline: "Smarter everyday tech",
-    description:
-      "Laptops, phones, tablets and accessories — chosen for performance, not noise.",
+    shortLabel: "Electronics",
+    tagline: "Laptops, phones and tablets",
+    description: "Laptops, phones, tablets and accessories.",
     categories: ["laptops", "smartphones", "tablets", "mobile-accessories"],
     accent: "#dbe9ff",
     ink: "#173a66",
@@ -21,10 +20,9 @@ export const CATEGORY_GROUPS = [
   {
     slug: "fashion",
     label: "Fashion",
-    shortLabel: "Style",
-    tagline: "Wear the season",
-    description:
-      "Considered pieces for men and women, from elevated basics to statement layers.",
+    shortLabel: "Fashion",
+    tagline: "Shirts, tops and dresses",
+    description: "Shirts, tops and dresses.",
     categories: ["mens-shirts", "womens-dresses", "tops"],
     accent: "#ffe3d5",
     ink: "#6b2d12",
@@ -33,10 +31,9 @@ export const CATEGORY_GROUPS = [
   {
     slug: "footwear",
     label: "Footwear",
-    shortLabel: "Shoes",
-    tagline: "Step into comfort",
-    description:
-      "Everyday sneakers, polished heels and easy sandals with all-day support.",
+    shortLabel: "Footwear",
+    tagline: "Trainers, heels and slippers",
+    description: "Trainers, heels, slippers and sports shoes.",
     categories: ["mens-shoes", "womens-shoes"],
     accent: "#ece4ff",
     ink: "#3c2a66",
@@ -45,10 +42,9 @@ export const CATEGORY_GROUPS = [
   {
     slug: "beauty",
     label: "Beauty",
-    shortLabel: "Glow",
-    tagline: "Your daily ritual",
-    description:
-      "Skin, scent and sun essentials from cult favourites and quiet luxury labels.",
+    shortLabel: "Beauty",
+    tagline: "Make-up, perfume and skin care",
+    description: "Make-up, perfume, skin care and sunglasses.",
     categories: ["beauty", "fragrances", "skin-care", "sunglasses"],
     accent: "#ffe1ea",
     ink: "#6a233c",
@@ -58,9 +54,8 @@ export const CATEGORY_GROUPS = [
     slug: "home-kitchen",
     label: "Home & Kitchen",
     shortLabel: "Home",
-    tagline: "Make home feel good",
-    description:
-      "Kitchen workhorses, everyday essentials and décor that makes a room.",
+    tagline: "Lamps, plants and frames",
+    description: "Lamps, plants, frames and kitchen tools.",
     categories: ["kitchen-accessories", "home-decoration"],
     accent: "#e3f1e4",
     ink: "#1f4a2b",
@@ -68,11 +63,10 @@ export const CATEGORY_GROUPS = [
   },
   {
     slug: "furniture",
-    label: "Furniture & Decor",
-    shortLabel: "Spaces",
-    tagline: "Designed to live with",
-    description:
-      "Sculptural seating, solid wood and objects with a point of view.",
+    label: "Furniture",
+    shortLabel: "Furniture",
+    tagline: "Beds, sofas and chairs",
+    description: "Beds, sofas, chairs and tables.",
     categories: ["furniture"],
     accent: "#f1e5d2",
     ink: "#523617",
@@ -81,10 +75,9 @@ export const CATEGORY_GROUPS = [
   {
     slug: "sports",
     label: "Sports & Auto",
-    shortLabel: "Move",
-    tagline: "Built for the long run",
-    description:
-      "Training gear, outdoor essentials and auto accessories for life in motion.",
+    shortLabel: "Sports & Auto",
+    tagline: "Sports gear, motorbikes and cars",
+    description: "Sports gear, motorbikes and cars.",
     categories: ["sports-accessories", "motorcycle", "vehicle"],
     accent: "#e0efe8",
     ink: "#184838",
@@ -93,10 +86,9 @@ export const CATEGORY_GROUPS = [
   {
     slug: "watches",
     label: "Watches",
-    shortLabel: "Time",
-    tagline: "Time, considered",
-    description:
-      "Quietly confident timepieces, from everyday automatics to dress watches.",
+    shortLabel: "Watches",
+    tagline: "Men’s and women’s watches",
+    description: "Men’s and women’s watches.",
     categories: ["mens-watches", "womens-watches"],
     accent: "#e8e4da",
     ink: "#3b3528",
@@ -105,10 +97,9 @@ export const CATEGORY_GROUPS = [
   {
     slug: "accessories",
     label: "Bags & Jewellery",
-    shortLabel: "Accessories",
-    tagline: "The finishing touch",
-    description:
-      "Leather, gold-tone and everything that turns an outfit into a look.",
+    shortLabel: "Bags & Jewellery",
+    tagline: "Handbags and earrings",
+    description: "Handbags, backpacks and earrings.",
     categories: ["womens-bags", "womens-jewellery"],
     accent: "#f6e0c8",
     ink: "#5b3b13",
@@ -117,10 +108,9 @@ export const CATEGORY_GROUPS = [
   {
     slug: "grocery",
     label: "Grocery",
-    shortLabel: "Pantry",
-    tagline: "Stock the good stuff",
-    description:
-      "Pantry staples and daily essentials, delivered with the same care as the rest.",
+    shortLabel: "Grocery",
+    tagline: "Food and drink",
+    description: "Food and drink.",
     categories: ["groceries"],
     accent: "#e6efd4",
     ink: "#34441a",
@@ -155,12 +145,12 @@ export function leafCategoriesForSlug(slug) {
 }
 
 export function categoryLabel(category) {
-  if (!category) return "BuyIT edit";
+  if (!category) return "";
   return categoryOptionsMap[category] || titleCase(category.replace(/-/g, " "));
 }
 
 export function brandLabel(brand) {
-  if (!brand) return "Independent maker";
+  if (!brand) return "";
   return brandOptionsMap[brand] || titleCase(String(brand).replace(/-/g, " "));
 }
 
@@ -220,9 +210,4 @@ export function variantTypeForCategory(category = "") {
   if (["tops", "mens-shirts", "womens-dresses"].includes(category))
     return "apparel";
   return null;
-}
-
-export function categorySearchCopy(group) {
-  if (!group) return "Everything, thoughtfully curated.";
-  return `${group.description} Shop ${group.categories.length} carefully edited collections.`;
 }

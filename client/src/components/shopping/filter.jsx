@@ -8,7 +8,7 @@ function ShoppingFilter({filters, handleFilterChange }) {
     return (
         <div className="bg-background rounded-lg shadow-sm">
             <div className="p-4 border-b">
-                <h3 className="text-lg font-extrabold">Filters</h3>
+                <h3 className="text-lg font-bold">Filters</h3>
             </div>
             <div className="p-4 space-y-4">
                 {

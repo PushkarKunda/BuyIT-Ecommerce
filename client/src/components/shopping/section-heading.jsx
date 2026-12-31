@@ -1,76 +1,22 @@
-import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
-function SectionHeading({
-  eyebrow,
-  title,
-  description,
-  actionLabel,
-  actionTo,
-  align = "left",
-  tone = "light",
-  className,
-}) {
+function SectionHeading({ title, description, actionLabel, actionTo, className }) {
   return (
-    <div
-      className={cn(
-        "flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between",
-        align === "center" && "sm:flex-col sm:items-center sm:text-center",
-        className
-      )}
-    >
-      <div className={cn("max-w-2xl", align === "center" && "mx-auto")}>
-        {eyebrow && (
-          <p
-            className={cn(
-              "eyebrow mb-2.5",
-              tone === "dark" && "text-cream/75"
-            )}
-          >
-            <span
-              className={cn(
-                "h-px w-6",
-                tone === "dark" ? "bg-cream/30" : "bg-ink/25"
-              )}
-            />
-            {eyebrow}
-          </p>
-        )}
-        <h2
-          className={cn(
-            "text-[28px] font-extrabold leading-[1.06] tracking-[-0.055em] sm:text-[36px] lg:text-[42px]",
-            tone === "dark" ? "text-cream" : "text-ink"
-          )}
-        >
+    <div className={cn("flex flex-wrap items-end justify-between gap-x-8 gap-y-3", className)}>
+      <div className="max-w-2xl">
+        <h2 className="text-[clamp(1.75rem,1.2rem+2.2vw,3rem)] font-bold leading-[1.05] text-ink">
           {title}
         </h2>
         {description && (
-          <p
-            className={cn(
-              "mt-3 max-w-xl text-[14px] leading-relaxed sm:text-sm",
-              tone === "dark" ? "text-cream/75" : "text-muted-foreground"
-            )}
-          >
+          <p className="mt-3 max-w-xl text-[17px] leading-relaxed text-muted-foreground">
             {description}
           </p>
         )}
       </div>
-
       {actionLabel && actionTo && (
-        <Link
-          to={actionTo}
-          className={cn(
-            "group inline-flex shrink-0 items-center gap-2 self-start rounded-full border px-4 py-2.5 text-[13px] font-extrabold transition-all sm:self-auto",
-            tone === "dark"
-              ? "border-cream/20 text-cream hover:border-cream/40 hover:bg-cream/10"
-              : "border-line bg-white text-ink hover:border-ink/20 hover:bg-sand"
-          )}
-        >
+        <Link to={actionTo} className="text-link inline-flex min-h-11 items-center text-[16px]">
           {actionLabel}
-          <span className="grid size-5 place-items-center rounded-full bg-ink text-cream transition-transform duration-300 group-hover:rotate-45">
-            <ArrowUpRight size={12} />
-          </span>
         </Link>
       )}
     </div>

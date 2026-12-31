@@ -37,7 +37,7 @@ function AdminSideBar({ open, setOpen }) {
                         <SheetHeader className="border-b">
                             <SheetTitle className="flex items-center gap-2 mt-4 mb-4">
                                 <CircleUser size={30} />
-                                <h1 className="text-2xl font-extrabold">Admin Panel</h1>
+                                <h1 className="text-2xl font-bold">Admin Panel</h1>
                             </SheetTitle>
                         </SheetHeader>
                         <MenuItems setOpen={setOpen} />
@@ -48,9 +48,9 @@ function AdminSideBar({ open, setOpen }) {
             </Sheet>
             <aside className="hidden w-64 flex-col border-r bg-background p-6 lg:flex">
                 <div onClick={() => navigate("/admin/dashboard")}
-                    className="flex cursor-pointer text-xl cursor-pointer items-center gap-2">
+                    className="flex cursor-pointer text-xl items-center gap-2">
                     <CircleUser size={30} />
-                    <h1 className="text-2xl font-extrabold">Admin Panel</h1>
+                    <h1 className="text-2xl font-bold">Admin Panel</h1>
                 </div>
                 <MenuItems />
             </aside>

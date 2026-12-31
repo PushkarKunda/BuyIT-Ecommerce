@@ -10,8 +10,8 @@ function RatingStars({
 }) {
   if (rating === null || rating === undefined) {
     return (
-      <span className={cn("text-xs font-semibold text-muted-foreground", className)}>
-        New arrival
+      <span className={cn("text-[14px] text-muted-foreground", className)}>
+        No ratings yet
       </span>
     );
   }
@@ -27,10 +27,10 @@ function RatingStars({
           if (half) {
             return (
               <span key={index} className="relative inline-flex">
-                <Star size={size} className="text-sand-dark" />
+                <Star size={size} className="text-ink/25" />
                 <StarHalf
                   size={size}
-                  className="absolute inset-0 fill-gold text-gold"
+                  className="absolute inset-0 fill-ink text-ink"
                 />
               </span>
             );
@@ -39,18 +39,18 @@ function RatingStars({
             <Star
               key={index}
               size={size}
-              className={filled ? "fill-gold text-gold" : "text-sand-dark"}
+              className={filled ? "fill-ink text-ink" : "text-ink/25"}
             />
           );
         })}
       </span>
       {showValue && (
-        <span className="text-[13px] font-bold text-ink">
+        <span className="text-[14px] font-semibold text-ink">
           {Number(rating).toFixed(1)}
         </span>
       )}
       {reviewCount > 0 && (
-        <span className="text-[12px] text-muted-foreground">
+        <span className="text-[14px] text-muted-foreground">
           ({reviewCount})
         </span>
       )}

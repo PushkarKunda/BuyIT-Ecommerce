@@ -6,9 +6,6 @@ import {
   ChevronRight,
   PackageSearch,
   SlidersHorizontal,
-  Truck,
-  RotateCcw,
-  ShieldCheck,
   X,
 } from "lucide-react";
 
@@ -37,7 +34,6 @@ function cleanFilters(filters) {
 }
 
 function CatalogView({
-  eyebrow = "The shop",
   title,
   description,
   breadcrumbs = [],
@@ -181,7 +177,7 @@ function CatalogView({
 
   return (
     <div className="container-shell pb-16 pt-6 sm:pt-8">
-      <nav className="mb-5 flex flex-wrap items-center gap-1.5 text-[12px] font-semibold text-muted-foreground">
+      <nav className="mb-5 flex flex-wrap items-center gap-1.5 text-[14px] font-semibold text-muted-foreground">
         <Link to="/shop/home" className="hover:text-ink">
           Home
         </Link>
@@ -199,35 +195,14 @@ function CatalogView({
         ))}
       </nav>
 
-      <div className="relative overflow-hidden rounded-[26px] border border-line bg-white px-5 py-7 sm:px-8 sm:py-9">
-        <div className="absolute -right-16 -top-24 size-64 rounded-full bg-ember/8 blur-[50px]" />
-        <div className="absolute -bottom-24 left-1/3 size-64 rounded-full bg-sand/80 blur-[50px]" />
-        <div className="relative max-w-3xl">
-          <p className="eyebrow">
-            <span className="h-px w-6 bg-ink/25" />
-            {eyebrow}
-          </p>
-          <h1 className="mt-2 text-[32px] font-extrabold leading-[1.02] tracking-[-0.055em] text-ink sm:text-[44px]">
-            {title}
-          </h1>
-          {description && (
-            <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-muted-foreground sm:text-[14px]">
-              {description}
-            </p>
-          )}
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] font-semibold text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5">
-              <Truck size={13} className="text-success" /> Free delivery over $50
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <RotateCcw size={13} className="text-ember" /> 30-day returns
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck size={13} className="text-ink/60" /> Buyer protection
-            </span>
-          </div>
-        </div>
-      </div>
+      <h1 className="text-[clamp(2.25rem,1.4rem+3.6vw,4.5rem)] font-extrabold leading-none text-ink">
+        {title}
+      </h1>
+      {description && (
+        <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-muted-foreground">
+          {description}
+        </p>
+      )}
 
       {children}
 
@@ -245,18 +220,18 @@ function CatalogView({
                 <button
                   type="button"
                   onClick={() => setMobileFiltersOpen(true)}
-                  className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-white px-3.5 text-[12px] font-bold text-ink lg:hidden"
+                  className="inline-flex h-9 items-center gap-2 rounded-lg border border-line bg-white px-3.5 text-[14px] font-semibold text-ink lg:hidden"
                 >
                   <SlidersHorizontal size={13} /> Filters
                   {activeCount > 0 && (
-                    <span className="grid size-4 place-items-center rounded-full bg-ember text-[11px] font-extrabold text-white">
+                    <span className="grid size-4 place-items-center rounded-full bg-ember text-[13px] font-bold text-ink">
                       {activeCount}
                     </span>
                   )}
                 </button>
                 <SheetContent side="left" className="w-[92vw] gap-0 border-r line p-0 sm:max-w-sm">
                   <SheetHeader className="border-b border-line p-4 pr-12">
-                    <SheetTitle className="text-[15px] font-extrabold">Refine your results</SheetTitle>
+                    <SheetTitle className="text-[16px] font-bold">Refine your results</SheetTitle>
                   </SheetHeader>
                   <div className="flex-1 overflow-y-auto">
                     <CatalogFilters {...filterProps} className="rounded-none border-0" />
@@ -264,14 +239,14 @@ function CatalogView({
                 </SheetContent>
               </Sheet>
 
-              <p className="text-[12px] font-semibold text-muted-foreground">
-                <span className="font-extrabold text-ink">{visibleProducts.length}</span>{" "}
+              <p className="text-[14px] font-semibold text-muted-foreground">
+                <span className="font-bold text-ink">{visibleProducts.length}</span>{" "}
                 products
               </p>
             </div>
 
             <label className="relative inline-flex items-center gap-2">
-              <span className="hidden text-[12px] font-bold uppercase tracking-[0.12em] text-muted-foreground sm:inline">
+              <span className="hidden text-[14px] font-semibold text-muted-foreground sm:inline">
                 Sort
               </span>
               <span className="relative">
@@ -279,7 +254,7 @@ function CatalogView({
                   value={sort}
                   onChange={(event) => setSort(event.target.value)}
                   aria-label="Sort products"
-                  className="h-9 cursor-pointer appearance-none rounded-full border border-line bg-white pl-3.5 pr-8 text-[12px] font-bold text-ink outline-none transition-colors hover:border-ink/20"
+                  className="h-9 cursor-pointer appearance-none rounded-lg border border-line bg-white pl-3.5 pr-8 text-[14px] font-semibold text-ink outline-none transition-colors hover:border-ink/20"
                 >
                   {sortOptions.map((option) => (
                     <option key={option.id} value={option.id}>
@@ -297,7 +272,7 @@ function CatalogView({
 
           {chips.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5 py-3">
-              <span className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+              <span className="text-[14px] font-bold text-muted-foreground">
                 Active
               </span>
               {chips.map((chip) => (
@@ -305,7 +280,7 @@ function CatalogView({
                   key={chip.key}
                   type="button"
                   onClick={chip.remove}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1.5 text-[12px] font-bold text-ink transition-colors hover:border-ember/30 hover:text-ember-dark"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-1.5 text-[14px] font-semibold text-ink transition-colors hover:border-ember/30 hover:text-ember-dark"
                 >
                   {chip.label} <X size={10} />
                 </button>
@@ -313,7 +288,7 @@ function CatalogView({
               <button
                 type="button"
                 onClick={clearAll}
-                className="ml-1 text-[12px] font-bold text-muted-foreground underline-offset-2 hover:text-ember hover:underline"
+                className="ml-1 text-[14px] font-semibold text-muted-foreground underline-offset-2 hover:text-ember-dark hover:underline"
               >
                 Clear all
               </button>
@@ -337,27 +312,20 @@ function CatalogView({
             ) : (
               <EmptyState
                 icon={PackageSearch}
-                title="No products in this cut"
-                description="Try removing a filter or searching a broader term. New stock lands every week."
-                actionLabel="Reset filters"
-                actionTo="#"
+                title="No products match these filters"
+                description="Remove a filter or search for something broader."
               >
                 <button
                   type="button"
                   onClick={clearAll}
-                  className="mt-3 text-[12px] font-bold text-ember hover:underline"
+                  className="mt-3 text-[14px] font-semibold text-ember-dark hover:underline"
                 >
-                  Or clear all filters
+                  Clear all filters
                 </button>
               </EmptyState>
             )}
           </div>
 
-          {visibleProducts.length > 0 && (
-            <p className="mt-10 text-center text-[12px] font-semibold uppercase tracking-[0.18em] text-muted-foreground/60">
-              You’ve seen all {visibleProducts.length} pieces
-            </p>
-          )}
         </div>
       </div>
     </div>

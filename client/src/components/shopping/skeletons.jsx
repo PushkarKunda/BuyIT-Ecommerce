@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 export function ProductCardSkeleton({ className }) {
   return (
     <div className={cn("flex flex-col", className)}>
-      <div className="skeleton-shimmer aspect-[4/5] w-full rounded-[18px]" />
+      <div className="skeleton-shimmer aspect-[4/5] w-full rounded-lg" />
       <div className="skeleton-shimmer mt-4 h-2.5 w-20 rounded-full" />
       <div className="skeleton-shimmer mt-3 h-3.5 w-full rounded-full" />
       <div className="skeleton-shimmer mt-2 h-3.5 w-2/3 rounded-full" />

@@ -3,7 +3,6 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import {
   ArrowRight,
-  BadgeCheck,
   Check,
   ChevronRight,
   Heart,
@@ -13,7 +12,6 @@ import {
   RotateCcw,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
   Star,
   Truck,
   Zap,
@@ -24,7 +22,6 @@ import { cn } from "@/lib/utils";
 import {
   brandLabel,
   categoryLabel,
-  PRODUCT_COLORS,
   SIZE_GUIDE,
   variantTypeForCategory,
 } from "@/lib/catalog";
@@ -72,7 +69,7 @@ function ProductSkeleton() {
     <div className="container-shell py-8">
       <div className="grid gap-10 lg:grid-cols-2">
         <div>
-          <div className="skeleton-shimmer aspect-square w-full rounded-[24px]" />
+          <div className="skeleton-shimmer aspect-square w-full rounded-lg" />
           <div className="mt-3 grid grid-cols-4 gap-3">
             {[0, 1, 2, 3].map((item) => (
               <div
@@ -98,15 +95,15 @@ function ProductSkeleton() {
 
 function BadgePill({ badge }) {
   const tones = {
-    sale: "bg-ember text-white",
-    dark: "bg-ink text-cream",
+    sale: "bg-ember text-ink",
+    dark: "bg-ink text-white",
     warm: "bg-ember-soft text-ember-dark",
-    muted: "bg-sand text-muted-foreground",
+    muted: "bg-mist text-muted-foreground",
   };
   return (
     <span
       className={cn(
-        "rounded-full px-2.5 py-1 text-[12px] font-extrabold tracking-wide",
+        "rounded-lg px-2.5 py-1 text-[14px] font-bold",
         tones[badge.tone] || tones.dark
       )}
     >
@@ -129,7 +126,6 @@ function ProductPage() {
   const [selectedImage, setSelectedImage] = useState(null);
   const [quantity, setQuantity] = useState(1);
   const [selectedSize, setSelectedSize] = useState("");
-  const [selectedColor, setSelectedColor] = useState("");
   const [adding, setAdding] = useState(false);
   const [buying, setBuying] = useState(false);
 
@@ -137,7 +133,6 @@ function ProductPage() {
     setSelectedImage(null);
     setQuantity(1);
     setSelectedSize("");
-    setSelectedColor("");
     dispatch(fetchProductDetails(id));
   }, [dispatch, id]);
 
@@ -166,8 +161,8 @@ function ProductPage() {
       <div className="container-shell py-16">
         <EmptyState
           icon={Package}
-          title="This piece has moved on"
-          description="The product may be sold out or no longer listed. Explore the catalogue for something just as good."
+          title="Product not found"
+          description="It may have been removed from the shop."
           actionLabel="Browse the shop"
           actionTo="/shop/listing"
         />
@@ -240,7 +235,7 @@ function ProductPage() {
             return;
           }
           toast.success("Added to your bag", {
-            description: [product.title, selectedSize, selectedColor]
+            description: [product.title, selectedSize]
               .filter(Boolean)
               .join(" · "),
           });
@@ -261,7 +256,7 @@ function ProductPage() {
 
   return (
     <div className="container-shell pb-24 pt-5 sm:pt-7 lg:pb-16">
-      <nav className="mb-5 flex flex-wrap items-center gap-1.5 text-[12px] font-semibold text-muted-foreground">
+      <nav className="mb-5 flex flex-wrap items-center gap-1.5 text-[14px] font-semibold text-muted-foreground">
         {productBreadcrumb(product).map((crumb, index) => (
           <span key={crumb.label} className="flex items-center gap-1.5">
             {index > 0 && (
@@ -283,12 +278,12 @@ function ProductPage() {
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
         {/* Gallery */}
         <div className="lg:sticky lg:top-[150px] lg:self-start">
-          <div className="group relative overflow-hidden rounded-[24px] border border-line bg-sand">
+          <div className="group relative overflow-hidden rounded-lg bg-mist">
             <div className="aspect-square w-full overflow-hidden">
               <img
                 src={selectedImage || product.image}
                 alt={product.title}
-                className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.08]"
+                className="h-full w-full object-contain p-6 sm:p-10"
               />
             </div>
             <div className="pointer-events-none absolute left-4 top-4 flex flex-wrap gap-1.5">
@@ -301,18 +296,12 @@ function ProductPage() {
               onClick={handleWishlist}
               aria-label={wishlisted ? "Remove from wishlist" : "Save to wishlist"}
               className={cn(
-                "absolute right-4 top-4 grid size-10 place-items-center rounded-full border border-white/70 bg-white/85 text-ink backdrop-blur transition-all hover:scale-105",
-                wishlisted && "border-ember/30 bg-ember text-white hover:bg-ember-dark"
+                "absolute right-4 top-4 grid size-10 place-items-center rounded-full border border-white/70 bg-white/85 text-ink transition-all hover:scale-105",
+                wishlisted && "border-ember/30 bg-ember text-ink hover:bg-ink hover:text-white"
               )}
             >
               <Heart size={17} className={wishlisted ? "fill-current" : ""} />
             </button>
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-ink/45 to-transparent px-4 pb-3 pt-10 text-[12px] font-semibold text-cream/90">
-              <span className="inline-flex items-center gap-1.5">
-                <Sparkles size={11} className="text-gold" /> Hover to inspect
-              </span>
-              <span>Image 1 of {gallery.length || 1}</span>
-            </div>
           </div>
 
           {gallery.length > 1 && (
@@ -323,7 +312,7 @@ function ProductPage() {
                   type="button"
                   onClick={() => setSelectedImage(image)}
                   className={cn(
-                    "overflow-hidden rounded-xl border-2 bg-sand transition-all",
+                    "overflow-hidden rounded-xl border-2 bg-mist transition-all",
                     (selectedImage || gallery[0]) === image
                       ? "border-ink"
                       : "border-transparent hover:border-line"
@@ -341,38 +330,21 @@ function ProductPage() {
             </div>
           )}
 
-          <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl border border-line bg-white p-3 text-center">
-            <div>
-              <Truck size={16} className="mx-auto text-ember" />
-              <p className="mt-1.5 text-[12px] font-extrabold text-ink">Free over $50</p>
-              <p className="text-[11px] text-muted-foreground">Tracked delivery</p>
-            </div>
-            <div className="border-x border-line">
-              <RotateCcw size={16} className="mx-auto text-ember" />
-              <p className="mt-1.5 text-[12px] font-extrabold text-ink">30-day returns</p>
-              <p className="text-[11px] text-muted-foreground">No-fuss policy</p>
-            </div>
-            <div>
-              <ShieldCheck size={16} className="mx-auto text-ember" />
-              <p className="mt-1.5 text-[12px] font-extrabold text-ink">Buyer protection</p>
-              <p className="text-[11px] text-muted-foreground">Secure checkout</p>
-            </div>
-          </div>
         </div>
 
         {/* Buy box */}
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[12px] font-extrabold uppercase tracking-[0.18em] text-ember-dark">
+            <span className="text-[14px] font-bold text-ember-dark">
               {brandLabel(product.brand)}
             </span>
             <span className="size-1 rounded-full bg-line" />
-            <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            <span className="text-[14px] font-semibold text-muted-foreground">
               {categoryLabel(product.category)}
             </span>
           </div>
 
-          <h1 className="mt-2 text-[30px] font-extrabold leading-[1.03] tracking-[-0.055em] text-ink sm:text-[40px]">
+          <h1 className="mt-2 text-[clamp(2rem,1.4rem+2.4vw,3.5rem)] font-extrabold leading-[1.02] text-ink">
             {product.title}
           </h1>
 
@@ -380,37 +352,30 @@ function ProductPage() {
             {rating ? (
               <RatingStars rating={rating} reviewCount={reviewCount} size={15} />
             ) : (
-              <span className="text-[13px] font-semibold text-muted-foreground">
+              <span className="text-[14px] font-semibold text-muted-foreground">
                 Be the first to rate this
               </span>
             )}
             <a
               href="#reviews"
-              className="text-[12px] font-bold text-ink/60 hover:text-ember"
+              className="text-[14px] font-semibold text-ink/60 hover:text-ember-dark"
             >
               Read reviews
             </a>
-            <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-1 text-[12px] font-extrabold text-success">
-              <BadgeCheck size={11} /> Verified seller
-            </span>
           </div>
 
           <div className="mt-5">
             <Price product={product} size="xl" />
             {compare && (
-              <p className="mt-1.5 text-[13px] font-semibold text-success">
+              <p className="mt-1.5 text-[14px] font-semibold text-success">
                 You save {formatMoney(compare - effectivePrice(product))} (
                 {discount}% off)
               </p>
             )}
-            <p className="mt-1 text-[12px] text-muted-foreground">
-              Inclusive of all taxes · split into 4 interest-free payments at
-              checkout
-            </p>
           </div>
 
-          <p className="mt-5 text-[14px] leading-relaxed text-muted-foreground">
-            {productSummary(product, 260) || "A considered everyday essential."}
+          <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
+            {productSummary(product, 260) || ""}
           </p>
 
           {highlights.length > 0 && (
@@ -418,7 +383,7 @@ function ProductPage() {
               {highlights.slice(0, 4).map((highlight) => (
                 <li
                   key={highlight}
-                  className="flex items-start gap-2 text-[13px] font-medium text-ink/80"
+                  className="flex items-start gap-2 text-[14px] font-medium text-ink/80"
                 >
                   <Check size={13} className="mt-0.5 shrink-0 text-success" />
                   <span className="capitalize">{highlight}</span>
@@ -431,10 +396,10 @@ function ProductPage() {
             <div className="mt-6 space-y-4">
               <div>
                 <div className="mb-2 flex items-center justify-between">
-                  <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-ink">
+                  <p className="text-[14px] font-bold text-ink">
                     Size
                   </p>
-                  <span className="text-[12px] font-semibold text-muted-foreground">
+                  <span className="text-[14px] font-semibold text-muted-foreground">
                     {selectedSize || "Select a size"}
                   </span>
                 </div>
@@ -445,9 +410,9 @@ function ProductPage() {
                       type="button"
                       onClick={() => setSelectedSize(size)}
                       className={cn(
-                        "min-w-11 rounded-lg border px-3 py-2 text-[12px] font-bold transition-colors",
+                        "min-w-11 rounded-lg border px-3 py-2 text-[14px] font-semibold transition-colors",
                         selectedSize === size
-                          ? "border-ink bg-ink text-cream"
+                          ? "border-ink bg-ink text-white"
                           : "border-line bg-white text-ink hover:border-ink/30"
                       )}
                     >
@@ -459,69 +424,28 @@ function ProductPage() {
             </div>
           )}
 
-          <div className="mt-6">
-            <div className="mb-2 flex items-center justify-between">
-              <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-ink">
-                Colour
-              </p>
-              <span className="text-[12px] font-semibold text-muted-foreground">
-                {selectedColor || "As shown"}
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-2.5">
-              {PRODUCT_COLORS.map((color) => (
-                <button
-                  key={color.name}
-                  type="button"
-                  onClick={() => setSelectedColor(color.name)}
-                  aria-label={`Colour ${color.name}`}
-                  className={cn(
-                    "grid size-8 place-items-center rounded-full border-2 transition-transform hover:scale-105",
-                    selectedColor === color.name
-                      ? "border-ink"
-                      : "border-transparent"
-                  )}
-                >
-                  <span
-                    className="grid size-6 place-items-center rounded-full ring-1 ring-ink/10"
-                    style={{ background: color.hex }}
-                  >
-                    {selectedColor === color.name && (
-                      <Check
-                        size={11}
-                        className={
-                          color.name === "Sand" ? "text-ink" : "text-white"
-                        }
-                      />
-                    )}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-
           <div className="mt-6 rounded-2xl border border-line bg-white p-4">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-[12px] font-extrabold text-ink">
+                <p className="text-[14px] font-bold text-ink">
                   {stockMessage(product)}
                 </p>
-                <p className="mt-0.5 text-[12px] text-muted-foreground">
+                <p className="mt-0.5 text-[14px] text-muted-foreground">
                   Arrives {deliveryWindow(product)}
                 </p>
               </div>
               {!outOfStock && (
-                <div className="flex items-center rounded-full border border-line bg-cream">
+                <div className="flex items-center rounded-full border border-line bg-mist">
                   <button
                     type="button"
                     onClick={() => setQuantity((value) => Math.max(1, value - 1))}
                     disabled={quantity <= 1}
-                    className="grid size-9 place-items-center rounded-full text-ink hover:bg-sand disabled:opacity-30"
+                    className="grid size-9 place-items-center rounded-full text-ink hover:bg-mist disabled:opacity-30"
                     aria-label="Decrease quantity"
                   >
                     <Minus size={13} />
                   </button>
-                  <span className="min-w-8 text-center text-[13px] font-extrabold tabular-nums">
+                  <span className="min-w-8 text-center text-[14px] font-bold tabular-nums">
                     {quantity}
                   </span>
                   <button
@@ -530,7 +454,7 @@ function ProductPage() {
                       setQuantity((value) => Math.min(maxQuantity, value + 1))
                     }
                     disabled={quantity >= maxQuantity}
-                    className="grid size-9 place-items-center rounded-full text-ink hover:bg-sand disabled:opacity-30"
+                    className="grid size-9 place-items-center rounded-full text-ink hover:bg-mist disabled:opacity-30"
                     aria-label="Increase quantity"
                   >
                     <Plus size={13} />
@@ -544,11 +468,11 @@ function ProductPage() {
                 type="button"
                 onClick={() => handleAdd()}
                 disabled={outOfStock || adding}
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-ink text-[14px] font-extrabold text-cream transition-colors hover:bg-ember disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-ink text-[15px] font-bold text-white transition-colors hover:bg-ember hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {adding ? (
                   <>
-                    <span className="size-4 animate-spin rounded-full border-2 border-cream/40 border-t-cream" />
+                    <span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
                     Adding…
                   </>
                 ) : outOfStock ? (
@@ -563,35 +487,35 @@ function ProductPage() {
                 type="button"
                 onClick={() => handleAdd({ redirect: true })}
                 disabled={outOfStock || buying}
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-ink/15 bg-white text-[14px] font-extrabold text-ink transition-colors hover:border-ink/30 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-ink/15 bg-white text-[15px] font-bold text-ink transition-colors hover:border-ink/30 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {buying ? (
                   "Taking you to checkout…"
                 ) : (
                   <>
-                    <Zap size={15} className="text-ember" /> Buy it now
+                    <Zap size={15} className="text-ember-dark" /> Buy it now
                   </>
                 )}
               </button>
             </div>
 
-            <p className="mt-3 flex items-center justify-center gap-1.5 text-[12px] font-semibold text-muted-foreground">
-              <ShieldCheck size={12} className="text-success" /> Secure checkout
-              · Cash on delivery available
+            <p className="mt-3 flex items-center justify-center gap-1.5 text-[14px] font-semibold text-muted-foreground">
+              <ShieldCheck size={12} className="text-success" /> Cash on delivery
+              available
             </p>
           </div>
 
           {/* Details */}
           <div className="mt-6 divide-y divide-line rounded-2xl border border-line bg-white">
             <details open className="group px-4 py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between text-[13px] font-extrabold text-ink">
+              <summary className="flex cursor-pointer list-none items-center justify-between text-[14px] font-bold text-ink">
                 Product details
                 <ChevronRight
                   size={14}
                   className="text-muted-foreground transition-transform group-open:rotate-90"
                 />
               </summary>
-              <div className="pt-3 text-[14px] leading-relaxed text-muted-foreground">
+              <div className="pt-3 text-[15px] leading-relaxed text-muted-foreground">
                 {product.description ||
                   productSummary(product, 600) ||
                   "No description available for this product."}
@@ -601,7 +525,7 @@ function ProductPage() {
                   {product.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full bg-cream px-2.5 py-1 text-[12px] font-semibold capitalize text-muted-foreground"
+                      className="rounded-lg bg-mist px-2.5 py-1 text-[14px] font-semibold capitalize text-muted-foreground"
                     >
                       {tag}
                     </span>
@@ -611,7 +535,7 @@ function ProductPage() {
             </details>
 
             <details className="group px-4 py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between text-[13px] font-extrabold text-ink">
+              <summary className="flex cursor-pointer list-none items-center justify-between text-[14px] font-bold text-ink">
                 Specifications
                 <ChevronRight
                   size={14}
@@ -624,10 +548,10 @@ function ProductPage() {
                     key={label}
                     className="flex items-start justify-between gap-4 border-b border-line/60 pb-2 last:border-0 last:pb-0"
                   >
-                    <dt className="text-[12px] font-semibold text-muted-foreground">
+                    <dt className="text-[14px] font-semibold text-muted-foreground">
                       {label}
                     </dt>
-                    <dd className="max-w-[65%] text-right text-[12px] font-bold text-ink">
+                    <dd className="max-w-[65%] text-right text-[14px] font-semibold text-ink">
                       {value}
                     </dd>
                   </div>
@@ -636,28 +560,22 @@ function ProductPage() {
             </details>
 
             <details className="group px-4 py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between text-[13px] font-extrabold text-ink">
+              <summary className="flex cursor-pointer list-none items-center justify-between text-[14px] font-bold text-ink">
                 Delivery & returns
                 <ChevronRight
                   size={14}
                   className="text-muted-foreground transition-transform group-open:rotate-90"
                 />
               </summary>
-              <div className="mt-3 space-y-2 text-[13px] leading-relaxed text-muted-foreground">
+              <div className="mt-3 space-y-2 text-[14px] leading-relaxed text-muted-foreground">
                 <p className="flex items-start gap-2">
-                  <Truck size={14} className="mt-0.5 shrink-0 text-ember" />
-                  Free standard delivery on orders over $50. Estimated arrival{" "}
+                  <Truck size={14} className="mt-0.5 shrink-0 text-ember-dark" />
+                  Free delivery when you spend $50 or more. Estimated arrival{" "}
                   {deliveryWindow(product)}.
                 </p>
                 <p className="flex items-start gap-2">
-                  <RotateCcw size={14} className="mt-0.5 shrink-0 text-ember" />
-                  30-day easy returns. Items should be unused and in original
-                  packaging.
-                </p>
-                <p className="flex items-start gap-2">
-                  <Package size={14} className="mt-0.5 shrink-0 text-ember" />
-                  Carefully packed in recycled materials and tracked door to
-                  door.
+                  <RotateCcw size={14} className="mt-0.5 shrink-0 text-ember-dark" />
+                  {product.returnPolicy || "Ask us about returns before you order"}.
                 </p>
               </div>
             </details>
@@ -667,21 +585,17 @@ function ProductPage() {
 
       {/* Reviews */}
       <section id="reviews" className="mt-14 scroll-mt-32">
-        <div className="grid gap-6 rounded-[24px] border border-line bg-white p-5 sm:p-7 lg:grid-cols-[280px_1fr]">
+        <div className="grid gap-6 rounded-lg border border-line bg-white p-5 sm:p-7 lg:grid-cols-[280px_1fr]">
           <div>
-            <p className="eyebrow">
-              <span className="h-px w-6 bg-ink/25" />
+            <h2 className="mt-2 text-[26px] font-bold text-ink">
               Reviews
-            </p>
-            <h2 className="mt-2 text-[26px] font-extrabold tracking-[-0.05em] text-ink">
-              What buyers say
             </h2>
-            <div className="mt-4 rounded-2xl bg-cream p-4">
+            <div className="mt-4 rounded-2xl bg-mist p-4">
               <div className="flex items-end gap-2">
-                <span className="text-[40px] font-extrabold leading-none tracking-[-0.05em] text-ink">
+                <span className="text-[40px] font-bold leading-none text-ink">
                   {rating ? Number(rating).toFixed(1) : "—"}
                 </span>
-                <span className="pb-1 text-[12px] font-semibold text-muted-foreground">
+                <span className="pb-1 text-[14px] font-semibold text-muted-foreground">
                   / 5
                 </span>
               </div>
@@ -692,25 +606,11 @@ function ProductPage() {
                 showValue={false}
                 className="mt-2"
               />
-              <p className="mt-2 text-[12px] font-semibold text-muted-foreground">
+              <p className="mt-2 text-[14px] font-semibold text-muted-foreground">
                 {reviewCount > 0
-                  ? `${reviewCount} verified ratings`
+                  ? `${reviewCount} ratings`
                   : "No ratings yet"}
               </p>
-            </div>
-            <div className="mt-4 space-y-1.5">
-              {[
-                ["Secure payments", ShieldCheck],
-                ["Fast, tracked delivery", Truck],
-                ["Real customer reviews", Star],
-              ].map(([label, Icon]) => (
-                <p
-                  key={label}
-                  className="flex items-center gap-2 text-[12px] font-semibold text-muted-foreground"
-                >
-                  <Icon size={12} className="text-ember" /> {label}
-                </p>
-              ))}
             </div>
           </div>
 
@@ -720,21 +620,21 @@ function ProductPage() {
                 {reviews.slice(0, 4).map((review, index) => (
                   <article
                     key={`${review.reviewerName}-${index}`}
-                    className="rounded-2xl border border-line bg-cream/50 p-4"
+                    className="rounded-2xl border border-line bg-mist p-4"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="grid size-8 place-items-center rounded-full bg-ink text-[12px] font-extrabold text-cream">
+                        <span className="grid size-8 place-items-center rounded-full bg-ink text-[14px] font-bold text-white">
                           {(review.reviewerName || "B")
                             .slice(0, 2)
                             .toUpperCase()}
                         </span>
                         <div>
-                          <p className="text-[13px] font-extrabold text-ink">
-                            {review.reviewerName || "Verified buyer"}
+                          <p className="text-[14px] font-bold text-ink">
+                            {review.reviewerName || "Buyer"}
                           </p>
-                          <p className="text-[12px] text-muted-foreground">
-                            {formatReviewDate(review.date) || "Verified purchase"}
+                          <p className="text-[14px] text-muted-foreground">
+                            {formatReviewDate(review.date) || ""}
                           </p>
                         </div>
                       </div>
@@ -745,21 +645,20 @@ function ProductPage() {
                         className="gap-0"
                       />
                     </div>
-                    <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
-                      {review.comment || "A great buy — exactly as described."}
+                    <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">
+                      {review.comment}
                     </p>
                   </article>
                 ))}
               </div>
             ) : (
-              <div className="flex h-full min-h-[220px] flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-cream/40 p-6 text-center">
-                <Star size={22} className="text-sand-dark" />
-                <p className="mt-3 text-[14px] font-extrabold text-ink">
+              <div className="flex h-full min-h-[220px] flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-mist p-6 text-center">
+                <Star size={22} className="text-ink/25" />
+                <p className="mt-3 text-[15px] font-bold text-ink">
                   No written reviews yet
                 </p>
-                <p className="mt-1 max-w-xs text-[13px] text-muted-foreground">
-                  This piece is new to the shelf. Be the first to share how it
-                  fits into your life.
+                <p className="mt-1 max-w-xs text-[14px] text-muted-foreground">
+                  Reviews will show here once buyers leave them.
                 </p>
               </div>
             )}
@@ -771,17 +670,13 @@ function ProductPage() {
         <section className="mt-14">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="eyebrow">
-                <span className="h-px w-6 bg-ink/25" />
-                Complete the edit
-              </p>
-              <h2 className="mt-2 text-[28px] font-extrabold tracking-[-0.05em] text-ink sm:text-[36px]">
-                Pairs well with
+              <h2 className="mt-2 text-[28px] font-bold text-ink sm:text-[36px]">
+                Similar products
               </h2>
             </div>
             <Link
-              to={`/shop/category/${product.category}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-4 py-2.5 text-[13px] font-extrabold text-ink transition-colors hover:border-ink/20 hover:bg-sand"
+              to={`/shop/listing?category=${product.category}`}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-4 py-2.5 text-[14px] font-bold text-ink transition-colors hover:border-ink/20 hover:bg-mist"
             >
               More in {categoryLabel(product.category)} <ArrowRight size={13} />
             </Link>
@@ -793,12 +688,12 @@ function ProductPage() {
       {recentlyViewed.filter((item) => item._id !== product._id).length > 0 && (
         <section className="mt-14">
           <div className="mb-5 flex items-end justify-between gap-3">
-            <h2 className="text-[22px] font-extrabold tracking-[-0.04em] text-ink sm:text-[26px]">
+            <h2 className="text-[22px] font-bold text-ink sm:text-[26px]">
               Recently viewed
             </h2>
             <Link
               to="/shop/listing"
-              className="text-[12px] font-bold text-muted-foreground hover:text-ember"
+              className="text-[14px] font-semibold text-muted-foreground hover:text-ember-dark"
             >
               Shop everything
             </Link>
@@ -817,16 +712,16 @@ function ProductPage() {
       )}
 
       {/* Sticky mobile buy bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream/95 px-4 py-3 backdrop-blur-xl lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white px-4 py-3 lg:hidden">
         <div className="flex items-center gap-3">
           <div className="min-w-0">
-            <p className="truncate text-[12px] font-bold text-ink">
+            <p className="truncate text-[14px] font-semibold text-ink">
               {product.title}
             </p>
-            <p className="text-[14px] font-extrabold text-ink">
+            <p className="text-[15px] font-bold text-ink">
               {formatMoney(effectivePrice(product))}
               {compare && (
-                <span className="ml-1.5 text-[12px] font-medium text-muted-foreground line-through">
+                <span className="ml-1.5 text-[14px] font-medium text-muted-foreground line-through">
                   {formatMoney(compare)}
                 </span>
               )}
@@ -836,7 +731,7 @@ function ProductPage() {
             type="button"
             onClick={() => handleAdd()}
             disabled={outOfStock || adding}
-            className="ml-auto flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-ink px-4 text-[13px] font-extrabold text-cream transition-colors hover:bg-ember disabled:opacity-50"
+            className="ml-auto flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-ink px-4 text-[14px] font-bold text-white transition-colors hover:bg-ember hover:text-ink disabled:opacity-50"
           >
             <ShoppingBag size={14} />
             {outOfStock ? "Sold out" : adding ? "Adding…" : "Add to bag"}

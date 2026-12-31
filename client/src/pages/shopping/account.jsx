@@ -10,7 +10,6 @@ import {
   Package,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
   Trash2,
   UserRound,
 } from "lucide-react";
@@ -40,20 +39,20 @@ function StatCard({ icon: Icon, label, value, hint, onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className="group flex items-center gap-3 rounded-2xl border border-line bg-white p-3.5 text-left transition-all hover:border-ink/20 hover:shadow-soft"
+      className="group flex items-center gap-3 rounded-2xl border border-line bg-white p-3.5 text-left transition-all hover:border-ink/20"
     >
-      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-cream text-ink transition-colors group-hover:bg-ink group-hover:text-cream">
+      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mist text-ink transition-colors group-hover:bg-ink group-hover:text-white">
         <Icon size={17} />
       </span>
       <span className="min-w-0">
-        <span className="block text-[12px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+        <span className="block text-[14px] font-bold text-muted-foreground">
           {label}
         </span>
-        <span className="mt-0.5 block text-[17px] font-extrabold leading-none tracking-[-0.04em] text-ink">
+        <span className="mt-0.5 block text-[17px] font-bold leading-none text-ink">
           {value}
         </span>
         {hint && (
-          <span className="mt-0.5 block truncate text-[12px] text-muted-foreground">
+          <span className="mt-0.5 block truncate text-[14px] text-muted-foreground">
             {hint}
           </span>
         )}
@@ -84,18 +83,18 @@ function SavedRow({ item }) {
     <div className="flex items-center gap-3 rounded-2xl border border-line bg-white p-3">
       <Link
         to={`/shop/product/${item._id}`}
-        className="size-14 shrink-0 overflow-hidden rounded-xl bg-sand"
+        className="size-14 shrink-0 overflow-hidden rounded-xl bg-mist"
       >
         <img src={item.image} alt={item.title} className="h-full w-full object-cover" loading="lazy" />
       </Link>
       <div className="min-w-0 flex-1">
         <Link
           to={`/shop/product/${item._id}`}
-          className="line-clamp-2 text-[13px] font-bold leading-snug text-ink hover:text-ember-dark"
+          className="line-clamp-2 text-[14px] font-semibold leading-snug text-ink hover:text-ember-dark"
         >
           {item.title}
         </Link>
-        <p className="mt-0.5 text-[12px] font-extrabold text-ink">
+        <p className="mt-0.5 text-[14px] font-bold text-ink">
           {formatMoney(item.salePrice > 0 ? item.salePrice : item.price)}
         </p>
       </div>
@@ -103,14 +102,14 @@ function SavedRow({ item }) {
         <button
           type="button"
           onClick={addToBag}
-          className="inline-flex h-8 items-center gap-1 rounded-lg bg-ink px-2.5 text-[12px] font-extrabold text-cream transition-colors hover:bg-ember"
+          className="inline-flex h-8 items-center gap-1 rounded-lg bg-ink px-2.5 text-[14px] font-bold text-white transition-colors hover:bg-ember hover:text-ink"
         >
           <ShoppingBag size={11} /> Add
         </button>
         <button
           type="button"
           onClick={() => dispatch(removeSavedItem(item._id))}
-          className="inline-flex items-center gap-1 text-[12px] font-semibold text-muted-foreground hover:text-red-600"
+          className="inline-flex items-center gap-1 text-[14px] font-semibold text-muted-foreground hover:text-red-600"
         >
           <Trash2 size={10} /> Remove
         </button>
@@ -157,7 +156,7 @@ function ShoppingAccount() {
 
   return (
     <div className="container-shell pb-16 pt-6 sm:pt-8">
-      <nav className="mb-4 flex items-center gap-1.5 text-[12px] font-semibold text-muted-foreground">
+      <nav className="mb-4 flex items-center gap-1.5 text-[14px] font-semibold text-muted-foreground">
         <Link to="/shop/home" className="hover:text-ink">
           Home
         </Link>
@@ -166,36 +165,27 @@ function ShoppingAccount() {
       </nav>
 
       {/* Profile banner */}
-      <div className="relative overflow-hidden rounded-[26px] bg-ink px-5 py-6 text-cream sm:px-8 sm:py-7">
-        <div className="absolute -right-16 -top-24 size-72 rounded-full bg-ember/20 blur-[70px]" />
-        <div className="absolute -bottom-24 left-1/3 size-64 rounded-full bg-gold/10 blur-[60px]" />
+      <div className="relative overflow-hidden rounded-lg bg-ink px-5 py-6 text-white sm:px-8 sm:py-7">
         <div className="relative flex flex-wrap items-center justify-between gap-5">
           <div className="flex items-center gap-4">
-            <span className="grid size-14 place-items-center rounded-2xl bg-cream/10 text-[17px] font-extrabold text-cream ring-1 ring-cream/20">
+            <span className="grid size-14 place-items-center rounded-2xl bg-white/10 text-[17px] font-bold text-white ring-1 ring-white/20">
               {initials}
             </span>
             <div>
-              <p className="eyebrow text-cream/75">
-                <span className="h-px w-5 bg-cream/25" />
-                My BuyIT account
-              </p>
-              <h1 className="mt-1 text-[26px] font-extrabold leading-none tracking-[-0.04em] text-cream sm:text-[32px]">
+              <h1 className="mt-1 text-[26px] font-bold leading-none text-white sm:text-[32px]">
                 {user?.userName || "Welcome back"}
               </h1>
-              <p className="mt-1.5 text-[12px] font-medium text-cream/75">
+              <p className="mt-1.5 text-[14px] font-medium text-white/75">
                 {user?.email}
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-cream/10 px-3 py-1.5 text-[12px] font-extrabold uppercase tracking-[0.12em] text-cream/80 ring-1 ring-cream/15">
-              <ShieldCheck size={11} className="text-gold" /> Signed in
-            </span>
             <button
               type="button"
               onClick={() => changeTab("orders")}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-cream px-4 text-[12px] font-extrabold text-ink transition-colors hover:bg-ember hover:text-white"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-mist px-4 text-[14px] font-bold text-ink transition-colors hover:bg-ember hover:text-ink"
             >
               Track an order <ArrowRight size={12} />
             </button>
@@ -211,12 +201,12 @@ function ShoppingAccount() {
           ].map((item) => (
             <div
               key={item.label}
-              className="rounded-xl bg-cream/[0.06] px-3 py-2 ring-1 ring-cream/10"
+              className="rounded-xl bg-white/[0.06] px-3 py-2 ring-1 ring-white/10"
             >
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-cream/75">
+              <p className="text-[13px] font-bold text-white/75">
                 {item.label}
               </p>
-              <p className="mt-0.5 text-[18px] font-extrabold leading-none text-cream">
+              <p className="mt-0.5 text-[18px] font-bold leading-none text-white">
                 {item.value}
               </p>
             </div>
@@ -233,12 +223,12 @@ function ShoppingAccount() {
             <TabsTrigger
               key={tab.id}
               value={tab.id}
-              className="h-auto shrink-0 gap-1.5 rounded-none px-3 py-2.5 text-[12px] font-extrabold after:bottom-0"
+              className="h-auto shrink-0 gap-1.5 rounded-none px-3 py-2.5 text-[14px] font-bold after:bottom-0"
             >
               <tab.icon size={13} />
               {tab.label}
               {tab.id === "wishlist" && wishlist.length > 0 && (
-                <span className="rounded-full bg-sand px-1.5 py-0.5 text-[11px] font-extrabold text-muted-foreground">
+                <span className="rounded-lg bg-mist px-1.5 py-0.5 text-[13px] font-bold text-muted-foreground">
                   {wishlist.length}
                 </span>
               )}
@@ -274,63 +264,58 @@ function ShoppingAccount() {
           <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
             <div className="rounded-2xl border border-line bg-white p-5">
               <div className="flex items-center gap-2">
-                <UserRound size={15} className="text-ember" />
-                <h2 className="text-[14px] font-extrabold tracking-[-0.02em] text-ink">
+                <UserRound size={15} className="text-ember-dark" />
+                <h2 className="text-[15px] font-bold text-ink">
                   Account details
                 </h2>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl bg-cream/60 p-3">
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+                <div className="rounded-xl bg-mist p-3">
+                  <p className="text-[13px] font-bold text-muted-foreground">
                     Name
                   </p>
-                  <p className="mt-1 text-[13px] font-bold text-ink">
+                  <p className="mt-1 text-[14px] font-semibold text-ink">
                     {user?.userName || "—"}
                   </p>
                 </div>
-                <div className="rounded-xl bg-cream/60 p-3">
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+                <div className="rounded-xl bg-mist p-3">
+                  <p className="text-[13px] font-bold text-muted-foreground">
                     Email
                   </p>
-                  <p className="mt-1 truncate text-[13px] font-bold text-ink">
+                  <p className="mt-1 truncate text-[14px] font-semibold text-ink">
                     {user?.email || "—"}
                   </p>
                 </div>
-                <div className="rounded-xl bg-cream/60 p-3">
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+                <div className="rounded-xl bg-mist p-3">
+                  <p className="text-[13px] font-bold text-muted-foreground">
                     Account type
                   </p>
-                  <p className="mt-1 text-[13px] font-bold capitalize text-ink">
+                  <p className="mt-1 text-[14px] font-semibold capitalize text-ink">
                     {user?.role || "Customer"}
                   </p>
                 </div>
-                <div className="rounded-xl bg-cream/60 p-3">
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-muted-foreground">
+                <div className="rounded-xl bg-mist p-3">
+                  <p className="text-[13px] font-bold text-muted-foreground">
                     Security
                   </p>
-                  <p className="mt-1 inline-flex items-center gap-1 text-[13px] font-bold text-success">
+                  <p className="mt-1 inline-flex items-center gap-1 text-[14px] font-semibold text-success">
                     <ShieldCheck size={12} /> Protected
                   </p>
                 </div>
               </div>
-              <p className="mt-4 flex items-start gap-2 text-[12px] leading-relaxed text-muted-foreground">
-                <Sparkles size={13} className="mt-0.5 shrink-0 text-ember" />
-                Your details are used only to deliver orders and improve your
-                shopping experience. We never sell your data.
-              </p>
             </div>
 
             <div className="space-y-4">
               <div className="rounded-2xl border border-line bg-white p-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-ink">
+                  <h2 className="text-[14px] font-bold text-ink">
                     Latest order
                   </h2>
                   {recentOrder && (
                     <button
                       type="button"
                       onClick={() => changeTab("orders")}
-                      className="text-[12px] font-bold text-ember hover:underline"
+                      className="text-[14px] font-semibold text-ember-dark hover:underline"
                     >
                       View all
                     </button>
@@ -343,7 +328,7 @@ function ShoppingAccount() {
                         {(recentOrder.cartItems || []).slice(0, 3).map((item, index) => (
                           <div
                             key={`${item.productId}-${index}`}
-                            className="size-9 overflow-hidden rounded-lg border-2 border-white bg-sand"
+                            className="size-9 overflow-hidden rounded-lg border-2 border-white bg-mist"
                           >
                             <img
                               src={item.image}
@@ -355,10 +340,10 @@ function ShoppingAccount() {
                         ))}
                       </div>
                       <div className="min-w-0">
-                        <p className="truncate text-[12px] font-extrabold text-ink">
+                        <p className="truncate text-[14px] font-bold text-ink">
                           #{String(recentOrder._id).slice(-8).toUpperCase()}
                         </p>
-                        <p className="text-[12px] capitalize text-muted-foreground">
+                        <p className="text-[14px] capitalize text-muted-foreground">
                           {recentOrder.orderStatus} ·{" "}
                           {formatMoney(recentOrder.totalAmount)}
                         </p>
@@ -367,20 +352,20 @@ function ShoppingAccount() {
                     <button
                       type="button"
                       onClick={() => changeTab("orders")}
-                      className="mt-3 flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-line text-[12px] font-bold text-ink hover:bg-cream"
+                      className="mt-3 flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-line text-[14px] font-semibold text-ink hover:bg-mist"
                     >
                       Track this order <ArrowRight size={11} />
                     </button>
                   </div>
                 ) : (
-                  <div className="mt-3 rounded-xl border border-dashed border-line bg-cream/40 p-4 text-center">
-                    <p className="text-[12px] font-bold text-ink">No orders yet</p>
-                    <p className="mt-1 text-[12px] text-muted-foreground">
+                  <div className="mt-3 rounded-xl border border-dashed border-line bg-mist p-4 text-center">
+                    <p className="text-[14px] font-semibold text-ink">No orders yet</p>
+                    <p className="mt-1 text-[14px] text-muted-foreground">
                       Your first find is waiting.
                     </p>
                     <Link
                       to="/shop/listing"
-                      className="mt-2 inline-flex items-center gap-1 text-[12px] font-extrabold text-ember hover:underline"
+                      className="mt-2 inline-flex items-center gap-1 text-[14px] font-bold text-ember-dark hover:underline"
                     >
                       Shop now <ArrowRight size={11} />
                     </Link>
@@ -388,18 +373,18 @@ function ShoppingAccount() {
                 )}
               </div>
 
-              <div className="rounded-2xl border border-line bg-cream/60 p-4">
-                <p className="text-[12px] font-extrabold text-ink">
+              <div className="rounded-2xl border border-line bg-mist p-4">
+                <p className="text-[14px] font-bold text-ink">
                   Need to change something?
                 </p>
-                <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
+                <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">
                   Update your delivery address or add a new one before your next
                   order.
                 </p>
                 <button
                   type="button"
                   onClick={() => changeTab("addresses")}
-                  className="mt-2 inline-flex items-center gap-1 text-[12px] font-extrabold text-ember hover:underline"
+                  className="mt-2 inline-flex items-center gap-1 text-[14px] font-bold text-ember-dark hover:underline"
                 >
                   Manage addresses <ArrowRight size={11} />
                 </button>
@@ -420,13 +405,13 @@ function ShoppingAccount() {
           {wishlist.length > 0 ? (
             <>
               <div className="flex items-center justify-between">
-                <p className="text-[13px] font-extrabold text-ink">
+                <p className="text-[14px] font-bold text-ink">
                   {wishlist.length} saved{" "}
                   {wishlist.length === 1 ? "piece" : "pieces"}
                 </p>
                 <Link
                   to="/shop/wishlist"
-                  className="text-[12px] font-bold text-ember hover:underline"
+                  className="text-[14px] font-semibold text-ember-dark hover:underline"
                 >
                   Open wishlist
                 </Link>

@@ -96,7 +96,7 @@ function CommonForm({formControl, formData, setFormData, onSubmit, buttonText}) 
             </div>
             <Button 
                 type="submit" 
-                className="mt-6 w-full rounded-xl py-6 font-bold text-white shadow-lg transition-all duration-200"
+                className="mt-6 w-full rounded-xl py-6 font-semibold text-white shadow-lg transition-all duration-200"
                 style={{
                   background: "linear-gradient(135deg, #1a1a2e, #0f3460)",
                   cursor: "pointer",

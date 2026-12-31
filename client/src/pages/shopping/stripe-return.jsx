@@ -29,7 +29,7 @@ function StripeReturnPage() {
     <div className="flex items-center justify-center min-h-[50vh] p-4">
       <Card className="w-full max-w-md p-6 shadow-xl border-gray-100 rounded-3xl text-center">
         <CardHeader className="p-0 mb-6">
-          <CardTitle className="text-2xl font-extrabold text-gray-900">
+          <CardTitle className="text-2xl font-bold text-gray-900">
             Confirming Payment
           </CardTitle>
         </CardHeader>

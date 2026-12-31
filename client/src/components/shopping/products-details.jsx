@@ -18,14 +18,14 @@ console.log(productDetails)
                 </div>
                 <div className=" ">
                     <div className="mb-5">
-                        <h1 className="text-3xl font-bold tracking-tight">{productDetails?.title}</h1>
+                        <h1 className="text-3xl font-semibold">{productDetails?.title}</h1>
                         <p className="text-muted-foreground">{productDetails?.description}</p>
                     </div>
                     <div className="flex items-center justify-between mb-5">
                         <p className={`${productDetails?.salePrice > 0 ? "line-through" : "text-lg font-semibold text-primary"}`}>${productDetails?.price}</p>                        
                         {
                             productDetails?.salePrice > 0 ? (
-                                <p className="text-lg font-bold text-primary">${productDetails?.salePrice}</p>
+                                <p className="text-lg font-semibold text-primary">${productDetails?.salePrice}</p>
                             ) : null
                         }
                     </div>
@@ -50,7 +50,7 @@ console.log(productDetails)
                     </div>
                     <Separator className="mt-5" />
                     <div className="max-h-[300px] overflow-y-auto">
-                        <h2 className="text-xl font-bold">Reviews</h2>
+                        <h2 className="text-xl font-semibold">Reviews</h2>
                         <div className="grid gap-6">
                             <div className="flex gap-4">
                                 <Avatar>
@@ -59,7 +59,7 @@ console.log(productDetails)
                                 </Avatar>
                                 <div classNme="grid gap-1">
                                     <div className="flex items-center gap-2">
-                                        <h3 className="font-bold">Sangam Mukherjee</h3>
+                                        <h3 className="font-semibold">Sangam Mukherjee</h3>
                                     </div>
                                     <div className="flex items-center gap-0.5">
                                         <StarIcon className="h-4 w-4 fill-primary"/>
@@ -82,7 +82,7 @@ console.log(productDetails)
                                 </Avatar>
                                 <div classNme="grid gap-1">
                                     <div className="flex items-center gap-2">
-                                        <h3 className="font-bold">Sangam Mukherjee</h3>
+                                        <h3 className="font-semibold">Sangam Mukherjee</h3>
                                     </div>
                                     <div className="flex items-center gap-0.5">
                                         <StarIcon className="h-4 w-4 fill-primary"/>
@@ -105,7 +105,7 @@ console.log(productDetails)
                                 </Avatar>
                                 <div classNme="grid gap-1">
                                     <div className="flex items-center gap-2">
-                                        <h3 className="font-bold">Sangam Mukherjee</h3>
+                                        <h3 className="font-semibold">Sangam Mukherjee</h3>
                                     </div>
                                     <div className="flex items-center gap-0.5">
                                         <StarIcon className="h-4 w-4 fill-primary"/>
