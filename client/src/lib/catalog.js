@@ -105,17 +105,6 @@ export const CATEGORY_GROUPS = [
     ink: "#5b3b13",
     visual: "accessories",
   },
-  {
-    slug: "grocery",
-    label: "Grocery",
-    shortLabel: "Grocery",
-    tagline: "Food and drink",
-    description: "Food and drink.",
-    categories: ["groceries"],
-    accent: "#e6efd4",
-    ink: "#34441a",
-    visual: "grocery",
-  },
 ];
 
 export const CATEGORY_GROUP_BY_SLUG = Object.fromEntries(

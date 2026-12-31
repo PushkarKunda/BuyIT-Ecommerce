@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 
 import AuthLayout from "@/components/auth/layout.jsx";
 import AdminLayout from "@/components/admin/layout.jsx";
@@ -38,12 +38,16 @@ function App() {
     (state) => state.auth
   );
   const dispatch = useDispatch();
+  // These pages look the same signed in or out, so don't hold them up
+  const isPublicPage = /^\/(shop\/(home|listing|category|search|product)(\/|$)|$)/.test(
+    useLocation().pathname
+  );
 
   useEffect(() => {
     dispatch(checkAuth());
   }, [dispatch]);
 
-  if (!initialized) {
+  if (!initialized && !isPublicPage) {
     return (
       <div className="grid min-h-screen place-items-center bg-white">
         <Skeleton className="h-[420px] w-[min(90vw,720px)] bg-mist" />

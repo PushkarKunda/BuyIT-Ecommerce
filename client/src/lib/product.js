@@ -34,8 +34,10 @@ export function discountPercent(product) {
 }
 
 export function productRating(product) {
-  const rating = Number(product?.rating);
-  return Number.isFinite(rating) && rating > 0 ? rating : null;
+  // From the reviews, as on the server, so products saved in the browser
+  // before the server did this also show the right score
+  const scores = (product?.reviews || []).map((review) => Number(review.rating)).filter(Boolean);
+  return scores.length ? scores.reduce((sum, score) => sum + score, 0) / scores.length : null;
 }
 
 export function productReviewCount(product) {
@@ -75,41 +77,20 @@ export function productBreadcrumb(product) {
   ];
 }
 
-export function deliveryDate(days = 3) {
-  const date = new Date();
-  date.setDate(date.getDate() + days);
-  return date.toLocaleDateString("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-  });
-}
-
-export function deliveryWindow(product) {
-  if (isOutOfStock(product)) return "Restocking soon";
-  return `${deliveryDate(2)} – ${deliveryDate(5)}`;
-}
-
 export function stockMessage(product) {
   if (isOutOfStock(product)) return "Currently sold out";
   if (isLowStock(product)) return `Only ${product.totalStock} left — order soon`;
-  return "In stock · ready to ship";
+  return "In stock";
 }
 
 export function productBadges(product) {
   const badges = [];
   const discount = discountPercent(product);
   if (discount >= 15) badges.push({ label: `-${discount}%`, tone: "sale" });
-  if (Number(product?.rating) >= 4.7) badges.push({ label: "Top rated", tone: "dark" });
+  if (productRating(product) >= 4.7) badges.push({ label: "Top rated", tone: "dark" });
   if (isLowStock(product)) badges.push({ label: "Low stock", tone: "warm" });
   if (isOutOfStock(product)) badges.push({ label: "Sold out", tone: "muted" });
   return badges;
-}
-
-export function productSummary(product, max = 150) {
-  const text = String(product?.description || "").trim();
-  if (text.length <= max) return text;
-  return `${text.slice(0, max).trim()}…`;
 }
 
 export function categoryOf(product) {

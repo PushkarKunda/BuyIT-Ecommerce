@@ -220,11 +220,11 @@ function PriceCuts({ deals }) {
       />
       <div className="mt-8 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <Link to={`/shop/product/${lead._id}`} className="group block">
-          <span className="relative block aspect-[4/3] overflow-hidden rounded-lg bg-mist p-8">
-            <Photo product={lead} large className="h-full w-full transition-transform duration-300 group-hover:scale-105" />
-            <span className="absolute left-5 top-4 text-[clamp(2.75rem,2rem+3vw,5rem)] font-extrabold leading-none text-ember-dark">
+          <span className="flex aspect-square flex-col gap-4 overflow-hidden rounded-lg bg-mist p-5 sm:aspect-[4/3]">
+            <span className="text-[clamp(2.75rem,2rem+3vw,5rem)] font-extrabold leading-none text-ember-dark">
               −{discountPercent(lead)}%
             </span>
+            <Photo product={lead} large className="min-h-0 w-full flex-1 transition-transform duration-300 group-hover:scale-105" />
           </span>
           <span className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6">
             <span className="text-[22px] font-bold text-ink">{lead.title}</span>
@@ -454,7 +454,7 @@ function ShoppingHome() {
           )}
           <Watches products={products} />
           <Brands products={products} />
-          {recentlyViewed.length > 0 && (
+          {recentlyViewed.length > 2 && (
             <section className="container-shell">
               <SectionHeading title="Recently viewed" />
               <ProductRail className="mt-6" products={recentlyViewed.slice(0, 8)} />
